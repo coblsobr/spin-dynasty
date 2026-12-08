@@ -97,9 +97,10 @@ folder: `SD_RAW=/path/to/csvs npm run data`.
 
 ## Art
 
-"Sunday paper" style: newsprint paper, black ink outlines, hard offset shadows, halftone dots, Alfa Slab One headlines,
-Barlow (Semi) Condensed text and IBM Plex Mono for stats (all SIL Open Font License, bundled offline). Screens are in
-`screenshots/`.
+Newsprint paper, halftone dots and Alfa Slab One headlines, with TV-broadcast controls: every button, tab, tile and
+toggle is a slanted, borderless slab with a colour stripe and a soft lift, like a game-day score graphic (no outlines,
+no hard offset shadows). Barlow (Semi) Condensed text and IBM Plex Mono for stats (all SIL Open Font License, bundled
+offline). Screens are in `screenshots/` (`00-overview.png` is in git; run the tour to regenerate the rest).
 
 ## Notes
 
