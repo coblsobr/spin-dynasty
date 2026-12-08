@@ -1,0 +1,313 @@
+# CAR (Panthers) candidates. Columns: name | sub-pos | years w/ team in decade | #seasons | baseline | career span | draft (yr rd.pick, ProBowls/AllPro/HOF)
+
+== CAR 1990s (Carolina Panthers)
+-- QB
+Kerry Collins | QB | 1995-1998 | 4 | 74 | 1995-2011 | 1995 r1.5 PB2/AP0
+Steve Beuerlein | QB | 1996-1999 | 4 | 72 | 1988-2003 | 1987 r4.110 PB1/AP0
+Shane Matthews | QB | 1997-1998 | 2 | 64 | 1993-2006 | -
+Dameyune Craig | QB | 1998-1999 | 2 | 64 | 1998-2001 | -
+Jay Barker | QB | 1996-1996 | 1 | 64 | 1995-1996 | 1995 r5.160 PB0/AP0
+Jeff Lewis | QB | 1999-1999 | 1 | 64 | 1996-2000 | 1996 r4.100 PB0/AP0
+-- RB
+Anthony Johnson | RB | 1995-1999 | 5 | 74 | 1990-2000 | 1990 r2.36 PB0/AP0
+Tim Biakabutuka | RB | 1996-1999 | 4 | 74 | 1996-2001 | 1996 r1.8 PB0/AP0
+Winslow Oliver | RB | 1996-1998 | 3 | 72 | 1996-2000 | 1996 r3.73 PB0/AP0
+Dino Philyaw | RB | 1995-1996 | 2 | 69 | 1995-1999 | 1995 r6.195 PB0/AP0
+Scott Greene | RB | 1996-1997 | 2 | 69 | 1996-1999 | 1996 r6.193 PB0/AP0
+William Floyd | FB | 1998-1999 | 2 | 68 | 1994-2000 | 1994 r1.28 PB0/AP0
+Marquette Smith | RB | 1996-1997 | 2 | 68 | 1996-1997 | 1996 r5.142 PB0/AP0
+-- WR
+Michael Bates | WR | 1996-1999 | 4 | 81 | 1993-2003 | 1992 r6.150 PB5/AP1
+Muhsin Muhammad | WR | 1996-1999 | 4 | 74 | 1996-2009 | 1996 r2.43 PB2/AP1
+Mark Carrier | WR | 1995-1998 | 4 | 72 | 1987-1998 | 1987 r3.57 PB1/AP0
+Dwight Stone | WR | 1995-1998 | 4 | 70 | 1987-2000 | -
+Rae Carruth | WR | 1997-1998 | 2 | 70 | 1997-1998 | 1997 r1.27 PB0/AP0
+Donald Hayes | WR | 1998-1999 | 2 | 69 | 1998-2002 | 1998 r4.106 PB0/AP0
+Willie Green | WR | 1995-1996 | 2 | 68 | 1991-1998 | 1990 r8.194 PB0/AP0
+Jim Turner | WR | 1998-1999 | 2 | 68 | 1998-2001 | 1998 r7.228 PB0/AP0
+-- TE
+Wesley Walls | TE | 1996-1999 | 4 | 76 | 1989-2003 | 1989 r2.56 PB5/AP0
+Kris Mangum | TE | 1997-1999 | 3 | 70 | 1997-2006 | 1997 r7.228 PB0/AP0
+Luther Broughton | TE | 1997-1998 | 2 | 69 | 1997-2001 | 1997 r5.155 PB0/AP0
+Walter Rasby | TE | 1995-1997 | 3 | 67 | 1994-2004 | -
+Pete Metzelaars | TE | 1995-1995 | 1 | 62 | 1982-1997 | 1982 r3.75 PB0/AP0
+-- OL
+Matt Campbell | OG | 1995-1999 | 5 | 74 | 1995-2001 | -
+Frank Garcia | OG | 1995-1999 | 5 | 74 | 1995-2003 | 1995 r4.132 PB0/AP0
+Blake Brockermeyer | OT | 1995-1998 | 4 | 72 | 1995-2003 | 1995 r1.29 PB0/AP0
+Matt Elliott | OG | 1995-1997 | 3 | 72 | 1992-1997 | 1992 r12.336 PB0/AP0
+Norberto Davidds-Garrido | OT | 1996-1999 | 4 | 70 | 1996-2000 | -
+Curtis Whitley | C | 1995-1996 | 2 | 69 | 1992-1997 | 1992 r5.117 PB0/AP0
+Greg Skrepenak | OG | 1996-1997 | 2 | 69 | 1992-1997 | 1992 r2.32 PB0/AP0
+Bryan Stoltenberg | OG | 1998-1999 | 2 | 69 | 1996-2000 | 1996 r6.192 PB0/AP0
+Anthony Redmon | OG | 1998-1999 | 2 | 68 | 1994-2000 | 1994 r5.139 PB0/AP0
+Mark Rodenhauser | C | 1995-1997 | 3 | 67 | 1987-1999 | -
+-- DL
+Mike Fox | DE | 1995-1998 | 4 | 72 | 1990-1998 | 1990 r2.51 PB0/AP0
+Shawn King | DE | 1995-1998 | 4 | 72 | 1995-2000 | 1995 r2.36 PB0/AP0
+Gerald Williams | DE | 1995-1997 | 3 | 69 | 1986-1997 | 1986 r2.36 PB0/AP0
+Don Sasa | DT | 1997-1998 | 2 | 69 | 1995-1998 | 1995 r3.93 PB0/AP0
+Ernest Jones | DE | 1998-1999 | 2 | 69 | 1994-1999 | 1994 r3.100 PB0/AP0
+Jason Peter | DE | 1998-1999 | 2 | 69 | 1998-2001 | 1998 r1.14 PB0/AP0
+Chuck Wiley | DE | 1998-1999 | 2 | 68 | 1998-2004 | 1998 r3.62 PB0/AP0
+Greg Kragen | NT | 1995-1997 | 3 | 67 | 1985-1997 | -
+Les Miller | DE | 1996-1998 | 3 | 67 | 1987-1998 | -
+-- LB
+Kevin Greene | OLB | 1996-1999 | 3 | 76 | 1985-1999 | 1985 r5.113 PB5/AP2/HOF
+Lamar Lathon | OLB | 1995-1998 | 4 | 73 | 1990-1998 | 1990 r1.15 PB1/AP0
+Carlton Bailey | ILB | 1995-1997 | 3 | 70 | 1988-1997 | 1988 r9.235 PB0/AP0
+Micheal Barrow | OLB | 1997-1999 | 3 | 70 | 1993-2001 | 1993 r2.47 PB0/AP0
+Myron Baker | LB | 1996-1997 | 2 | 69 | 1993-1997 | 1993 r4.100 PB0/AP0
+Tarek Saleh | LB | 1997-1998 | 2 | 69 | 1997-2001 | 1997 r4.122 PB0/AP0
+Kinnon Tatum | LB | 1997-1998 | 2 | 69 | 1997-1998 | 1997 r3.87 PB0/AP0
+Jerry Jensen | LB | 1998-1999 | 2 | 69 | 1998-1999 | 1998 r5.136 PB0/AP0
+-- DB
+Eric Davis | CB | 1996-1999 | 4 | 75 | 1990-2002 | 1990 r2.53 PB2/AP1
+Rod Smith | CB | 1995-1998 | 4 | 72 | 1992-1998 | 1992 r2.35 PB0/AP0
+Steve Lofton | CB | 1995-1999 | 4 | 70 | 1991-1999 | -
+Chad Cota | S | 1995-1997 | 3 | 70 | 1995-2002 | 1995 r7.209 PB0/AP0
+Pat Terrell | S | 1995-1997 | 3 | 70 | 1990-1998 | 1990 r2.49 PB0/AP0
+Mike Minter | S | 1997-1999 | 3 | 70 | 1997-2006 | 1997 r2.56 PB0/AP0
+Tyrone Poole | CB | 1995-1997 | 3 | 69 | 1995-2008 | 1995 r1.22 PB0/AP0
+Damien Richardson | S | 1998-1999 | 2 | 69 | 1998-2002 | 1998 r6.165 PB0/AP0
+Leonard Wheeler | DB | 1998-1999 | 2 | 67 | 1992-1999 | 1992 r3.84 PB0/AP0
+Toi Cook | DB | 1996-1997 | 2 | 66 | 1987-1997 | 1987 r8.207 PB0/AP0
+-- ST
+John Kasay | K | 1995-1999 | 5 | 74 | 1991-2011 | 1991 r4.98 PB1/AP0
+Ken Walter | P | 1997-1999 | 3 | 67 | 1997-2006 | -
+Rohn Stark | P | 1996-1996 | 1 | 63 | 1982-1997 | 1982 r2.34 PB4/AP1
+Tommy Barnhardt | P | 1995-1995 | 1 | 62 | 1987-2000 | 1986 r9.223 PB0/AP0
+
+== CAR 2000s (Carolina Panthers)
+-- QB
+Jake Delhomme | QB | 2003-2009 | 7 | 78 | 1999-2011 | -
+Chris Weinke | QB | 2001-2006 | 6 | 77 | 2001-2007 | 2001 r4.106 PB0/AP0
+Rodney Peete | QB | 2002-2004 | 3 | 69 | 1989-2004 | 1989 r6.141 PB0/AP0
+Matt Moore | QB | 2007-2009 | 3 | 67 | 2007-2020 | -
+Josh McCown | QB | 2008-2009 | 2 | 65 | 2002-2020 | 2002 r3.81 PB0/AP0
+Matt Lytle | QB | 2000-2001 | 2 | 64 | 2000-2001 | -
+-- RB
+Brad Hoover | FB | 2000-2009 | 10 | 78 | 2000-2009 | -
+Nick Goings | FB | 2001-2008 | 8 | 78 | 2001-2008 | -
+DeShaun Foster | RB | 2002-2007 | 6 | 76 | 2002-2008 | 2002 r2.34 PB0/AP0
+DeAngelo Williams | RB | 2006-2009 | 4 | 73 | 2006-2016 | 2006 r1.27 PB1/AP0
+Stephen Davis | RB | 2003-2005 | 3 | 72 | 1996-2006 | 1996 r4.102 PB3/AP0
+Rod Smart | RB | 2002-2005 | 4 | 70 | 2001-2005 | -
+Casey Cramer | RB | 2004-2005 | 2 | 69 | 2004-2008 | 2004 r7.228 PB0/AP0
+-- WR
+Steve Smith | WR | 2001-2009 | 9 | 87 | 2001-2016 | 2001 r3.74 PB5/AP2
+Karl Hankton | WR | 2000-2006 | 7 | 78 | 1997-2006 | -
+Muhsin Muhammad | WR | 2000-2009 | 7 | 78 | 1996-2009 | 1996 r2.43 PB2/AP1
+Keary Colbert | WR | 2004-2007 | 4 | 72 | 2004-2008 | 2004 r2.62 PB0/AP0
+Isaac Byrd | WR | 2000-2002 | 3 | 72 | 1997-2002 | 1997 r6.195 PB0/AP0
+Drew Carter | WR | 2005-2007 | 3 | 72 | 2005-2007 | 2004 r5.163 PB0/AP0
+Dwayne Jarrett | WR | 2007-2009 | 3 | 72 | 2007-2009 | 2007 r2.45 PB0/AP0
+Ricky Proehl | WR | 2003-2005 | 3 | 69 | 1990-2006 | 1990 r3.58 PB0/AP0
+-- TE
+Kris Mangum | TE | 2000-2006 | 7 | 78 | 1997-2006 | 1997 r7.228 PB0/AP0
+Jeff King | TE | 2006-2009 | 4 | 72 | 2006-2012 | 2006 r5.155 PB0/AP0
+Mike Seidman | TE | 2003-2006 | 4 | 72 | 2003-2006 | 2003 r3.76 PB0/AP0
+Michael Gaines | TE | 2004-2006 | 3 | 72 | 2004-2009 | 2004 r7.232 PB0/AP0
+Wesley Walls | TE | 2000-2002 | 3 | 72 | 1989-2003 | 1989 r2.56 PB5/AP0
+-- OL
+Jordan Gross | OT | 2003-2009 | 7 | 82 | 2003-2013 | 2003 r1.8 PB3/AP1
+Travelle Wharton | OT | 2004-2009 | 6 | 76 | 2004-2013 | 2004 r3.94 PB0/AP0
+Ryan Kalil | C | 2007-2009 | 3 | 75 | 2007-2019 | 2007 r2.59 PB5/AP2
+Jeff Mitchell | C | 2001-2005 | 5 | 74 | 1997-2005 | 1997 r5.134 PB0/AP0
+Jeno James | OG | 2000-2003 | 4 | 72 | 2000-2006 | 2000 r6.182 PB0/AP0
+Tutan Reyes | OG | 2002-2005 | 4 | 72 | 2000-2009 | 2000 r5.131 PB0/AP0
+Geoff Hangartner | OG | 2005-2008 | 4 | 72 | 2005-2013 | 2005 r5.169 PB0/AP0
+Melvin Tuten | OT | 2000-2002 | 3 | 72 | 1995-2002 | 1995 r3.69 PB0/AP0
+Evan Mathis | OG | 2005-2007 | 3 | 72 | 2005-2016 | 2005 r3.79 PB2/AP1
+Chris Terry | OT | 2000-2002 | 3 | 71 | 1999-2006 | 1999 r2.34 PB0/AP0
+-- DL
+Julius Peppers | DE | 2002-2009 | 8 | 94 | 2002-2018 | 2002 r1.2 PB9/AP3/HOF
+Kris Jenkins | DT | 2001-2007 | 7 | 85 | 2001-2010 | 2001 r2.44 PB4/AP2
+Mike Rucker | DE | 2000-2007 | 8 | 78 | 1999-2007 | 1999 r2.38 PB1/AP0
+Brentson Buckner | DT | 2001-2005 | 5 | 74 | 1994-2005 | 1994 r2.50 PB0/AP0
+Al Wallace | DE | 2002-2006 | 5 | 74 | 1997-2006 | -
+Kindal Moorehead | DT | 2003-2007 | 5 | 74 | 2003-2008 | 2003 r5.145 PB0/AP0
+Damione Lewis | DT | 2006-2009 | 4 | 72 | 2001-2010 | 2001 r1.12 PB0/AP0
+Sean Gilbert | DT | 2000-2002 | 3 | 71 | 1992-2003 | 1992 r1.3 PB1/AP0
+Kemp Rasmussen | DE | 2002-2005 | 4 | 70 | 2002-2005 | -
+-- LB
+Dan Morgan | MLB | 2001-2007 | 7 | 78 | 2001-2007 | 2001 r1.11 PB1/AP0
+Thomas Davis | OLB | 2005-2009 | 5 | 77 | 2005-2020 | 2005 r1.14 PB3/AP1
+Jon Beason | MLB | 2007-2009 | 3 | 75 | 2007-2015 | 2007 r1.25 PB3/AP1
+Jason Kyle | OLB | 2001-2004 | 4 | 72 | 1995-2004 | 1995 r4.126 PB0/AP0
+James Anderson | OLB | 2006-2009 | 4 | 72 | 2006-2015 | 2006 r3.88 PB0/AP0
+Lester Towns | MLB | 2000-2003 | 4 | 72 | 2000-2005 | 2000 r7.221 PB0/AP0
+Adam Seward | MLB | 2005-2008 | 4 | 72 | 2005-2008 | 2005 r5.149 PB0/AP0
+Brian Allen | OLB | 2002-2004 | 3 | 72 | 2001-2004 | 2002 r6.204 PB0/AP0
+-- DB
+Mike Minter | S | 2000-2006 | 7 | 78 | 1997-2006 | 1997 r2.56 PB0/AP0
+Dante Wesley | CB | 2002-2009 | 7 | 78 | 2002-2009 | 2002 r4.100 PB0/AP0
+Chris Gamble | CB | 2004-2009 | 6 | 77 | 2004-2012 | 2004 r1.28 PB0/AP0
+Reggie Howard | CB | 2000-2006 | 5 | 72 | 2000-2006 | -
+Ken Lucas | CB | 2005-2008 | 4 | 72 | 2001-2009 | 2001 r2.40 PB0/AP0
+Richard Marshall | CB | 2006-2009 | 4 | 72 | 2006-2013 | 2006 r2.58 PB0/AP0
+Jarrod Cooper | S | 2001-2004 | 4 | 72 | 2001-2007 | 2001 r5.143 PB0/AP0
+Damien Richardson | S | 2000-2002 | 3 | 72 | 1998-2002 | 1998 r6.165 PB0/AP0
+Ricky Manning | CB | 2003-2005 | 3 | 72 | 2003-2008 | 2003 r3.82 PB0/AP0
+Colin Branch | S | 2003-2006 | 3 | 72 | 2003-2006 | 2003 r4.119 PB0/AP0
+-- ST
+John Kasay | K | 2000-2009 | 10 | 78 | 1991-2011 | 1991 r4.98 PB1/AP0
+Todd Sauerbrun | P | 2001-2004 | 4 | 78 | 1995-2006 | 1995 r2.56 PB3/AP2
+Jason Baker | P | 2005-2009 | 5 | 74 | 2001-2011 | -
+Rhys Lloyd | K | 2007-2009 | 3 | 67 | 2007-2010 | -
+
+== CAR 2010s (Carolina Panthers)
+-- QB
+Cam Newton | QB | 2011-2019 | 9 | 82 | 2011-2021 | 2011 r1.1 PB3/AP1
+Derek Anderson | QB | 2011-2017 | 7 | 78 | 2005-2018 | 2005 r6.213 PB1/AP0
+Jimmy Clausen | QB | 2010-2012 | 3 | 72 | 2010-2015 | 2010 r2.48 PB0/AP0
+Joe Webb | QB | 2014-2016 | 3 | 70 | 2010-2019 | 2010 r6.199 PB0/AP0
+Garrett Gilbert | QB | 2017-2018 | 2 | 64 | 2017-2021 | -
+Kyle Allen | QB | 2018-2019 | 2 | 64 | 2018-2025 | -
+-- RB
+Christian McCaffrey | RB | 2017-2019 | 3 | 80 | 2017-2025 | 2017 r1.8 PB4/AP3
+Jonathan Stewart | RB | 2010-2017 | 8 | 78 | 2008-2018 | 2008 r1.13 PB1/AP0
+Mike Tolbert | FB | 2012-2016 | 5 | 74 | 2008-2017 | -
+DeAngelo Williams | RB | 2010-2014 | 5 | 74 | 2006-2016 | 2006 r1.27 PB1/AP0
+Fozzy Whittaker | RB | 2014-2018 | 5 | 73 | 2013-2018 | -
+Cameron Artis-Payne | RB | 2015-2018 | 4 | 72 | 2015-2018 | 2015 r5.174 PB0/AP0
+Alex Armah | RB | 2017-2019 | 3 | 72 | 2017-2023 | 2017 r6.192 PB0/AP0
+-- WR
+Steve Smith | WR | 2010-2013 | 4 | 78 | 2001-2016 | 2001 r3.74 PB5/AP2
+Brandon LaFell | WR | 2010-2013 | 4 | 72 | 2010-2018 | 2010 r3.78 PB0/AP0
+Devin Funchess | WR | 2015-2018 | 4 | 72 | 2015-2020 | 2015 r2.41 PB0/AP0
+Armanti Edwards | WR | 2010-2012 | 3 | 72 | 2010-2012 | 2010 r3.89 PB0/AP0
+Brenton Bersin | WR | 2014-2017 | 4 | 70 | 2014-2017 | -
+Ted Ginn | WR | 2013-2016 | 3 | 70 | 2007-2019 | 2007 r1.9 PB0/AP0
+Curtis Samuel | WR | 2017-2019 | 3 | 70 | 2017-2025 | 2017 r2.40 PB0/AP0
+David Gettis | WR | 2010-2012 | 2 | 69 | 2010-2012 | 2010 r6.198 PB0/AP0
+-- TE
+Greg Olsen | TE | 2011-2019 | 9 | 78 | 2007-2020 | 2007 r1.31 PB3/AP0
+Brandon Williams | TE | 2013-2015 | 3 | 74 | 2013-2017 | 2013 r3.94 PB1/AP0
+Ed Dickson | TE | 2014-2017 | 4 | 72 | 2010-2019 | 2010 r3.70 PB0/AP0
+Richie Brockel | TE | 2011-2014 | 4 | 71 | 2011-2014 | -
+Chris Manhertz | TE | 2016-2019 | 4 | 70 | 2016-2025 | -
+-- OL
+Ryan Kalil | C | 2010-2018 | 9 | 87 | 2007-2019 | 2007 r2.59 PB5/AP2
+Trai Turner | OG | 2014-2019 | 6 | 82 | 2014-2023 | 2014 r3.92 PB5/AP0
+Jordan Gross | OT | 2010-2013 | 4 | 78 | 2003-2013 | 2003 r1.8 PB3/AP1
+Amini Silatolu | OG | 2012-2018 | 6 | 75 | 2012-2018 | 2012 r2.40 PB0/AP0
+Daryl Williams | OT | 2015-2019 | 5 | 73 | 2015-2021 | 2015 r4.102 PB0/AP0
+Chris Scott | OG | 2013-2016 | 4 | 72 | 2010-2016 | 2010 r5.151 PB0/AP0
+Byron Bell | OT | 2011-2014 | 4 | 70 | 2011-2018 | -
+Andrew Norwell | OG | 2014-2017 | 4 | 70 | 2014-2022 | -
+Tyler Larsen | C | 2016-2019 | 4 | 70 | 2016-2023 | -
+Garry Williams | OT | 2010-2014 | 4 | 70 | 2009-2014 | -
+-- DL
+Charles Johnson | DE | 2010-2017 | 8 | 78 | 2007-2017 | 2007 r3.83 PB0/AP0
+Mario Addison | DE | 2012-2019 | 8 | 78 | 2011-2022 | -
+Kawann Short | DT | 2013-2019 | 7 | 78 | 2013-2020 | 2013 r2.44 PB2/AP0
+Wes Horton | DE | 2013-2019 | 6 | 77 | 2013-2019 | -
+Kyle Love | DT | 2014-2019 | 6 | 77 | 2010-2019 | -
+Star Lotulelei | DT | 2013-2017 | 5 | 74 | 2013-2021 | 2013 r1.14 PB0/AP0
+Greg Hardy | DE | 2010-2014 | 5 | 74 | 2010-2015 | 2010 r6.175 PB1/AP0
+Vernon Butler | DT | 2016-2019 | 4 | 72 | 2016-2021 | 2016 r1.30 PB0/AP0
+Frank Alexander | DE | 2012-2014 | 3 | 72 | 2012-2014 | 2012 r4.103 PB0/AP0
+-- LB
+Luke Kuechly | MLB | 2012-2019 | 8 | 95 | 2012-2019 | 2012 r1.9 PB7/AP5/HOF
+Thomas Davis | OLB | 2011-2018 | 8 | 80 | 2005-2020 | 2005 r1.14 PB3/AP1
+Jon Beason | OLB | 2010-2013 | 4 | 78 | 2007-2015 | 2007 r1.25 PB3/AP1
+Ben Jacobs | OLB | 2014-2018 | 5 | 74 | 2011-2018 | -
+Jason Williams | OLB | 2010-2014 | 5 | 73 | 2009-2014 | 2009 r3.69 PB0/AP0
+Shaq Thompson | OLB | 2015-2019 | 5 | 73 | 2015-2025 | 2015 r1.25 PB0/AP0
+David Mayo | MLB | 2015-2018 | 4 | 72 | 2015-2023 | 2015 r5.169 PB0/AP0
+A.J. Klein | OLB | 2013-2016 | 4 | 71 | 2013-2023 | 2013 r5.148 PB0/AP0
+-- DB
+Colin Jones | S | 2012-2019 | 8 | 78 | 2011-2019 | 2011 r6.190 PB0/AP0
+Captain Munnerlyn | CB | 2010-2018 | 6 | 76 | 2009-2018 | 2009 r7.216 PB0/AP0
+Josh Norman | CB | 2012-2015 | 4 | 74 | 2012-2022 | 2012 r5.143 PB1/AP1
+Charles Godfrey | S | 2010-2014 | 5 | 73 | 2008-2015 | 2008 r3.67 PB0/AP0
+James Bradberry | CB | 2016-2019 | 4 | 73 | 2016-2024 | 2016 r2.62 PB1/AP0
+Tre Boston | S | 2014-2019 | 4 | 72 | 2014-2020 | 2014 r4.128 PB0/AP0
+Josh Thomas | CB | 2011-2013 | 3 | 72 | 2011-2016 | 2011 r5.143 PB0/AP0
+Kurt Coleman | S | 2015-2017 | 3 | 71 | 2010-2019 | 2010 r7.244 PB1/AP0
+Sherrod Martin | S | 2010-2012 | 3 | 71 | 2009-2015 | 2009 r2.59 PB0/AP0
+Corn Elder | CB | 2017-2019 | 3 | 71 | 2017-2021 | 2017 r5.152 PB0/AP0
+-- ST
+Graham Gano | K | 2012-2019 | 8 | 78 | 2009-2025 | -
+Brad Nortman | P | 2012-2015 | 4 | 72 | 2012-2017 | 2012 r6.207 PB0/AP0
+Michael Palardy | P | 2016-2019 | 4 | 70 | 2016-2024 | -
+Jason Baker | P | 2010-2011 | 2 | 64 | 2001-2011 | -
+
+== CAR 2020s (Carolina Panthers)
+-- QB
+Bryce Young | QB | 2023-2025 | 3 | 74 | 2023-2025 | 2023 r1.1 PB0/AP0
+Andy Dalton | QB | 2023-2025 | 3 | 71 | 2011-2025 | 2011 r2.35 PB3/AP0
+Sam Darnold | QB | 2021-2022 | 2 | 70 | 2018-2025 | 2018 r1.3 PB2/AP0
+Phillip Walker | QB | 2020-2022 | 3 | 66 | 2020-2022 | -
+Tommy Stevens | QB | 2020-2020 | 1 | 64 | 2020-2020 | 2020 r7.240 PB0/AP0
+Cam Newton | QB | 2021-2021 | 1 | 64 | 2011-2021 | 2011 r1.1 PB3/AP1
+-- RB
+Chuba Hubbard | RB | 2021-2025 | 5 | 73 | 2021-2025 | 2021 r4.126 PB0/AP0
+Christian McCaffrey | RB | 2020-2021 | 2 | 72 | 2017-2025 | 2017 r1.8 PB4/AP3
+Miles Sanders | RB | 2023-2024 | 2 | 69 | 2019-2025 | 2019 r2.53 PB1/AP0
+Jonathon Brooks | RB | 2024-2025 | 2 | 68 | 2024-2025 | 2024 r2.46 PB0/AP0
+Raheem Blackshear | RB | 2022-2024 | 3 | 67 | 2022-2025 | -
+Alex Armah | FB | 2020-2020 | 1 | 64 | 2017-2023 | 2017 r6.192 PB0/AP0
+Trenton Cannon | RB | 2020-2020 | 1 | 64 | 2018-2022 | 2018 r6.204 PB0/AP0
+-- WR
+D.J. Moore | WR | 2020-2022 | 3 | 72 | 2018-2023 | 2018 r1.24 PB0/AP0
+Terrace Marshall | WR | 2021-2023 | 3 | 72 | 2021-2023 | 2021 r2.59 PB0/AP0
+Xavier Legette | WR | 2024-2025 | 2 | 69 | 2024-2025 | 2024 r1.32 PB0/AP0
+Shi Smith | WR | 2021-2022 | 2 | 69 | 2021-2023 | 2021 r6.204 PB0/AP0
+Laviska Shenault | WR | 2022-2023 | 2 | 69 | 2020-2023 | 2020 r2.42 PB0/AP0
+David Moore | WR | 2024-2025 | 2 | 67 | 2017-2025 | 2017 r7.226 PB0/AP0
+Pharoh Cooper | WR | 2020-2020 | 1 | 65 | 2016-2022 | 2016 r4.117 PB1/AP1
+Tetairoa McMillan | WR | 2025-2025 | 1 | 65 | 2025-2025 | 2025 r1.8 PB0/AP0
+-- TE
+Tommy Tremble | TE | 2021-2025 | 5 | 74 | 2021-2025 | 2021 r3.83 PB0/AP0
+Ian Thomas | TE | 2020-2024 | 5 | 73 | 2018-2025 | 2018 r4.101 PB0/AP0
+Stephen Sullivan | TE | 2021-2023 | 3 | 72 | 2021-2023 | 2020 r7.251 PB0/AP0
+Ja'Tavion Sanders | TE | 2024-2025 | 2 | 69 | 2024-2025 | 2024 r4.101 PB0/AP0
+Giovanni Ricci | TE | 2021-2023 | 3 | 67 | 2021-2023 | -
+-- OL
+Taylor Moton | OT | 2020-2025 | 6 | 77 | 2017-2025 | 2017 r2.64 PB0/AP0
+Ikem Ekwonu | OT | 2022-2025 | 4 | 74 | 2022-2025 | 2022 r1.6 PB0/AP0
+Brady Christensen | OT | 2021-2025 | 5 | 73 | 2021-2025 | 2021 r3.70 PB0/AP0
+Austin Corbett | OG | 2022-2025 | 4 | 72 | 2018-2025 | 2018 r2.33 PB0/AP0
+Cade Mays | OG | 2022-2025 | 4 | 72 | 2022-2025 | 2022 r6.199 PB0/AP0
+Chandler Zavala | OG | 2023-2025 | 3 | 72 | 2023-2025 | 2023 r4.114 PB0/AP0
+Michael Jordan | OG | 2021-2022 | 2 | 69 | 2020-2022 | 2019 r4.136 PB0/AP0
+Damien Lewis | OG | 2024-2025 | 2 | 69 | 2020-2025 | 2020 r3.69 PB0/AP0
+Robert Hunt | OG | 2024-2025 | 2 | 69 | 2020-2025 | 2020 r2.39 PB1/AP0
+Matt Paradis | C | 2020-2021 | 2 | 68 | 2015-2021 | 2014 r6.207 PB0/AP0
+-- DL
+Brian Burns | DE | 2020-2023 | 4 | 77 | 2019-2025 | 2019 r1.16 PB3/AP0
+Derrick Brown | DT | 2020-2025 | 6 | 76 | 2020-2025 | 2020 r1.7 PB1/AP0
+Marquis Haynes | DE | 2020-2023 | 4 | 72 | 2018-2023 | 2018 r4.136 PB0/AP0
+Yetur Gross-Matos | DE | 2020-2023 | 4 | 72 | 2020-2025 | 2020 r2.38 PB0/AP0
+Bravvion Roy | DT | 2020-2022 | 3 | 72 | 2020-2022 | 2020 r6.184 PB0/AP0
+A'Shawn Robinson | DE | 2024-2025 | 2 | 67 | 2016-2025 | 2016 r2.46 PB0/AP0
+Henry Anderson | DE | 2022-2023 | 2 | 67 | 2015-2023 | 2015 r3.93 PB0/AP0
+LaBryan Ray | DE | 2023-2025 | 3 | 66 | 2023-2025 | -
+Christian Miller | DE | 2020-2020 | 1 | 65 | 2019-2020 | 2019 r4.115 PB0/AP0
+-- LB
+Shaq Thompson | OLB | 2020-2024 | 5 | 73 | 2015-2025 | 2015 r1.25 PB0/AP0
+Amare Barno | OLB | 2022-2024 | 3 | 72 | 2022-2024 | 2022 r6.189 PB0/AP0
+Jermaine Carter | OLB | 2020-2021 | 2 | 69 | 2018-2022 | 2018 r5.161 PB0/AP0
+D.J. Wonnum | OLB | 2024-2025 | 2 | 69 | 2020-2025 | 2020 r4.117 PB0/AP0
+Trevin Wallace | ILB | 2024-2025 | 2 | 68 | 2024-2025 | 2024 r3.72 PB0/AP0
+Frankie Luvu | OLB | 2021-2023 | 3 | 67 | 2018-2025 | -
+Claudin Cherelus | ILB | 2023-2025 | 3 | 66 | 2023-2025 | -
+Chandler Wooten | ILB | 2022-2024 | 3 | 66 | 2022-2024 | -
+-- DB
+Jaycee Horn | CB | 2021-2025 | 5 | 78 | 2021-2025 | 2021 r1.8 PB2/AP0
+C.J. Henderson | CB | 2021-2023 | 3 | 73 | 2020-2025 | 2020 r1.9 PB0/AP0
+Donte Jackson | CB | 2020-2023 | 4 | 72 | 2018-2025 | 2018 r2.55 PB0/AP0
+Jeremy Chinn | S | 2020-2023 | 4 | 72 | 2020-2025 | 2020 r2.64 PB0/AP0
+Stantley Thomas-Oliver | CB | 2020-2022 | 3 | 72 | 2020-2024 | 2020 r7.221 PB0/AP0
+Sam Franklin | S | 2020-2023 | 4 | 70 | 2020-2023 | -
+Xavier Woods | S | 2022-2024 | 3 | 70 | 2017-2025 | 2017 r6.191 PB0/AP0
+Juston Burris | S | 2020-2022 | 3 | 70 | 2016-2022 | 2016 r4.118 PB0/AP0
+Kenny Robinson | S | 2020-2021 | 2 | 70 | 2020-2021 | 2020 r5.152 PB0/AP0
+Keith Taylor | CB | 2021-2022 | 2 | 69 | 2021-2025 | 2021 r5.166 PB0/AP0
+-- ST
+Johnny Hekker | P | 2022-2024 | 3 | 67 | 2012-2025 | -
+Eddy Pineiro | K | 2022-2024 | 3 | 66 | 2018-2025 | -
+Zane Gonzalez | K | 2021-2022 | 2 | 66 | 2017-2025 | 2017 r7.224 PB0/AP0
+Sam Martin | P | 2025-2025 | 1 | 62 | 2013-2025 | 2013 r5.165 PB0/AP0

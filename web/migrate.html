@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin Dynasty</title>
+</head>
+<body style="margin:0;background:#ece3cf">
+<script>
+// Android app only, run once after updating from 1.1: version 1.1 kept its saves in the bundled page's
+// localStorage. Copy them into the app's save mirror so the live site picks them up, then hand back.
+(function () {
+  var B = window.AndroidBridge;
+  var KEYS = ['sd.settings', 'sd.run', 'sd.history', 'sd.meta', 'sd.seenHow'];
+  try {
+    if (B && B.storeDump && B.storePut) {
+      var app = JSON.parse(B.storeDump() || '{}');
+      var has = KEYS.some(function (k) { return localStorage.getItem(k) !== null; });
+      if (has && !app['sd.ts']) {
+        var ts = localStorage.getItem('sd.ts') || '1';
+        KEYS.forEach(function (k) { B.storePut(k, localStorage.getItem(k), ts); });
+        localStorage.setItem('sd.ts', ts);
+      }
+    }
+  } catch (e) {}
+  if (B && B.migrated) B.migrated();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The game itself is the web bundle in ../../web (built by `npm run build`), packaged as APK assets.
+def keystoreFile = rootProject.file('spin-dynasty.keystore')
+
+android {
+    namespace 'com.spindynasty.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.spindynasty.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 3
+        versionName '1.2.0'
+    }
+
+    signingConfigs {
+        release {
+            // Same key tools/build_apk.sh uses, so either build can update the other on a device.
+            if (keystoreFile.exists()) {
+                storeFile keystoreFile
+                storePassword 'spindynasty'
+                keyAlias 'spindynasty'
+                keyPassword 'spindynasty'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../web']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

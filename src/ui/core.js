@@ -1,0 +1,240 @@
+// Router, DOM helpers, sheets/modals, toasts and shared UI components.
+import { esc, onColor } from '../util.js';
+import { sfx } from '../fx.js';
+import { yearsLabel, teamInfo, rankOf } from '../db.js';
+export { icon } from './icons.js';
+
+const screens = {};
+let root = null;
+let current = null;
+let currentName = null;
+const overlays = [];
+
+export function register(name, mod) { screens[name] = mod; }
+
+export function mount(el) { root = el; }
+
+let beforeGo = null;
+/** hook(name, params) -> true to cancel the navigation (used to apply a downloaded update between screens). */
+export function setBeforeGo(hook) { beforeGo = hook; }
+export const overlayOpen = () => overlays.length > 0;
+
+export function go(name, params = {}) {
+  if (beforeGo && beforeGo(name, params)) return;
+  if (current && current.destroy) current.destroy();
+  closeAllOverlays();
+  const el = document.createElement('div');
+  el.className = 'screen enter';
+  el.dataset.screen = name;
+  root.replaceChildren(el);
+  currentName = name;
+  current = screens[name];
+  current.render(el, params);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
+  window.scrollTo(0, 0);
+}
+
+export const screenName = () => currentName;
+
+/** Android back button. Return true when handled in-app. */
+export function handleBack() {
+  if (overlays.length) {
+    const top = overlays[overlays.length - 1];
+    if (top.dismissable !== false) top.close();
+    return true;
+  }
+  if (current && current.onBack) return current.onBack() !== false;
+  if (currentName !== 'home') {
+    go('home');
+    return true;
+  }
+  return false;
+}
+
+export function h(html) {
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+}
+
+export const $ = (sel, r = document) => r.querySelector(sel);
+export const $$ = (sel, r = document) => [...r.querySelectorAll(sel)];
+
+/** Delegate clicks on [data-act] to handlers[act](el, ev). */
+export function actions(el, handlers) {
+  el.addEventListener('click', (ev) => {
+    const t = ev.target.closest('[data-act]');
+    if (!t || !el.contains(t) || t.disabled) return;
+    const fn = handlers[t.dataset.act];
+    if (fn) {
+      sfx.unlock();
+      fn(t, ev);
+    }
+  });
+}
+
+// ------------------------------------------------------------------ overlays
+function closeAllOverlays() {
+  while (overlays.length) overlays[overlays.length - 1].close(true);
+}
+
+/** Bottom sheet. Returns {el, close}. */
+export function sheet(html, { onClose, dismissable = true, cls = '' } = {}) {
+  const wrap = h(`<div class="overlay"><div class="scrim"></div><div class="sheet ${cls}"><div class="grab"></div>${html}</div></div>`);
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('open')));
+  const o = {
+    el: wrap.querySelector('.sheet'),
+    dismissable,
+    close(instant) {
+      const i = overlays.indexOf(o);
+      if (i >= 0) overlays.splice(i, 1);
+      if (instant) wrap.remove();
+      else {
+        wrap.classList.remove('open');
+        setTimeout(() => wrap.remove(), 320);
+      }
+      if (onClose) onClose();
+    },
+  };
+  if (dismissable) wrap.querySelector('.scrim').addEventListener('click', () => o.close());
+  overlays.push(o);
+  return o;
+}
+
+/** Centered modal. */
+export function modal(html, { onClose, dismissable = true, cls = '' } = {}) {
+  const wrap = h(`<div class="overlay modal-wrap"><div class="scrim"></div><div class="modal ${cls}">${html}</div></div>`);
+  document.body.appendChild(wrap);
+  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('open')));
+  const o = {
+    el: wrap.querySelector('.modal'),
+    dismissable,
+    close(instant) {
+      const i = overlays.indexOf(o);
+      if (i >= 0) overlays.splice(i, 1);
+      if (instant) wrap.remove();
+      else {
+        wrap.classList.remove('open');
+        setTimeout(() => wrap.remove(), 260);
+      }
+      if (onClose) onClose();
+    },
+  };
+  if (dismissable) wrap.querySelector('.scrim').addEventListener('click', () => o.close());
+  overlays.push(o);
+  return o;
+}
+
+export function confirmBox(title, body, okLabel = 'OK', cancelLabel = 'Cancel') {
+  return new Promise((resolve) => {
+    let done = false;
+    const m = modal(`<h3 class="m-title">${esc(title)}</h3><p class="m-body">${body}</p>
+      <div class="m-actions"><button class="btn ghost" data-r="0">${esc(cancelLabel)}</button><button class="btn primary" data-r="1">${esc(okLabel)}</button></div>`,
+    { onClose: () => { if (!done) resolve(false); } });
+    m.el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-r]');
+      if (!b) return;
+      done = true;
+      resolve(b.dataset.r === '1');
+      m.close();
+    });
+  });
+}
+
+export function toast(msg, ms = 1800) {
+  const t = h(`<div class="toast">${msg}</div>`);
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 300);
+  }, ms);
+}
+
+// ------------------------------------------------------------------ components
+export function tier(ovr) {
+  return ovr >= 95 ? 'elite' : ovr >= 90 ? 'gold' : ovr >= 84 ? 'silver' : ovr >= 78 ? 'bronze' : 'base';
+}
+
+export function ovrBadge(ovr, cls = '') {
+  return `<span class="ovr ${tier(ovr)} ${cls}">${ovr}</span>`;
+}
+
+export function teamBadge(t, size = 'md') {
+  const c1 = t.c1 || '#444', c2 = t.c2 || '#999';
+  return `<span class="tbadge ${size}" style="--c1:${c1};--c2:${c2};color:${onColor(c1)}"><span>${esc(t.abbr || '')}</span>${t.dec ? `<em>'${String(t.dec).slice(2)}</em>` : ''}</span>`;
+}
+
+/** "1990s" that stays lowercase-s inside uppercase headings. */
+export const decHtml = (dec) => `<span>${dec}<span class="lc">s</span></span>`;
+
+export function originLabel(key) {
+  const t = teamInfo(key);
+  return t ? t.label : '';
+}
+
+/** Position rank chip, e.g. "#24 QB" (all players in the game at that position). */
+export function rankChip(p, long = false) {
+  const r = rankOf(p);
+  if (!r) return '';
+  const cls = r.rank <= 10 ? 'top10' : r.rank <= 50 ? 'top50' : '';
+  return `<span class="rank ${cls}" title="#${r.rank} of ${r.of}"><b>#${r.rank}</b>${long ? ` <i>of ${r.of} ${p.g}s</i>` : ` <i>${p.g}</i>`}</span>`;
+}
+
+export function playerRow(p, extra = '') {
+  const t = teamInfo(p.from);
+  return `<div class="prow" style="--tc:${t ? t.c1 : '#888'};--tc2:${t ? t.c2 : '#ccc'}">
+    ${ovrBadge(p.ovr)}
+    <div class="prow-main"><div class="prow-name">${esc(p.name)}</div><div class="prow-meta">${esc(p.sub || p.g)} · ${t ? esc(t.label) : ''}${p.y0 ? ` · ${yearsLabel(p)}` : ''}</div></div>
+    ${rankChip(p)}${extra}
+  </div>`;
+}
+
+/** Animate a number counting up inside an element. */
+export function countTo(el, to, ms = 600) {
+  if (!el) return;
+  const from = Number(el.dataset.v || el.textContent) || 0;
+  el.dataset.v = to;
+  if (from === to) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / ms);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/** Move a visual clone of `fromEl` onto `toEl` (FLIP), then call done. */
+export function flyTo(fromEl, toEl, done, ms = 520) {
+  const a = fromEl.getBoundingClientRect();
+  const b = toEl.getBoundingClientRect();
+  const c = fromEl.cloneNode(true);
+  c.classList.add('flying');
+  Object.assign(c.style, { position: 'fixed', left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px', margin: 0, zIndex: 80 });
+  document.body.appendChild(c);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
+  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  const s = Math.max(0.2, Math.min(b.width / a.width, b.height / a.height));
+  c.animate([
+    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+    { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(${(1 + s) / 2}) rotate(-4deg)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 0.2 },
+  ], { duration: ms, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => {
+    c.remove();
+    done && done();
+  };
+}
+
+export function stamp(text, cls = '') {
+  const s = h(`<div class="stamp ${cls}"><span>${text}</span></div>`);
+  document.body.appendChild(s);
+  setTimeout(() => s.classList.add('out'), 1100);
+  setTimeout(() => s.remove(), 1600);
+}
+
+export function emptyState(icon, text) {
+  return `<div class="empty"><div class="empty-ico">${icon}</div><p>${text}</p></div>`;
+}

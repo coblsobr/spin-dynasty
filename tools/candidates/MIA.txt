@@ -1,0 +1,546 @@
+# MIA (Dolphins) candidates. Columns: name | sub-pos | years w/ team in decade | #seasons | baseline | career span | draft (yr rd.pick, ProBowls/AllPro/HOF)
+
+== MIA 1960s (Miami Dolphins)
+-- QB
+Rick Norton | QB | 1966-1969 | 4 | 70 | 1966-1970 | -
+John Stofa | QB | 1966-1969 | 3 | 67 | 1966-1971 | -
+Bob Griese | QB | 1967-1969 | 3 | 67 | 1967-1980 | -
+George Wilson | QB | 1966-1966 | 1 | 60 | 1966-1966 | -
+Dick Wood | QB | 1966-1966 | 1 | 60 | 1962-1966 | -
+Archie Roberts | QB | 1967-1967 | 1 | 60 | 1967-1967 | -
+-- RB
+Stan Mitchell | RB | 1966-1969 | 4 | 70 | 1966-1970 | -
+Sam Price | RB | 1966-1968 | 3 | 67 | 1966-1968 | -
+Joe Auer | RB | 1966-1967 | 2 | 64 | 1964-1968 | -
+George Chesser | RB | 1966-1967 | 2 | 64 | 1966-1967 | -
+Gene Mingo | RB | 1966-1967 | 2 | 64 | 1960-1970 | -
+Jack Harper | RB | 1967-1968 | 2 | 64 | 1967-1968 | -
+Larry Csonka | RB | 1968-1969 | 2 | 64 | 1968-1979 | -
+-- WR
+Karl Noonan | WR | 1966-1969 | 4 | 70 | 1966-1971 | -
+Howard Twilley | WR | 1966-1969 | 4 | 70 | 1966-1976 | -
+Frank Jackson | WR | 1966-1967 | 2 | 64 | 1961-1967 | -
+John Roderick | WR | 1966-1967 | 2 | 64 | 1966-1968 | -
+Jack Clancy | WR | 1967-1969 | 2 | 64 | 1967-1970 | -
+Bill Darnall | WR | 1968-1969 | 2 | 64 | 1968-1969 | -
+Jimmy Hines | WR | 1968-1969 | 2 | 64 | 1968-1970 | -
+Gene Milton | WR | 1968-1969 | 2 | 64 | 1968-1969 | -
+-- TE
+Doug Moreau | TE | 1966-1969 | 4 | 70 | 1966-1969 | -
+Larry Seiple | TE | 1967-1969 | 3 | 67 | 1967-1977 | -
+Bill Cronin | TE | 1966-1966 | 1 | 60 | 1965-1966 | -
+Dave Kocourek | TE | 1966-1966 | 1 | 60 | 1960-1968 | -
+Preston Carpenter | TE | 1967-1967 | 1 | 60 | 1960-1967 | -
+-- OL
+Tom Goode | C | 1966-1969 | 4 | 70 | 1962-1970 | -
+Norm Evans | OT | 1966-1969 | 4 | 70 | 1965-1978 | -
+Billy Neighbors | OG | 1966-1969 | 4 | 70 | 1962-1969 | -
+Maxie Williams | OT | 1966-1969 | 4 | 70 | 1965-1970 | -
+Freddie Woodson | OG | 1967-1969 | 3 | 67 | 1967-1969 | -
+Ken Rice | OT | 1966-1967 | 2 | 64 | 1961-1967 | -
+Charlie Fowler | OG | 1967-1968 | 2 | 64 | 1967-1968 | -
+Jack Pyburn | OT | 1967-1968 | 2 | 64 | 1967-1968 | -
+Doug Crusan | OT | 1968-1969 | 2 | 64 | 1968-1974 | -
+Jim Higgins | OT | 1966-1966 | 1 | 60 | 1966-1966 | -
+-- DL
+Mel Branch | DE | 1966-1968 | 3 | 67 | 1960-1968 | -
+Tom Nomina | DT | 1966-1968 | 3 | 67 | 1963-1968 | -
+John Richardson | DT | 1967-1969 | 3 | 67 | 1967-1973 | -
+Jim Riley | DE | 1967-1969 | 3 | 67 | 1967-1971 | -
+Ed Cooke | DE | 1966-1967 | 2 | 64 | 1960-1967 | -
+Rich Zecher | DT | 1966-1967 | 2 | 64 | 1965-1967 | -
+Ray Jacobs | DT | 1967-1968 | 2 | 64 | 1963-1969 | -
+Manny Fernandez | DT | 1968-1969 | 2 | 64 | 1968-1975 | -
+Bob Joswick | DE | 1968-1969 | 2 | 64 | 1968-1969 | -
+-- LB
+Frank Emanuel | MLB | 1966-1969 | 4 | 70 | 1966-1970 | -
+Bob Bruggers | LB | 1966-1968 | 3 | 67 | 1966-1971 | -
+Wahoo McDaniel | LB | 1966-1968 | 3 | 67 | 1960-1968 | -
+Tom Erlandson | LB | 1966-1967 | 2 | 64 | 1962-1968 | -
+John Bramlett | OLB | 1967-1968 | 2 | 64 | 1965-1971 | -
+Randy Edmunds | OLB | 1968-1969 | 2 | 64 | 1968-1972 | -
+Ed Weisacosky | OLB | 1968-1969 | 2 | 64 | 1967-1972 | -
+Jack Rudolph | LB | 1966-1966 | 1 | 60 | 1960-1966 | -
+-- DB
+Bob Petrella | S | 1966-1969 | 4 | 70 | 1966-1971 | -
+Jimmy Warren | CB | 1966-1969 | 4 | 70 | 1964-1977 | -
+Dick Westmoreland | CB | 1966-1969 | 4 | 70 | 1963-1969 | -
+Bob Neff | DB | 1966-1968 | 3 | 67 | 1966-1968 | -
+Willie West | S | 1966-1968 | 3 | 67 | 1960-1968 | -
+Pete Jaquess | DB | 1966-1967 | 2 | 64 | 1964-1970 | -
+Tom Beier | DB | 1967-1969 | 2 | 64 | 1967-1969 | -
+Mack Lamb | CB | 1967-1968 | 2 | 64 | 1967-1968 | -
+Dick Anderson | S | 1968-1969 | 2 | 64 | 1968-1977 | -
+John McGeever | DB | 1966-1966 | 1 | 60 | 1962-1966 | -
+-- ST
+Jimmy Keyes | K | 1968-1969 | 2 | 64 | 1968-1969 | -
+Booth Lusteg | K | 1967-1967 | 1 | 60 | 1966-1969 | -
+Karl Kremser | K | 1969-1969 | 1 | 60 | 1969-1970 | -
+
+== MIA 1970s (Miami Dolphins)
+-- QB
+Bob Griese | QB | 1970-1979 | 10 | 78 | 1967-1980 | -
+Don Strock | QB | 1974-1979 | 6 | 77 | 1974-1989 | -
+Earl Morrall | QB | 1972-1976 | 5 | 74 | 1960-1976 | -
+Jim Del Gaizo | QB | 1972-1975 | 2 | 64 | 1972-1975 | -
+Guy Benjamin | QB | 1978-1979 | 2 | 64 | 1978-1983 | -
+John Stofa | QB | 1970-1970 | 1 | 60 | 1966-1971 | -
+-- RB
+Larry Csonka | RB | 1970-1979 | 6 | 77 | 1968-1979 | -
+Hubert Ginn | RB | 1970-1975 | 6 | 77 | 1970-1978 | -
+Mercury Morris | RB | 1970-1975 | 6 | 77 | 1969-1976 | -
+Jim Kiick | RB | 1970-1974 | 5 | 74 | 1968-1977 | -
+Don Nottingham | RB | 1973-1977 | 5 | 74 | 1971-1977 | -
+Benny Malone | RB | 1974-1978 | 5 | 74 | 1974-1979 | -
+Norm Bulaich | RB | 1975-1979 | 5 | 74 | 1970-1979 | -
+-- WR
+Howard Twilley | WR | 1970-1976 | 7 | 78 | 1966-1976 | -
+Nat Moore | WR | 1974-1979 | 6 | 77 | 1974-1986 | -
+Paul Warfield | WR | 1970-1974 | 5 | 74 | 1964-1977 | -
+Duriel Harris | WR | 1976-1979 | 4 | 70 | 1976-1985 | -
+Marlin Briscoe | WR | 1972-1974 | 3 | 67 | 1968-1976 | -
+Freddie Solomon | WR | 1975-1977 | 3 | 67 | 1975-1985 | -
+Karl Noonan | WR | 1970-1971 | 2 | 64 | 1966-1971 | -
+Willie Richardson | WR | 1970-1971 | 2 | 64 | 1963-1971 | -
+-- TE
+Jim Mandich | TE | 1970-1977 | 8 | 78 | 1970-1978 | -
+Larry Seiple | TE | 1970-1977 | 8 | 78 | 1967-1977 | -
+Marv Fleming | TE | 1970-1974 | 5 | 74 | 1963-1974 | -
+Andre Tillman | TE | 1975-1978 | 4 | 70 | 1975-1978 | -
+Loaird McCreary | TE | 1976-1978 | 3 | 67 | 1976-1979 | -
+-- OL
+Bob Kuechenberg | OG | 1970-1979 | 10 | 78 | 1970-1983 | -
+Jim Langer | C | 1970-1979 | 10 | 78 | 1970-1981 | -
+Larry Little | OG | 1970-1979 | 10 | 78 | 1967-1980 | -
+Wayne Moore | OT | 1970-1978 | 9 | 78 | 1970-1978 | -
+Ed Newman | OG | 1973-1979 | 7 | 78 | 1973-1984 | -
+Norm Evans | OT | 1970-1975 | 6 | 77 | 1965-1978 | -
+Doug Crusan | OT | 1970-1974 | 5 | 74 | 1968-1974 | -
+Mel Mitchell | OG | 1976-1978 | 3 | 67 | 1976-1980 | -
+Mike Current | OT | 1977-1979 | 3 | 67 | 1967-1979 | -
+Bob DeMarco | C | 1970-1971 | 2 | 64 | 1961-1975 | -
+-- DL
+Vern Den Herder | DE | 1971-1979 | 9 | 78 | 1971-1982 | -
+Bob Heinz | DT | 1970-1977 | 7 | 78 | 1969-1978 | -
+Bill Stanfill | DE | 1970-1976 | 7 | 78 | 1969-1976 | -
+Manny Fernandez | DT | 1970-1975 | 6 | 77 | 1968-1975 | -
+Maulty Moore | DT | 1972-1974 | 3 | 67 | 1972-1976 | -
+Randy Crowder | DT | 1974-1976 | 3 | 67 | 1974-1980 | -
+Don Reese | DT | 1974-1976 | 3 | 67 | 1974-1981 | -
+Wally Pesuit | DE | 1976-1978 | 3 | 67 | 1976-1980 | -
+Carl Barisich | DT | 1977-1979 | 3 | 67 | 1973-1981 | -
+-- LB
+Bob Matheson | OLB | 1971-1979 | 9 | 78 | 1967-1979 | -
+Mike Kolen | OLB | 1970-1977 | 7 | 78 | 1970-1977 | -
+Nick Buoniconti | MLB | 1970-1976 | 6 | 77 | 1962-1976 | -
+Doug Swift | OLB | 1970-1975 | 6 | 77 | 1970-1975 | -
+Larry Ball | LB | 1972-1978 | 5 | 74 | 1972-1978 | -
+Steve Towle | ILB | 1975-1979 | 5 | 74 | 1975-1980 | -
+Jesse Powell | OLB | 1970-1973 | 4 | 70 | 1969-1973 | -
+Earnest Rhone | LB | 1975-1979 | 4 | 70 | 1975-1984 | -
+-- DB
+Tim Foley | CB | 1970-1979 | 10 | 78 | 1970-1980 | -
+Curtis Johnson | CB | 1970-1978 | 9 | 78 | 1970-1978 | -
+Charlie Babb | S | 1972-1979 | 8 | 78 | 1972-1979 | -
+Dick Anderson | S | 1970-1977 | 7 | 78 | 1968-1977 | -
+Jake Scott | S | 1970-1975 | 6 | 77 | 1970-1978 | -
+Lloyd Mumphord | CB | 1970-1974 | 5 | 74 | 1969-1978 | -
+Henry Stuckey | CB | 1972-1974 | 3 | 67 | 1972-1976 | -
+Jeris White | CB | 1974-1976 | 3 | 67 | 1974-1982 | -
+Norris Thomas | CB | 1977-1979 | 3 | 67 | 1977-1984 | -
+Bob Petrella | DB | 1970-1971 | 2 | 64 | 1966-1971 | -
+-- ST
+Garo Yepremian | K | 1970-1978 | 9 | 78 | 1966-1981 | -
+George Roberts | P | 1978-1979 | 2 | 64 | 1978-1982 | -
+Karl Kremser | K | 1970-1970 | 1 | 60 | 1969-1970 | -
+Mike Michel | P | 1977-1977 | 1 | 60 | 1977-1978 | -
+
+== MIA 1980s (Miami Dolphins)
+-- QB
+Dan Marino | QB | 1983-1989 | 7 | 92 | 1983-1999 | 1983 r1.27 PB9/AP3/HOF
+Don Strock | QB | 1980-1987 | 8 | 78 | 1974-1989 | -
+David Woodley | QB | 1980-1983 | 4 | 72 | 1980-1985 | 1980 r8.214 PB0/AP0
+Ron Jaworski | QB | 1987-1988 | 2 | 64 | 1974-1989 | -
+Kyle Mackey | QB | 1987-1987 | 1 | 64 | 1984-1989 | 1984 r11.296 PB0/AP0
+Scott Secules | QB | 1989-1989 | 1 | 64 | 1988-1993 | 1988 r6.151 PB0/AP0
+-- RB
+Woody Bennett | RB | 1980-1988 | 9 | 78 | 1979-1988 | -
+Tony Nathan | RB | 1980-1987 | 8 | 78 | 1979-1987 | -
+Lorenzo Hampton | RB | 1985-1989 | 5 | 74 | 1985-1989 | 1985 r1.27 PB0/AP0
+Ron Davenport | RB | 1985-1989 | 5 | 74 | 1985-1989 | 1985 r6.167 PB0/AP0
+Andra Franklin | RB | 1981-1984 | 4 | 74 | 1981-1984 | 1981 r2.56 PB1/AP0
+Tommy Vigorito | RB | 1981-1985 | 4 | 72 | 1981-1985 | 1981 r5.138 PB0/AP0
+Joe Carter | RB | 1984-1986 | 3 | 72 | 1984-1986 | 1984 r4.109 PB0/AP0
+-- WR
+Mark Clayton | WR | 1983-1989 | 7 | 82 | 1983-1993 | 1983 r8.223 PB5/AP0
+Jim Jensen | WR | 1981-1989 | 9 | 78 | 1981-1991 | 1981 r11.291 PB0/AP0
+Mark Duper | WR | 1982-1989 | 8 | 78 | 1982-1992 | 1982 r2.52 PB3/AP0
+Nat Moore | WR | 1980-1986 | 7 | 78 | 1974-1986 | -
+Jimmy Cefalo | WR | 1980-1984 | 5 | 74 | 1978-1984 | -
+Duriel Harris | WR | 1980-1985 | 5 | 74 | 1976-1985 | -
+James Pruitt | WR | 1986-1988 | 3 | 72 | 1986-1990 | 1986 r4.107 PB0/AP0
+Scott Schwedes | WR | 1987-1989 | 3 | 72 | 1987-1990 | 1987 r2.56 PB0/AP0
+-- TE
+Bruce Hardy | TE | 1980-1989 | 10 | 78 | 1978-1989 | -
+Joe Rose | TE | 1980-1985 | 6 | 77 | 1980-1987 | 1980 r7.185 PB0/AP0
+Dan Johnson | TE | 1983-1987 | 5 | 74 | 1983-1987 | 1982 r7.170 PB0/AP0
+Ferrell Edmunds | TE | 1988-1989 | 2 | 70 | 1988-1994 | 1988 r3.73 PB2/AP0
+Brian Kinchen | TE | 1988-1989 | 2 | 66 | 1988-2003 | 1988 r12.320 PB0/AP0
+-- OL
+Dwight Stephenson | C | 1980-1987 | 8 | 95 | 1980-1987 | 1980 r2.48 PB5/AP4/HOF
+Ronnie Lee | OT | 1980-1989 | 9 | 78 | 1979-1992 | -
+Jon Giesler | OT | 1980-1988 | 9 | 78 | 1979-1988 | -
+Roy Foster | OG | 1982-1989 | 8 | 78 | 1982-1993 | 1982 r1.24 PB2/AP0
+Cleveland Green | OT | 1980-1986 | 7 | 78 | 1979-1986 | -
+Jeff Toews | OG | 1980-1985 | 6 | 77 | 1979-1985 | -
+Eric Laakso | OT | 1980-1984 | 5 | 74 | 1978-1984 | -
+Ed Newman | OG | 1980-1984 | 5 | 74 | 1973-1984 | -
+Jeff Dellenbach | OT | 1985-1989 | 5 | 74 | 1985-1999 | 1985 r4.111 PB0/AP0
+Tom Toth | OG | 1986-1989 | 4 | 72 | 1986-1990 | 1985 r4.102 PB0/AP0
+-- DL
+Doug Betters | DE | 1980-1987 | 8 | 78 | 1978-1987 | -
+Bill Barnett | DE | 1980-1985 | 6 | 77 | 1980-1985 | 1980 r3.75 PB0/AP0
+Bob Baumhower | NT | 1980-1986 | 6 | 77 | 1977-1986 | -
+Kim Bokamper | DE | 1980-1985 | 6 | 77 | 1977-1985 | -
+Steve Clark | DT | 1982-1985 | 4 | 72 | 1982-1985 | 1982 r9.239 PB0/AP0
+Mike Charles | NT | 1983-1986 | 4 | 72 | 1983-1991 | 1983 r2.55 PB0/AP0
+T.J. Turner | DE | 1986-1989 | 4 | 72 | 1986-1992 | 1986 r3.81 PB0/AP0
+George Little | DT | 1985-1987 | 3 | 72 | 1985-1987 | 1985 r3.65 PB0/AP0
+John Bosa | DE | 1987-1989 | 3 | 72 | 1987-1989 | 1987 r1.16 PB0/AP0
+-- LB
+John Offerdahl | ILB | 1986-1989 | 4 | 83 | 1986-1993 | 1986 r2.52 PB5/AP1
+Bob Brudzinski | OLB | 1981-1989 | 9 | 78 | 1977-1989 | -
+Mark Brown | ILB | 1983-1988 | 6 | 77 | 1983-1990 | 1983 r9.250 PB0/AP0
+Hugh Green | OLB | 1985-1989 | 5 | 77 | 1981-1991 | 1981 r1.7 PB2/AP0
+A.J. Duhe | ILB | 1980-1984 | 5 | 74 | 1977-1984 | -
+Earnest Rhone | ILB | 1980-1984 | 5 | 74 | 1975-1984 | -
+Jackie Shipp | ILB | 1984-1988 | 5 | 74 | 1984-1989 | 1984 r1.14 PB0/AP0
+Charles Bowser | OLB | 1982-1985 | 4 | 72 | 1982-1985 | 1982 r4.108 PB0/AP0
+-- DB
+Don McNeal | CB | 1980-1989 | 9 | 78 | 1980-1989 | 1980 r1.21 PB0/AP0
+Glenn Blackwood | S | 1980-1987 | 8 | 78 | 1979-1987 | -
+Paul Lankford | CB | 1982-1989 | 8 | 78 | 1982-1991 | 1982 r3.80 PB0/AP0
+William Judson | CB | 1982-1989 | 8 | 78 | 1982-1989 | 1981 r8.208 PB0/AP0
+Mike Kozlowski | S | 1981-1986 | 6 | 77 | 1979-1986 | -
+Lyle Blackwood | S | 1981-1986 | 6 | 77 | 1973-1986 | -
+Fulton Walker | CB | 1981-1985 | 5 | 74 | 1981-1986 | 1981 r6.154 PB0/AP0
+Bud Brown | S | 1984-1988 | 5 | 74 | 1984-1988 | 1984 r11.305 PB0/AP0
+Mike Smith | DB | 1985-1987 | 3 | 72 | 1985-1987 | 1985 r4.91 PB0/AP0
+Reyna Thompson | CB | 1986-1988 | 3 | 72 | 1986-1993 | 1986 r9.247 PB1/AP0
+-- ST
+Reggie Roby | P | 1983-1989 | 7 | 82 | 1983-1998 | 1983 r6.167 PB3/AP2
+Uwe von Schamann | K | 1980-1984 | 5 | 74 | 1979-1984 | -
+Fuad Reveiz | K | 1985-1988 | 4 | 73 | 1985-1995 | 1985 r7.195 PB1/AP0
+Tom Orosz | P | 1981-1982 | 2 | 64 | 1981-1984 | -
+
+== MIA 1990s (Miami Dolphins)
+-- QB
+Dan Marino | QB | 1990-1999 | 10 | 95 | 1983-1999 | 1983 r1.27 PB9/AP3/HOF
+Scott Secules | QB | 1990-1992 | 3 | 72 | 1988-1993 | 1988 r6.151 PB0/AP0
+Scott Mitchell | QB | 1991-1993 | 3 | 69 | 1991-2001 | 1990 r4.93 PB0/AP0
+Bernie Kosar | QB | 1994-1996 | 3 | 67 | 1985-1996 | -
+Damon Huard | QB | 1997-1999 | 3 | 67 | 1997-2008 | -
+Craig Erickson | QB | 1996-1998 | 3 | 67 | 1992-1999 | -
+-- RB
+Bernie Parmalee | RB | 1992-1998 | 7 | 78 | 1992-2000 | -
+Mark Higgs | RB | 1990-1994 | 5 | 73 | 1988-1994 | 1988 r8.205 PB0/AP0
+Keith Byars | FB | 1993-1996 | 4 | 73 | 1986-1998 | 1986 r1.10 PB1/AP0
+Stanley Pritchett | FB | 1996-1999 | 4 | 72 | 1996-2004 | 1996 r4.118 PB0/AP0
+Aaron Craver | RB | 1991-1994 | 4 | 72 | 1991-1999 | 1991 r3.60 PB0/AP0
+Robert Wilson | RB | 1994-1996 | 3 | 72 | 1991-1996 | 1991 r3.80 PB0/AP0
+Sammie Smith | RB | 1990-1991 | 2 | 71 | 1989-1992 | 1989 r1.9 PB0/AP0
+-- WR
+O.J. McDuffie | WR | 1993-1999 | 7 | 78 | 1993-2001 | 1993 r1.25 PB0/AP0
+Scott Miller | WR | 1991-1996 | 6 | 76 | 1991-1996 | 1991 r9.246 PB0/AP0
+Tony Martin | WR | 1990-1999 | 5 | 74 | 1990-2000 | 1989 r5.126 PB1/AP0
+Mark Clayton | WR | 1990-1992 | 3 | 74 | 1983-1993 | 1983 r8.223 PB5/AP0
+Mike Williams | WR | 1991-1995 | 5 | 73 | 1989-1995 | 1989 r10.269 PB0/AP0
+Fred Banks | WR | 1990-1993 | 4 | 72 | 1985-1993 | 1985 r8.203 PB0/AP0
+Mark Duper | WR | 1990-1992 | 3 | 72 | 1982-1992 | 1982 r2.52 PB3/AP0
+Irving Fryar | WR | 1993-1995 | 3 | 72 | 1984-2000 | 1984 r1.1 PB5/AP0
+-- TE
+Keith Jackson | TE | 1992-1994 | 3 | 80 | 1988-1996 | 1988 r1.13 PB5/AP3
+Greg Baty | TE | 1990-1994 | 5 | 74 | 1986-1994 | 1986 r8.220 PB0/AP0
+Ferrell Edmunds | TE | 1990-1992 | 3 | 74 | 1988-1994 | 1988 r3.73 PB2/AP0
+Troy Drayton | TE | 1996-1999 | 4 | 72 | 1993-2000 | 1993 r2.39 PB0/AP0
+Frank Wainright | TE | 1995-1998 | 4 | 71 | 1991-2000 | 1991 r8.210 PB0/AP0
+-- OL
+Richmond Webb | OT | 1990-1999 | 10 | 93 | 1990-2002 | 1990 r1.9 PB7/AP2
+Keith Sims | OG | 1990-1997 | 8 | 78 | 1990-2000 | 1990 r2.39 PB3/AP0
+Bert Weidner | OG | 1990-1995 | 6 | 78 | 1990-1995 | 1989 r11.288 PB0/AP0
+Tim Ruddy | C | 1994-1999 | 6 | 77 | 1994-2003 | 1994 r2.65 PB1/AP0
+Jeff Dellenbach | OT | 1990-1994 | 5 | 74 | 1985-1999 | 1985 r4.111 PB0/AP0
+Mark Dennis | OT | 1990-1993 | 4 | 72 | 1987-1996 | 1987 r8.212 PB0/AP0
+James Brown | OT | 1996-1999 | 4 | 72 | 1993-2000 | 1992 r3.82 PB0/AP0
+Jeff Uhlenhake | C | 1990-1993 | 4 | 72 | 1989-1997 | 1989 r5.121 PB0/AP0
+Brent Smith | OT | 1997-1999 | 3 | 72 | 1997-2003 | 1997 r3.96 PB0/AP0
+Jeff Buckey | OG | 1996-1998 | 3 | 72 | 1996-1999 | 1996 r7.230 PB0/AP0
+-- DL
+Jeff Cross | DE | 1990-1995 | 6 | 78 | 1988-1995 | 1988 r9.239 PB1/AP0
+Jason Taylor | DE | 1997-1999 | 3 | 77 | 1997-2011 | 1997 r3.73 PB6/AP3/HOF
+Tim Bowens | DT | 1994-1999 | 6 | 76 | 1994-2004 | 1994 r1.20 PB2/AP0
+Chuck Klingbeil | NT | 1991-1995 | 5 | 74 | 1991-1995 | -
+Trace Armstrong | DE | 1995-1999 | 5 | 74 | 1989-2003 | 1989 r1.12 PB1/AP0
+Marco Coleman | DE | 1992-1995 | 4 | 72 | 1992-2005 | 1992 r1.12 PB1/AP0
+Daryl Gardener | DT | 1996-1999 | 4 | 72 | 1996-2003 | 1996 r1.20 PB0/AP0
+Alfred Oglesby | NT | 1990-1992 | 3 | 72 | 1990-1995 | 1990 r3.66 PB0/AP0
+T.J. Turner | DE | 1990-1992 | 3 | 71 | 1986-1992 | 1986 r3.81 PB0/AP0
+-- LB
+Zach Thomas | MLB | 1996-1999 | 4 | 85 | 1996-2008 | 1996 r5.154 PB7/AP5/HOF
+John Offerdahl | ILB | 1990-1993 | 4 | 82 | 1986-1993 | 1986 r2.52 PB5/AP1
+Dwight Hollier | OLB | 1992-1999 | 8 | 78 | 1992-2000 | 1992 r4.97 PB0/AP0
+Bryan Cox | OLB | 1991-1995 | 5 | 77 | 1991-2002 | 1991 r5.113 PB3/AP0
+Chris Singleton | OLB | 1993-1996 | 4 | 74 | 1990-1996 | 1990 r1.8 PB0/AP0
+David Griggs | OLB | 1990-1993 | 4 | 72 | 1989-1994 | 1989 r7.186 PB0/AP0
+Cliff Odom | ILB | 1990-1993 | 4 | 71 | 1980-1993 | 1980 r3.72 PB0/AP0
+O.J. Brigance | LB | 1996-1999 | 4 | 70 | 1996-2002 | -
+-- DB
+J.B. Brown | CB | 1990-1996 | 7 | 78 | 1989-2000 | 1989 r12.315 PB0/AP0
+Troy Vincent | CB | 1992-1995 | 4 | 78 | 1992-2006 | 1992 r1.7 PB5/AP1
+Louis Oliver | S | 1990-1996 | 6 | 77 | 1989-1996 | 1989 r1.25 PB0/AP0
+Sam Madison | CB | 1997-1999 | 3 | 75 | 1997-2008 | 1997 r2.44 PB4/AP2
+Calvin Jackson | CB | 1995-1999 | 5 | 74 | 1995-1999 | -
+Terrell Buckley | CB | 1995-1999 | 5 | 74 | 1992-2005 | 1992 r1.5 PB0/AP0
+Bobby Harden | S | 1990-1993 | 4 | 72 | 1990-1993 | 1990 r12.315 PB0/AP0
+Jarvis Williams | S | 1990-1993 | 4 | 72 | 1988-1994 | 1988 r2.42 PB0/AP0
+Chris Green | CB | 1991-1994 | 4 | 72 | 1991-1995 | 1991 r7.191 PB0/AP0
+Shawn Wooden | S | 1996-1999 | 4 | 72 | 1996-2003 | 1996 r6.189 PB0/AP0
+-- ST
+Pete Stoyanovich | K | 1990-1995 | 6 | 77 | 1989-2000 | 1989 r8.203 PB0/AP1
+Reggie Roby | P | 1990-1992 | 3 | 72 | 1983-1998 | 1983 r6.167 PB3/AP2
+John Kidd | P | 1994-1997 | 4 | 71 | 1984-1998 | 1984 r5.128 PB0/AP0
+Olindo Mare | K | 1997-1999 | 3 | 67 | 1997-2012 | -
+
+== MIA 2000s (Miami Dolphins)
+-- QB
+Jay Fiedler | QB | 2000-2004 | 5 | 73 | 1994-2005 | -
+Sage Rosenfels | QB | 2002-2005 | 4 | 71 | 2001-2011 | 2001 r4.109 PB0/AP0
+John Beck | QB | 2007-2008 | 2 | 69 | 2007-2011 | 2007 r2.40 PB0/AP0
+Cleo Lemon | QB | 2005-2007 | 3 | 67 | 2004-2008 | -
+A.J. Feeley | QB | 2004-2005 | 2 | 66 | 2001-2011 | 2001 r5.155 PB0/AP0
+Chad Henne | QB | 2008-2009 | 2 | 66 | 2008-2022 | 2008 r2.57 PB0/AP0
+-- RB
+Ricky Williams | RB | 2002-2009 | 6 | 78 | 1999-2011 | 1999 r1.5 PB1/AP1
+Travis Minor | RB | 2001-2006 | 6 | 77 | 2001-2008 | 2001 r3.85 PB0/AP0
+Ronnie Brown | RB | 2005-2009 | 5 | 76 | 2005-2014 | 2005 r1.2 PB1/AP0
+Rob Konrad | FB | 2000-2004 | 5 | 73 | 1999-2004 | 1999 r2.43 PB0/AP0
+Deon Dyer | FB | 2000-2002 | 3 | 72 | 2000-2002 | 2000 r4.117 PB0/AP0
+Patrick Cobbs | RB | 2006-2009 | 4 | 70 | 2006-2010 | -
+Leonard Henry | RB | 2002-2003 | 2 | 70 | 2002-2003 | 2002 r7.241 PB0/AP0
+-- WR
+Chris Chambers | WR | 2001-2007 | 7 | 78 | 2001-2010 | 2001 r2.52 PB1/AP0
+Marty Booker | WR | 2004-2007 | 4 | 73 | 1999-2009 | 1999 r3.78 PB1/AP0
+Oronde Gadsden | WR | 2000-2003 | 4 | 70 | 1995-2003 | -
+Derek Hagan | WR | 2006-2008 | 3 | 70 | 2006-2014 | 2006 r3.82 PB0/AP0
+Ted Ginn | WR | 2007-2009 | 3 | 70 | 2007-2019 | 2007 r1.9 PB0/AP0
+Dedric Ward | WR | 2001-2002 | 2 | 68 | 1997-2003 | 1997 r3.88 PB0/AP0
+James McKnight | WR | 2001-2003 | 3 | 67 | 1994-2003 | -
+Wes Welker | WR | 2004-2006 | 3 | 67 | 2004-2015 | -
+-- TE
+Randy McMichael | TE | 2002-2006 | 5 | 74 | 2002-2012 | 2002 r4.114 PB0/AP0
+Ed Perry | TE | 2000-2004 | 4 | 72 | 1997-2005 | 1997 r6.177 PB0/AP0
+Jed Weaver | TE | 2000-2002 | 3 | 72 | 1999-2004 | 1999 r7.208 PB0/AP0
+Alonzo Mayes | TE | 2000-2001 | 2 | 68 | 1998-2001 | 1998 r4.94 PB0/AP0
+Hunter Goodwin | TE | 2000-2001 | 2 | 67 | 1996-2003 | 1996 r4.97 PB0/AP0
+-- OL
+Vernon Carey | OT | 2004-2009 | 6 | 77 | 2004-2011 | 2004 r1.19 PB0/AP0
+Tim Ruddy | C | 2000-2003 | 4 | 73 | 1994-2003 | 1994 r2.65 PB1/AP0
+Todd Wade | OT | 2000-2003 | 4 | 72 | 2000-2007 | 2000 r2.53 PB0/AP0
+Rex Hadnot | OG | 2004-2007 | 4 | 72 | 2004-2012 | 2004 r6.174 PB0/AP0
+Seth McKinney | C | 2002-2005 | 4 | 72 | 2002-2009 | 2002 r3.90 PB0/AP0
+Anthony Alabi | OT | 2005-2007 | 3 | 72 | 2005-2007 | 2005 r5.162 PB0/AP0
+Jake Long | OT | 2008-2009 | 2 | 72 | 2008-2016 | 2008 r1.1 PB4/AP1
+Wade Smith | OT | 2003-2006 | 3 | 71 | 2003-2013 | 2003 r3.78 PB1/AP0
+Jeno James | OG | 2004-2006 | 3 | 71 | 2000-2006 | 2000 r6.182 PB0/AP0
+Mark Dixon | OT | 2000-2003 | 4 | 70 | 1998-2003 | -
+-- DL
+Jason Taylor | DE | 2000-2009 | 9 | 95 | 1997-2011 | 1997 r3.73 PB6/AP3/HOF
+David Bowens | DE | 2001-2006 | 6 | 77 | 1999-2010 | 1999 r5.158 PB0/AP0
+Tim Bowens | DT | 2000-2004 | 5 | 75 | 1994-2004 | 1994 r1.20 PB2/AP0
+Matt Roth | DE | 2005-2009 | 5 | 74 | 2005-2011 | 2005 r2.46 PB0/AP0
+Jermaine Haley | DT | 2000-2002 | 3 | 72 | 2000-2004 | 1999 r7.232 PB0/AP0
+Jeff Zgonina | DT | 2003-2006 | 4 | 71 | 1993-2009 | 1993 r7.185 PB0/AP0
+Vonnie Holliday | DT | 2005-2008 | 4 | 71 | 1998-2012 | 1998 r1.19 PB0/AP0
+Paul Soliai | NT | 2007-2009 | 3 | 71 | 2007-2016 | 2007 r4.108 PB1/AP0
+Adewale Ogunleye | DE | 2000-2003 | 4 | 70 | 2000-2009 | -
+-- LB
+Zach Thomas | MLB | 2000-2007 | 8 | 95 | 1996-2008 | 1996 r5.154 PB7/AP5/HOF
+Junior Seau | OLB | 2003-2005 | 3 | 74 | 1990-2009 | 1990 r1.5 PB12/AP6/HOF
+Channing Crowder | OLB | 2005-2009 | 5 | 73 | 2005-2010 | 2005 r3.70 PB0/AP0
+Joey Porter | OLB | 2007-2009 | 3 | 73 | 1999-2011 | 1999 r3.73 PB4/AP1
+Morlon Greenwood | OLB | 2001-2004 | 4 | 72 | 2001-2008 | 2001 r3.88 PB0/AP0
+Derrick Pope | OLB | 2004-2007 | 4 | 72 | 2004-2007 | 2004 r7.222 PB0/AP0
+Quentin Moses | OLB | 2007-2009 | 3 | 72 | 2007-2010 | 2007 r3.65 PB0/AP0
+Scott Galyon | OLB | 2000-2002 | 3 | 71 | 1996-2002 | 1996 r6.182 PB0/AP0
+-- DB
+Sam Madison | CB | 2000-2005 | 6 | 84 | 1997-2008 | 1997 r2.44 PB4/AP2
+Patrick Surtain | CB | 2000-2004 | 5 | 79 | 1998-2008 | 1998 r2.44 PB3/AP1
+Yeremiah Bell | S | 2004-2009 | 6 | 76 | 2004-2013 | 2003 r6.213 PB1/AP0
+Brock Marion | S | 2000-2003 | 4 | 75 | 1993-2004 | 1993 r7.196 PB3/AP0
+Arturo Freeman | S | 2000-2004 | 5 | 74 | 2000-2004 | 2000 r5.152 PB0/AP0
+Jason Allen | S | 2006-2009 | 4 | 72 | 2006-2012 | 2006 r1.16 PB0/AP0
+Michael Lehan | CB | 2006-2008 | 3 | 72 | 2003-2008 | 2003 r5.152 PB0/AP0
+Will Allen | CB | 2006-2009 | 4 | 71 | 2001-2011 | 2001 r1.22 PB0/AP0
+Travares Tillman | S | 2005-2007 | 3 | 71 | 2000-2007 | 2000 r2.58 PB0/AP0
+Trent Gamble | S | 2000-2003 | 4 | 70 | 2000-2003 | -
+-- ST
+Olindo Mare | K | 2000-2006 | 7 | 78 | 1997-2012 | -
+Brandon Fields | P | 2007-2009 | 3 | 72 | 2007-2014 | 2007 r7.225 PB1/AP0
+Matt Turk | P | 2000-2004 | 4 | 70 | 1995-2011 | -
+Donnie Jones | P | 2005-2006 | 2 | 66 | 2005-2018 | 2004 r7.224 PB0/AP0
+
+== MIA 2010s (Miami Dolphins)
+-- QB
+Matt Moore | QB | 2011-2017 | 7 | 78 | 2007-2020 | -
+Ryan Tannehill | QB | 2012-2018 | 7 | 78 | 2012-2023 | 2012 r1.8 PB1/AP0
+David Fales | QB | 2017-2018 | 2 | 69 | 2014-2019 | 2014 r6.183 PB0/AP0
+Pat Devlin | QB | 2011-2013 | 3 | 67 | 2011-2015 | -
+Chad Henne | QB | 2010-2011 | 2 | 65 | 2008-2022 | 2008 r2.57 PB0/AP0
+Josh Rosen | QB | 2019-2019 | 1 | 65 | 2018-2021 | 2018 r1.10 PB0/AP0
+-- RB
+Lamar Miller | RB | 2012-2015 | 4 | 73 | 2012-2020 | 2012 r4.97 PB1/AP0
+Daniel Thomas | RB | 2011-2014 | 4 | 72 | 2011-2014 | 2011 r2.62 PB0/AP0
+Kenyan Drake | RB | 2016-2018 | 3 | 71 | 2016-2022 | 2016 r3.73 PB0/AP0
+Jay Ajayi | RB | 2015-2016 | 2 | 71 | 2015-2018 | 2015 r5.149 PB1/AP0
+Damien Williams | RB | 2014-2017 | 4 | 70 | 2014-2021 | -
+Lex Hilliard | RB | 2010-2011 | 2 | 69 | 2009-2012 | 2008 r6.204 PB0/AP0
+Kalen Ballage | RB | 2018-2019 | 2 | 69 | 2018-2021 | 2018 r4.131 PB0/AP0
+-- WR
+Jarvis Landry | WR | 2014-2017 | 4 | 80 | 2014-2022 | 2014 r2.63 PB5/AP0
+DeVante Parker | WR | 2015-2019 | 5 | 74 | 2015-2024 | 2015 r1.14 PB0/AP0
+Brian Hartline | WR | 2010-2014 | 5 | 73 | 2009-2015 | 2009 r4.108 PB0/AP0
+Kenny Stills | WR | 2015-2018 | 4 | 72 | 2013-2021 | 2013 r5.144 PB0/AP0
+Rishard Matthews | WR | 2012-2015 | 4 | 72 | 2012-2018 | 2012 r7.227 PB0/AP0
+Leonte Carroo | WR | 2016-2018 | 3 | 71 | 2016-2018 | 2016 r3.86 PB0/AP0
+Brandon Marshall | WR | 2010-2011 | 2 | 71 | 2006-2017 | 2006 r4.119 PB6/AP1
+Marlon Moore | WR | 2010-2013 | 4 | 70 | 2010-2015 | -
+-- TE
+Dion Sims | TE | 2013-2016 | 4 | 72 | 2013-2018 | 2013 r4.106 PB0/AP0
+Charles Clay | TE | 2011-2014 | 4 | 72 | 2011-2019 | 2011 r6.174 PB0/AP0
+Anthony Fasano | TE | 2010-2017 | 4 | 71 | 2006-2017 | 2006 r2.53 PB0/AP0
+Michael Egnew | TE | 2012-2013 | 2 | 69 | 2012-2013 | 2012 r3.78 PB0/AP0
+Thomas Duarte | TE | 2016-2017 | 2 | 69 | 2016-2017 | 2016 r7.231 PB0/AP0
+-- OL
+Mike Pouncey | C | 2011-2017 | 7 | 80 | 2011-2020 | 2011 r1.15 PB4/AP0
+Jake Long | OT | 2010-2012 | 3 | 77 | 2008-2016 | 2008 r1.1 PB4/AP1
+Richie Incognito | OG | 2010-2013 | 4 | 75 | 2006-2021 | 2005 r3.81 PB4/AP0
+Laremy Tunsil | OT | 2016-2018 | 3 | 75 | 2016-2025 | 2016 r1.13 PB5/AP0
+Ja'Wuan James | OT | 2014-2018 | 5 | 73 | 2014-2022 | 2014 r1.19 PB0/AP0
+John Jerry | OG | 2010-2013 | 4 | 72 | 2010-2019 | 2010 r3.73 PB0/AP0
+Nate Garner | OT | 2011-2014 | 4 | 72 | 2008-2014 | 2008 r7.211 PB0/AP0
+Dallas Thomas | OG | 2013-2015 | 3 | 72 | 2013-2015 | 2013 r3.77 PB0/AP0
+Branden Albert | OT | 2014-2016 | 3 | 72 | 2008-2016 | 2008 r1.15 PB2/AP0
+Sam Young | OT | 2016-2018 | 3 | 69 | 2010-2021 | 2010 r6.179 PB0/AP0
+-- DL
+Cameron Wake | DE | 2010-2018 | 9 | 78 | 2010-2019 | -
+Ndamukong Suh | DT | 2015-2017 | 3 | 77 | 2010-2022 | 2010 r1.2 PB5/AP3
+Randy Starks | DT | 2010-2014 | 5 | 75 | 2004-2015 | 2004 r3.71 PB2/AP0
+Jared Odrick | DE | 2010-2014 | 5 | 73 | 2010-2016 | 2010 r1.28 PB0/AP0
+Paul Soliai | NT | 2010-2013 | 4 | 73 | 2007-2016 | 2007 r4.108 PB1/AP0
+Olivier Vernon | DE | 2012-2015 | 4 | 73 | 2012-2020 | 2012 r3.72 PB1/AP0
+Terrence Fede | DE | 2014-2017 | 4 | 72 | 2014-2017 | 2014 r7.234 PB0/AP0
+Andre Branch | DE | 2016-2018 | 3 | 71 | 2012-2018 | 2012 r2.38 PB0/AP0
+Charles Harris | DE | 2017-2019 | 3 | 71 | 2017-2023 | 2017 r1.22 PB0/AP0
+-- LB
+Koa Misi | OLB | 2010-2017 | 8 | 78 | 2010-2017 | 2010 r2.40 PB0/AP0
+Mike Hull | MLB | 2015-2019 | 5 | 73 | 2015-2019 | -
+Austin Spitler | MLB | 2010-2013 | 4 | 72 | 2010-2013 | 2010 r7.252 PB0/AP0
+Jelani Jenkins | MLB | 2013-2016 | 4 | 72 | 2013-2017 | 2013 r4.104 PB0/AP0
+Jason Trusnik | OLB | 2011-2014 | 4 | 70 | 2007-2016 | -
+Raekwon McMillan | LB | 2017-2019 | 3 | 70 | 2017-2024 | 2017 r2.54 PB0/AP0
+Karlos Dansby | ILB | 2010-2012 | 3 | 69 | 2004-2017 | 2004 r2.33 PB0/AP0
+Ikaika Alama-Francis | OLB | 2010-2011 | 2 | 69 | 2007-2011 | 2007 r2.58 PB0/AP0
+-- DB
+Xavien Howard | CB | 2016-2019 | 4 | 80 | 2016-2025 | 2016 r2.38 PB4/AP1
+Reshad Jones | S | 2010-2019 | 10 | 78 | 2010-2019 | 2010 r5.163 PB2/AP0
+Walt Aikens | S | 2014-2019 | 6 | 77 | 2014-2019 | 2014 r4.125 PB0/AP0
+Bobby McCain | CB | 2015-2019 | 5 | 73 | 2015-2022 | 2015 r5.145 PB0/AP0
+Michael Thomas | S | 2013-2017 | 5 | 73 | 2013-2022 | -
+Chris Clemons | S | 2010-2013 | 4 | 72 | 2009-2015 | 2009 r5.165 PB0/AP0
+Nolan Carroll | CB | 2010-2013 | 4 | 72 | 2010-2016 | 2010 r5.145 PB0/AP0
+Jimmy Wilson | S | 2011-2014 | 4 | 72 | 2011-2014 | 2011 r7.235 PB0/AP0
+Tyrone Culver | S | 2010-2012 | 3 | 72 | 2006-2012 | 2006 r6.185 PB0/AP0
+R.J. Stanford | CB | 2012-2014 | 3 | 72 | 2010-2014 | 2010 r7.223 PB0/AP0
+-- ST
+Brandon Fields | P | 2010-2014 | 5 | 74 | 2007-2014 | 2007 r7.225 PB1/AP0
+Caleb Sturgis | K | 2013-2014 | 2 | 69 | 2013-2017 | 2013 r5.166 PB0/AP0
+Jason Sanders | K | 2018-2019 | 2 | 69 | 2018-2025 | 2018 r7.229 PB0/AP1
+Matt Haack | P | 2017-2019 | 3 | 67 | 2017-2025 | -
+
+== MIA 2020s (Miami Dolphins)
+-- QB
+Tua Tagovailoa | QB | 2020-2025 | 6 | 76 | 2020-2025 | 2020 r1.5 PB1/AP0
+Skylar Thompson | QB | 2022-2024 | 3 | 72 | 2022-2025 | 2022 r7.247 PB0/AP0
+Zach Wilson | QB | 2025-2025 | 1 | 65 | 2021-2025 | 2021 r1.2 PB0/AP0
+Mike White | QB | 2023-2023 | 1 | 64 | 2018-2024 | 2018 r5.171 PB0/AP0
+Quinn Ewers | QB | 2025-2025 | 1 | 64 | 2025-2025 | 2025 r7.231 PB0/AP0
+Jacoby Brissett | QB | 2021-2021 | 1 | 62 | 2016-2025 | 2016 r3.91 PB0/AP0
+-- RB
+De'Von Achane | RB | 2023-2025 | 3 | 73 | 2023-2025 | 2023 r3.84 PB1/AP0
+Myles Gaskin | RB | 2020-2022 | 3 | 72 | 2019-2022 | 2019 r7.234 PB0/AP0
+Alec Ingold | FB | 2022-2025 | 4 | 70 | 2019-2025 | -
+Salvon Ahmed | RB | 2020-2023 | 4 | 69 | 2020-2025 | -
+Jaylen Wright | RB | 2024-2025 | 2 | 69 | 2024-2025 | 2024 r4.120 PB0/AP0
+Jeff Wilson | RB | 2023-2025 | 3 | 67 | 2018-2025 | -
+Raheem Mostert | RB | 2022-2024 | 3 | 66 | 2015-2025 | -
+-- WR
+Tyreek Hill | WR | 2022-2025 | 4 | 89 | 2016-2025 | 2016 r5.165 PB8/AP5
+Jaylen Waddle | WR | 2021-2025 | 5 | 74 | 2021-2025 | 2021 r1.6 PB0/AP0
+Erik Ezukanma | WR | 2022-2024 | 3 | 71 | 2022-2024 | 2022 r4.125 PB0/AP0
+Malik Washington | WR | 2024-2025 | 2 | 69 | 2024-2025 | 2024 r6.184 PB0/AP0
+Lynn Bowden | WR | 2020-2021 | 2 | 69 | 2020-2023 | 2020 r3.80 PB0/AP0
+Tahj Washington | WR | 2024-2025 | 2 | 69 | 2024-2025 | 2024 r7.241 PB0/AP0
+Braxton Berrios | WR | 2023-2024 | 2 | 68 | 2018-2025 | 2018 r6.210 PB0/AP1
+River Cracraft | WR | 2022-2024 | 3 | 67 | 2018-2025 | -
+-- TE
+Durham Smythe | TE | 2020-2024 | 5 | 74 | 2018-2025 | 2018 r4.123 PB0/AP0
+Adam Shaheen | TE | 2020-2022 | 3 | 71 | 2017-2022 | 2017 r2.45 PB0/AP0
+Mike Gesicki | TE | 2020-2022 | 3 | 70 | 2018-2025 | 2018 r2.42 PB0/AP0
+Hunter Long | TE | 2021-2022 | 2 | 68 | 2021-2025 | 2021 r3.81 PB0/AP0
+Julian Hill | TE | 2023-2025 | 3 | 67 | 2023-2025 | -
+-- OL
+Terron Armstead | OT | 2022-2025 | 4 | 76 | 2013-2025 | 2013 r3.75 PB5/AP0
+Austin Jackson | OT | 2020-2025 | 6 | 75 | 2020-2025 | 2020 r1.18 PB0/AP0
+Robert Hunt | OG | 2020-2023 | 4 | 74 | 2020-2025 | 2020 r2.39 PB1/AP0
+Liam Eichenberg | OG | 2021-2025 | 5 | 73 | 2021-2025 | 2021 r2.42 PB0/AP0
+Michael Deiter | C | 2020-2022 | 3 | 72 | 2019-2024 | 2019 r3.78 PB0/AP0
+Robert Jones | OG | 2021-2024 | 4 | 70 | 2021-2025 | -
+Kendall Lamm | OT | 2022-2025 | 4 | 69 | 2015-2025 | -
+Solomon Kindley | OG | 2020-2021 | 2 | 69 | 2020-2022 | 2020 r4.111 PB0/AP0
+Patrick Paul | OT | 2024-2025 | 2 | 69 | 2024-2025 | 2024 r2.55 PB0/AP0
+Greg Little | OT | 2021-2022 | 2 | 69 | 2019-2022 | 2019 r2.37 PB0/AP0
+-- DL
+Zach Sieler | DT | 2020-2025 | 6 | 77 | 2018-2025 | 2018 r7.238 PB0/AP0
+Emmanuel Ogbah | DE | 2020-2024 | 5 | 73 | 2016-2025 | 2016 r2.32 PB0/AP0
+Christian Wilkins | DT | 2020-2023 | 4 | 72 | 2019-2024 | 2019 r1.13 PB0/AP0
+Raekwon Davis | NT | 2020-2023 | 4 | 72 | 2020-2024 | 2020 r2.56 PB0/AP0
+Da'Shawn Hand | DE | 2023-2024 | 2 | 68 | 2018-2025 | 2018 r4.114 PB0/AP0
+Benito Jones | DT | 2020-2025 | 3 | 66 | 2020-2025 | -
+John Jenkins | NT | 2021-2022 | 2 | 66 | 2013-2025 | 2013 r3.82 PB0/AP0
+Jason Strowbridge | DE | 2020-2020 | 1 | 66 | 2020-2020 | 2020 r5.154 PB0/AP0
+Matthew Butler | DT | 2025-2025 | 1 | 64 | 2022-2025 | 2022 r5.175 PB0/AP0
+-- LB
+Bradley Chubb | OLB | 2022-2025 | 4 | 77 | 2018-2025 | 2018 r1.5 PB2/AP0
+Andrew Van Ginkel | OLB | 2020-2023 | 4 | 74 | 2019-2025 | 2019 r5.151 PB1/AP0
+Duke Riley | ILB | 2021-2024 | 4 | 72 | 2017-2024 | 2017 r3.75 PB0/AP0
+Jerome Baker | ILB | 2020-2023 | 4 | 72 | 2018-2025 | 2018 r3.73 PB0/AP0
+Jaelan Phillips | OLB | 2021-2024 | 4 | 72 | 2021-2025 | 2021 r1.18 PB0/AP0
+Cameron Goode | OLB | 2023-2025 | 3 | 72 | 2023-2025 | 2022 r7.224 PB0/AP0
+Channing Tindall | ILB | 2022-2024 | 3 | 72 | 2022-2025 | 2022 r3.102 PB0/AP0
+Jordyn Brooks | ILB | 2024-2025 | 2 | 70 | 2020-2025 | 2020 r1.27 PB0/AP1
+-- DB
+Xavien Howard | CB | 2020-2023 | 4 | 79 | 2016-2025 | 2016 r2.38 PB4/AP1
+Jalen Ramsey | CB | 2023-2024 | 2 | 76 | 2016-2025 | 2016 r1.5 PB8/AP3
+Elijah Campbell | S | 2021-2025 | 5 | 73 | 2020-2025 | -
+Brandon Jones | S | 2020-2023 | 4 | 72 | 2020-2025 | 2020 r3.70 PB0/AP0
+Jevon Holland | S | 2021-2024 | 4 | 72 | 2021-2025 | 2021 r2.36 PB0/AP0
+Clayton Fejedelem | S | 2020-2022 | 3 | 71 | 2016-2022 | 2016 r7.245 PB0/AP0
+Byron Jones | CB | 2020-2022 | 3 | 71 | 2015-2022 | 2015 r1.27 PB1/AP0
+Noah Igbinoghene | CB | 2020-2022 | 3 | 71 | 2020-2025 | 2020 r1.30 PB0/AP0
+Nik Needham | CB | 2020-2023 | 4 | 70 | 2019-2023 | -
+Kader Kohou | CB | 2022-2025 | 4 | 70 | 2022-2025 | -
+-- ST
+Jason Sanders | K | 2020-2025 | 6 | 76 | 2018-2025 | 2018 r7.229 PB0/AP1
+Jake Bailey | P | 2023-2025 | 3 | 74 | 2019-2025 | 2019 r5.163 PB1/AP1
+Thomas Morstead | P | 2022-2022 | 1 | 62 | 2009-2025 | 2009 r5.164 PB1/AP0
+Matt Haack | P | 2020-2020 | 1 | 60 | 2017-2025 | -

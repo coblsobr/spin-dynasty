@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ece3cf">
+<title>Get Spin Dynasty</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/fonts.css">
+<style>
+  :root { --paper:#ece3cf; --card:#fbf6ea; --ink:#17150f; --dim:#5d574a; --red:#d23a2c; --mustard:#f2b530; --green:#1e7a4c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.45 'Barlow Semi Condensed', system-ui, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 18px 48px; }
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .head img { width: 72px; height: 72px; border-radius: 22%; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  h1 { font: 400 40px/0.95 'Alfa Slab One', serif; margin: 0; letter-spacing: .01em; }
+  h1 span { color: var(--red); }
+  .kick { font: 700 13px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  h2 { font: 800 22px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; }
+  .card { background: var(--card); border: 2.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 18px 18px 16px; margin: 22px 0; }
+  .tag { display: inline-block; font: 700 11px 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: .08em; background: var(--green); color: var(--card); padding: 3px 7px; margin-bottom: 8px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin: 14px 0 6px; text-decoration: none;
+    font: 800 23px 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--card); background: var(--red);
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.alt { background: var(--mustard); color: var(--ink); }
+  ol { margin: 10px 0 4px; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .note { font-size: 14.5px; color: var(--dim); }
+  b { font-weight: 700; }
+  footer { font-size: 13px; color: var(--dim); margin-top: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <img src="icons/icon-192.png" alt="">
+    <div><div class="kick">Est. 1960 · Gridiron draft</div><h1>SPIN <span>DYNASTY</span></h1></div>
+  </div>
+  <p>Spin a franchise and a decade, draft one legend per position, then try to run the table. Free, no ads, no account.</p>
+
+  <section class="card">
+    <span class="tag">Android</span>
+    <h2>Install the app</h2>
+    <a class="btn" href="SpinDynasty.apk" download>Download app</a>
+    <p class="note" style="margin:0 0 6px">SpinDynasty.apk · version 1.2</p>
+    <ol>
+      <li>Tap <b>Download app</b>, then open the downloaded file.</li>
+      <li>If Android asks, allow your browser to <b>install unknown apps</b> and go back.</li>
+      <li>Tap <b>Install</b>. The Spin Dynasty icon appears with your apps.</li>
+    </ol>
+    <p class="note">Install it once: game updates arrive by themselves the next time you open it. It plays offline too.
+      Already have an older version? Install this one over it; your seasons are kept.</p>
+  </section>
+
+  <section class="card">
+    <span class="tag" style="background:var(--ink)">Any phone</span>
+    <h2>Or add it from your browser</h2>
+    <a class="btn alt" href="./">Open the game</a>
+    <ol>
+      <li><b>Android (Chrome):</b> open the game, tap <b>Add to home screen</b> on its menu (or Chrome's ⋮ menu → <b>Add to Home screen</b> / <b>Install app</b>).</li>
+      <li><b>iPhone (Safari):</b> open the game, tap Share → <b>Add to Home Screen</b>.</li>
+    </ol>
+    <p class="note">Also updates itself and works offline after the first visit.</p>
+  </section>
+
+  <footer>Unofficial fan game, not affiliated with or endorsed by the NFL or any team. Progress is saved only on your device.</footer>
+</main>
+</body>
+</html>

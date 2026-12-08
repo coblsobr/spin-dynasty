@@ -1,0 +1,300 @@
+package com.spindynasty.app;
+
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Vibrator;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+
+import org.json.JSONObject;
+
+import java.util.Map;
+
+/**
+ * Hosts the game in a full-screen WebView.
+ * The live copy is loaded from the game's website, so pushed changes show up the next time the app opens
+ * (its service worker keeps an offline copy). If the site can't be reached and nothing is cached yet,
+ * the copy bundled in the APK (assets/index.html) is used instead.
+ * Saves are mirrored to SharedPreferences so the live and bundled copies share one career.
+ * Written without lambdas/AndroidX so it also builds with the plain SDK toolchain (tools/build_apk.sh).
+ */
+public class MainActivity extends Activity {
+    private static final int BG = 0xFFECE3CF; // newsprint paper, matches the game
+    static final String LIVE_URL = "https://coblsobr.github.io/spin-dynasty/";
+    private static final String LIVE_HOST = Uri.parse(LIVE_URL).getHost();
+    private static final String BUNDLED_URL = "file:///android_asset/index.html";
+    private static final String MIGRATE_URL = "file:///android_asset/migrate.html";
+    private static final long LIVE_TIMEOUT_MS = 12000;
+
+    private WebView web;
+    private SharedPreferences saves;   // mirror of the game's localStorage (sd.* keys)
+    private SharedPreferences prefs;   // shell state
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private boolean booted;            // the game page reported in (AndroidBridge.booted)
+    private boolean onBundled;         // showing the APK's own copy
+    private final Runnable liveTimeout = new Runnable() {
+        @Override
+        public void run() {
+            useBundled();
+        }
+    };
+
+    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().setBackgroundDrawable(new ColorDrawable(BG));
+        // Dark status/navigation icons on the light paper background.
+        int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (Build.VERSION.SDK_INT >= 26) {
+            flags |= 0x10; // View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26)
+            getWindow().setNavigationBarColor(BG);
+        }
+        getWindow().getDecorView().setSystemUiVisibility(flags);
+
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(BG);
+        // Keep content clear of the status/navigation bars (Android 15+ draws edge-to-edge).
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(),
+                        in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                return in.consumeSystemWindowInsets();
+            }
+        });
+
+        web = new WebView(this);
+        web.setBackgroundColor(BG);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        root.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);           // seasons, Hall of Fame and records live in localStorage
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);                     // layout is designed for 100%
+        s.setSupportZoom(false);
+        s.setAllowContentAccess(false);
+
+        saves = getSharedPreferences("saves", MODE_PRIVATE);
+        prefs = getSharedPreferences("shell", MODE_PRIVATE);
+
+        web.addJavascriptInterface(new Bridge(), "AndroidBridge");
+        web.setWebViewClient(new WebViewClient() {
+            // The String overload is still invoked by the default WebResourceRequest overload on newer Android.
+            @SuppressWarnings("deprecation")
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return openExternally(Uri.parse(url));
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
+                if (req.isForMainFrame() && isLive(req.getUrl())) useBundled();
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest req, WebResourceResponse res) {
+                if (req.isForMainFrame() && isLive(req.getUrl()) && res.getStatusCode() >= 400) useBundled();
+            }
+        });
+
+        if (state != null) web.restoreState(state);
+        if (web.getUrl() == null) {
+            // First launch after updating from 1.1 (bundled-only): copy its saves into the shared mirror first.
+            if (!prefs.getBoolean("migrated", false)) web.loadUrl(MIGRATE_URL);
+            else loadLive();
+        }
+    }
+
+    private void loadLive() {
+        booted = false;
+        onBundled = false;
+        ui.removeCallbacks(liveTimeout);
+        ui.postDelayed(liveTimeout, LIVE_TIMEOUT_MS);
+        web.loadUrl(LIVE_URL);
+    }
+
+    /** The site is unreachable (offline on first run, site down): play the copy shipped inside the APK. */
+    private void useBundled() {
+        ui.removeCallbacks(liveTimeout);
+        if (onBundled || booted || web == null) return;
+        onBundled = true;
+        web.stopLoading();
+        web.loadUrl(BUNDLED_URL);
+    }
+
+    private static boolean isLive(Uri uri) {
+        return uri != null && "https".equals(uri.getScheme()) && LIVE_HOST.equals(uri.getHost());
+    }
+
+    private boolean openExternally(Uri uri) {
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        if ("file".equals(uri.getScheme())) return false;
+        if (isLive(uri) && !path.endsWith(".apk")) return false; // pages of the game's own site stay in-app
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (Exception ignored) {
+        }
+        return true;
+    }
+
+    @Override
+    public void onBackPressed() {
+        // Let the game handle back (close sheets, leave screens); exit only from the home screen.
+        web.evaluateJavascript("(window.SD && SD.onBack && SD.onBack()) ? 'y' : 'n'", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String v) {
+                if (v == null || !v.contains("y")) finish();
+            }
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        web.saveState(out);
+    }
+
+    @Override
+    protected void onPause() {
+        web.onPause();
+        super.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        web.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        ui.removeCallbacks(liveTimeout);
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+
+    /** Exposed to JavaScript as window.AndroidBridge. Called on a background thread. */
+    public class Bridge {
+        /** The game finished starting; cancels the fallback timer. */
+        @JavascriptInterface
+        public void booted() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    booted = true;
+                    ui.removeCallbacks(liveTimeout);
+                }
+            });
+        }
+
+        /** Done copying 1.1 saves (migrate.html): go to the live site. */
+        @JavascriptInterface
+        public void migrated() {
+            prefs.edit().putBoolean("migrated", true).apply();
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (web != null) loadLive();
+                }
+            });
+        }
+
+        /** Try the live site again (from the bundled copy's Settings). */
+        @JavascriptInterface
+        public void reloadLive() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (web != null) loadLive();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean isBundled() {
+            return onBundled;
+        }
+
+        @JavascriptInterface
+        public String appVersion() {
+            try {
+                return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        /** All mirrored save keys as a JSON object of strings. */
+        @JavascriptInterface
+        public String storeDump() {
+            JSONObject o = new JSONObject();
+            try {
+                for (Map.Entry<String, ?> e : saves.getAll().entrySet()) {
+                    if (e.getValue() instanceof String) o.put(e.getKey(), e.getValue());
+                }
+            } catch (Exception ignored) {
+            }
+            return o.toString();
+        }
+
+        /** Mirror one key (null value = delete) and the save timestamp. */
+        @JavascriptInterface
+        public void storePut(String key, String value, String ts) {
+            if (key == null) return;
+            SharedPreferences.Editor ed = saves.edit();
+            if (value == null) ed.remove(key);
+            else ed.putString(key, value);
+            if (ts != null) ed.putString("sd.ts", ts);
+            ed.apply();
+        }
+
+        @JavascriptInterface
+        public void vibrate(long ms) {
+            try {
+                Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                if (v != null && v.hasVibrator()) v.vibrate(Math.max(1, Math.min(ms, 400)));
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public void keepAwake(final boolean on) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+            });
+        }
+    }
+}

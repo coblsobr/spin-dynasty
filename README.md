@@ -1,0 +1,108 @@
+# Spin Dynasty
+
+An ad-free football draft-and-dynasty game for Android. Spin a city and a decade, draft one of up to four real
+players from that team-era for an open position, and fill nine slots (QB, RB, WR, TE, OL, DL, LB, DB, special teams).
+Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green and white).
+Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
+live as a ~30-second highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
+the device.
+
+## Install on a phone
+
+The game is published at **https://coblsobr.github.io/spin-dynasty/** (install page: `get.html`).
+
+- **Android app**: download `SpinDynasty.apk` from the install page (or copy `dist/SpinDynasty.apk` to the phone),
+  open it, allow installs from your browser/Files if asked, tap **Install**. Android 7.0+.
+- **From the browser** (any phone): open the site, then *Add to home screen* (Chrome) or Share → *Add to Home Screen*
+  (Safari).
+
+Either way the game **updates itself**: the app's icon opens the live site, and each new build is installed in the
+background and applied at the next calm moment (on the home screen), usually a few seconds after opening. Once loaded
+it plays offline. If the site can't be reached and nothing is cached yet, the Android app falls back to the copy
+bundled inside the APK. No ads, no tracking, no account; progress stays on the device.
+
+### How updates work
+
+- `npm run deploy` (`tools/deploy_web.sh`) builds the game and the APK and force-pushes `web/` + `get.html` +
+  `SpinDynasty.apk` to the `gh-pages` branch, which GitHub Pages serves.
+- `web/sw.js` (generated from `tools/sw.js`) caches every file of one build under `sd-<build>`. The build id is a hash
+  of everything that ships, so only real changes trigger an update. A changed `sw.js` installs the new build in the
+  background; `src/hosting.js` reloads into it between screens (never mid-game) and shows "Updated".
+- The Android app (`MainActivity`) loads the live site. Because the live site and the bundled copy have separate
+  storage, every save is mirrored into the app (`AndroidBridge.storePut`) and whichever copy runs adopts the newer
+  one at startup (`syncWithApp` in `src/store.js`). The first launch after updating from 1.1 runs
+  `web/migrate.html` once to carry 1.1 saves over.
+- The APK itself only needs rebuilding when the Android shell changes (rare). Install new APKs over the old one: they
+  must be signed with the same key (`android/spin-dynasty.keystore`).
+
+## How it plays
+
+- **Draft**: tap **Spin**. The city reel lands, then the decade reel. You'll see up to 4 players for each position
+  you haven't filled yet (filled positions are hidden). Ratings are hidden: spend one of your **scouts** to reveal a
+  player's rating and all-time rank at his position (e.g. "#24 of 519 QBs"), or draft on instinct. Every player you
+  draft is revealed with his rank. The tracker at the top shows which slots are left. You get a few re-spins per draft.
+- **Name your team**, pick colors, start the season.
+- **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
+- **Difficulty**: it is meant to be hard. On **Pro** (default) even a near-perfect draft wins the title only ~5% of the
+  time; **Rookie** is ~20%, **Legend** under 1%, **G.O.A.T.** almost never.
+- **Playoffs**: 7 seeds per conference, byes for the 1 seeds, a neutral-site championship game.
+- **Recap**: MVP, Offensive/Defensive Player of the Year, title-game MVP, All-Pro team. Champions go into the
+  **Hall of Fame**; every season is in **History**; **Records** tracks all-time bests.
+
+## Project layout
+
+```
+src/                 game source (vanilla JS modules)
+  sim/engine.js      play-by-play game simulation + box scores
+  sim/league.js      schedule, standings, playoffs, awards, leaders
+  sim/ratings.js     team ratings from a lineup
+  ui/*.js            screens: home, draft, teamname, season, live, recap, history, settings
+  hosting.js         web-app install, service worker registration, self-update, Android shell handshake
+web/                 what ships (index.html, css/, js/app.js bundle, js/data.js player database, manifest, icons, sw.js)
+android/             Android project (MainActivity loads the live site in a WebView, falls back to bundled web/)
+tools/
+  build_web.mjs      bundles src/ -> web/js/app.js, inlines the fonts, writes web/sw.js + web/version.json
+  deploy_web.sh      publishes the site to GitHub Pages (gh-pages branch)
+  sw.js              service worker template
+  site/get.html      install page
+  build_apk.sh       builds + signs dist/SpinDynasty.apk with the plain Android SDK tools
+  build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
+  curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
+  sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
+  seed_history.mjs   simulates past seasons (fills Hall of Fame / Record Book for screenshots)
+  icon/              icon source (icon.svg) and renderer (Android launcher + web/icons)
+```
+
+## Building
+
+```bash
+npm install
+npm run build      # web bundle -> web/js/app.js   (open web/index.html in a browser to play on desktop)
+npm run apk        # -> dist/SpinDynasty.apk  (needs Android build-tools: aapt2, dx/d8, zipalign, apksigner, an android.jar)
+npm run deploy     # build everything and publish to GitHub Pages
+npm run sim -- 200 pro greedy   # simulate 200 seasons and print win/title rates
+```
+
+`tools/build_apk.sh` defaults to the Debian/Ubuntu `android-sdk` package paths. Override `SDK_BT` and `ANDROID_JAR`
+to point at a regular Android SDK.
+
+**Android Studio**: open the `android/` folder. Run `npm run build` first. Gradle packages `../web` as the app's assets.
+Both builds sign with `android/spin-dynasty.keystore` (password `spindynasty`). Keep that file: Android only lets a
+new version install over the old one if it's signed with the same key. The key is deliberately kept in this public
+repo so any future build can update installed copies; that is fine for a free, sideloaded hobby app (the key only
+guards this app's own saves), but make a private key before publishing to an app store.
+
+**Rebuilding the player database** needs the nflverse `roster_YYYY.csv` files (1960–2025) and `draft_picks.csv` in a
+folder: `SD_RAW=/path/to/csvs npm run data`.
+
+## Art
+
+"Sunday paper" style: newsprint paper, black ink outlines, hard offset shadows, halftone dots, Alfa Slab One headlines,
+Barlow (Semi) Condensed text and IBM Plex Mono for stats (all SIL Open Font License, bundled offline). Screens are in
+`screenshots/`.
+
+## Notes
+
+- Spin Dynasty is an unofficial fan game. It is not affiliated with or endorsed by the NFL, the NFLPA or any team.
+  It uses city names and colors only (no team nicknames or logos) plus real player names.
+- Rosters come from the open nflverse data. Player ratings are the game's own estimates.

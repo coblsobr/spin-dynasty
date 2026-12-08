@@ -1,0 +1,21 @@
+{
+  "name": "spin-dynasty",
+  "private": true,
+  "version": "1.2.0",
+  "scripts": {
+    "build": "node tools/build_web.mjs",
+    "data": "python3 tools/build_data.py build",
+    "sim": "node tools/sim_test.mjs",
+    "apk": "bash tools/build_apk.sh",
+    "icons": "node tools/icon/render.cjs",
+    "deploy": "bash tools/deploy_web.sh"
+  },
+  "devDependencies": {
+    "@fontsource/alfa-slab-one": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esbuild": "^0.24.2"
+  },
+  "type": "module"
+}
