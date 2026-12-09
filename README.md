@@ -1,8 +1,9 @@
 # Spin Dynasty
 
 An ad-free football draft-and-dynasty game for Android. Spin a city and a decade (1970s to 2020s), draft one of the
-top three real players at an open position from that team-era, and fill seven slots (QB, RB, WR, TE, LB, DB, special
-teams). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
+top three real players at an open position from that team-era, and fill nine slots (QB, RB, WR, TE, offensive line,
+defensive line, LB, DB and a kicker). Every player is rated for his years with that team, so a star's late-career
+stop rates far below his prime (Aaron Rodgers: 98 on the 2010s Packers, 79 on the 2025 Steelers). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
 and white). Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
 live as a ~30-second highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
 the device.
@@ -40,14 +41,14 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 - **Draft**: tap **Spin**. The city reel lands, then the decade reel. Recent decades come up more often
   (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
   The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
-  in shuffled order, sized to fit the screen. Ratings are hidden: tap a player and use your one **scout** to reveal
-  his rating and all-time rank at his position (e.g. "#24 of 519 QBs"), or draft on instinct. Every player you
-  draft is revealed with his rank. You get one re-spin per draft.
+  in shuffled order, sized to fit the screen (special teams lists kickers only). Ratings are hidden: tap a player
+  and use one of your three **scouts** to reveal his rating and all-time rank at his position (e.g. "#24 of 519
+  QBs"), or draft on instinct. Every player you draft is revealed with his rank. You get one re-spin per draft.
 - **Name your team**, pick colors and a difficulty, start the season.
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
 - **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
-  (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 15% of the time on Rookie, 3% on Pro, 1% on
-  Legend and under 1% on G.O.A.T. (a perfect draft: about 37% on Rookie, 13% on Pro).
+  (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 17% of the time on Rookie, 2.5% on Pro and
+  under 1% on Legend and G.O.A.T. (a perfect draft: about 42% on Rookie, 13% on Pro, 3% on Legend, 1% on G.O.A.T.).
 - **Playoffs**: 7 seeds per conference, byes for the 1 seeds, a neutral-site championship game.
 - **Recap**: MVP, Offensive/Defensive Player of the Year, title-game MVP, All-Pro team. Champions go into the
   **Hall of Fame**; every season is in **History**; **Records** tracks all-time bests.
@@ -72,6 +73,7 @@ tools/
   build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
   curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
+  stint_test.mjs     same lineup, one player swapped between two stints: shows how much a player's era matters
   seed_history.mjs   simulates past seasons (fills Hall of Fame / Record Book for screenshots)
   icon/              icon source (icon.svg) and renderer (Android launcher + web/icons)
 ```

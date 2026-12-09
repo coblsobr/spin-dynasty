@@ -112,13 +112,13 @@ export function simulateGame(home, away, opts = {}) {
     return pickW([[rb, wt(rb, 56)], [null, 44]]);
   }
   function pickTackler(d) {
-    return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 20)], [P(d, 'DB'), wt(P(d, 'DB'), 12)], [null, 68]]);
+    return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 16)], [P(d, 'DB'), wt(P(d, 'DB'), 9)], [P(d, 'DL'), wt(P(d, 'DL'), 7)], [null, 68]]);
   }
   function pickSacker(d) {
-    return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 32)], [P(d, 'DB'), wt(P(d, 'DB'), 7)], [null, 61]]);
+    return pickW([[P(d, 'DL'), wt(P(d, 'DL'), 24)], [P(d, 'LB'), wt(P(d, 'LB'), 14)], [P(d, 'DB'), wt(P(d, 'DB'), 3)], [null, 59]]);
   }
   function pickInterceptor(d) {
-    return pickW([[P(d, 'DB'), wt(P(d, 'DB'), 28)], [P(d, 'LB'), wt(P(d, 'LB'), 11)], [null, 61]]);
+    return pickW([[P(d, 'DB'), wt(P(d, 'DB'), 27)], [P(d, 'LB'), wt(P(d, 'LB'), 10)], [P(d, 'DL'), wt(P(d, 'DL'), 2)], [null, 61]]);
   }
   const kicker = (ti) => (P(ti, 'ST') && P(ti, 'ST').sub === 'K' ? P(ti, 'ST') : null);
   const punter = (ti) => (P(ti, 'ST') && P(ti, 'ST').sub === 'P' ? P(ti, 'ST') : null);

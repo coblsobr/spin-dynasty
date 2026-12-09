@@ -105,8 +105,8 @@ export function howTo() {
     <h3 class="m-title">How to play</h3>
     <div class="steps">
       <div class="step"><div class="n">1</div><div><b>Spin</b><p>The machine rolls a franchise and a decade — like <b>1990s Dallas</b>.</p></div></div>
-      <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top 3 players at any position you still need. Ratings are hidden: you get one <b>scout</b> per draft to see a player's rating and all-time rank, and one <b>re-spin</b> for a bad roll.</p></div></div>
-      <div class="step"><div class="n">3</div><div><b>Fill 7 spots</b><p>QB, RB, WR, TE, LB, DB and Special Teams. Your team rating is built from your picks.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top 3 players at any position you still need. A player is rated for those years with that team: Aaron Rodgers on the 2010s Packers is far better than on the 2025 Steelers. Ratings are hidden: you get three <b>scouts</b> per draft to see a player's rating and all-time rank, and one <b>re-spin</b> for a bad roll.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Fill 9 spots</b><p>QB, RB, WR, TE, offensive line, defensive line, LB, DB and a kicker (ST). Your team rating is built from your picks.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Play the season</b><p>17 games against legendary team-decades. It's tough: most great drafts still fall short. Watch any game live (~30 seconds) or sim ahead, then chase the title in the playoffs.</p></div></div>
       <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Go undefeated for a <b>perfect season</b>.</p></div></div>
     </div>

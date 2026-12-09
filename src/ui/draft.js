@@ -22,8 +22,8 @@ function newRun() {
     created: Date.now(),
     draft: {
       slots: Object.fromEntries(GROUPS.map((g) => [g, null])), respins: 1, seen: [], current: null, rolls: 0,
-      // Ratings stay hidden until a player is scouted or drafted. One scout and one re-spin per draft.
-      scouts: 1, scouted: [],
+      // Ratings stay hidden until a player is scouted or drafted. Three scouts and one re-spin per draft.
+      scouts: 3, scouted: [],
     },
   };
   store.saveRun();
@@ -320,17 +320,23 @@ function rowHtml(p) {
   </button>`;
 }
 
-/** Row height that fits every row between the board's top and the action bar (25-42px; below 25 the page scrolls). */
+/**
+ * Row height (23-42px) for the pick board. Rows fit above the action bar when they can stay 25px or taller;
+ * on a crowded first pick they fill the whole screen instead, so every option is visible before you tap
+ * (the action bar then slides over the last rows, and the page scrolls only if the tapped row is under it).
+ */
 function fitBoard() {
   const b = el && $('.pboard', el);
   if (!b) return;
-  const n = b.querySelectorAll('.pb-r').length;
+  const n = Math.max(1, b.querySelectorAll('.pb-r').length);
   let top = 0;
   for (let e = b; e; e = e.offsetParent) top += e.offsetTop;
   const head = $('.pb-hd', b).offsetHeight + b.querySelectorAll('.pb-grp').length + 2;
-  const dock = parseFloat(getComputedStyle($('#options', el)).paddingBottom) || 72; // room for the action bar
-  const rh = Math.floor((window.innerHeight - top - head - dock) / Math.max(1, n));
-  b.style.setProperty('--rh', Math.max(25, Math.min(42, rh)) + 'px');
+  const room = window.innerHeight - top - head;
+  const dock = parseFloat(getComputedStyle($('#options', el)).paddingBottom) || 72; // the action bar
+  let rh = Math.floor((room - dock) / n);
+  if (rh < 25) rh = Math.floor((room - 8) / n);
+  b.style.setProperty('--rh', Math.max(23, Math.min(42, rh)) + 'px');
 }
 
 function revealIn(b, p) {

@@ -191,8 +191,8 @@ b, strong { font-weight: 700; }
 .continue-card span { font-size: 12.5px; opacity: .95; }
 
 /* ---------- draft: tracker ---------- */
-.tracker { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 10px; }
-.slot { position: relative; height: 44px; border-radius: 8px; border: 1px solid #b3a88e; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255, 255, 255, .45); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .22), 0 1px 0 rgba(255, 255, 255, .6); transition: background .3s, border-color .3s, transform .3s var(--spring); overflow: hidden; }
+.tracker { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; padding: 0 8px; }
+.slot { position: relative; height: 38px; border-radius: 8px; border: 1px solid #b3a88e; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255, 255, 255, .45); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .22), 0 1px 0 rgba(255, 255, 255, .6); transition: background .3s, border-color .3s, transform .3s var(--spring); overflow: hidden; }
 .slot .sg { font-family: var(--cond); font-weight: 700; font-size: 14px; color: #7d745f; text-shadow: var(--emboss); }
 .slot .so { font-family: var(--cond); font-weight: 700; font-size: 18px; line-height: 1; display: none; }
 .slot.filled { border-color: rgba(0, 0, 0, .55); background: var(--sc, #444) var(--gloss); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 1px 2px rgba(0, 0, 0, .35); }
@@ -234,14 +234,14 @@ b, strong { font-weight: 700; }
 .payline::after { right: -8px; border-right-color: #d23a2c; }
 .machine.locked .payline { animation: paylineFlash .7s steps(4); }
 @keyframes paylineFlash { 0%, 50% { border-color: #fff36b; } 25%, 75%, 100% { border-color: rgba(242, 181, 48, .95); } }
-.machine.compact { padding: 6px; border-radius: 12px; margin-top: 8px; }
+.machine.compact { padding: 5px; border-radius: 12px; margin-top: 7px; }
 .machine.compact::before { opacity: 0; }
 .machine.compact .reels { grid-template-columns: 1fr 76px auto; gap: 6px; }
-.machine.compact .reel { height: 40px; border-radius: 7px; }
-.machine.compact .ri.team { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; padding: 0 10px; background-position: 0 0, 0 47px, 0 0; }
-.machine.compact .ri.team b { font-size: 22px; }
+.machine.compact .reel { height: 36px; border-radius: 7px; }
+.machine.compact .ri.team { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; padding: 0 10px; background-position: 0 0, 0 45px, 0 0; }
+.machine.compact .ri.team b { font-size: 21px; }
 .machine.compact .ri.team small { margin-top: 5px; }
-.machine.compact .ri.dec b { font-size: 24px; }
+.machine.compact .ri.dec b { font-size: 23px; }
 .reels .respin { display: none; align-self: center; }
 .machine.compact .reels .respin { display: inline-flex; }
 .machine.compact .reel::before, .machine.compact .reel::after { opacity: 0; }
@@ -264,7 +264,7 @@ b, strong { font-weight: 700; }
 .options { padding: 0 10px calc(72px + env(safe-area-inset-bottom)); }
 .pboard { --rh: 28px; margin-top: 8px; border-radius: 10px; overflow: hidden; border: 1px solid var(--edge); box-shadow: var(--cell-shadow); background: var(--card); opacity: 0; transform: translateY(12px); animation: rise .4s var(--ease) forwards; }
 .pboard.still { animation: none; opacity: 1; transform: none; }
-.pb-hd { display: grid; grid-template-columns: 40px 1fr 62px 34px; align-items: center; height: 22px; padding-right: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: #fff; background: linear-gradient(#5f5746, #3d382d); text-shadow: var(--deboss); }
+.pb-hd { display: grid; grid-template-columns: 40px 1fr 62px 34px; align-items: center; height: 20px; padding-right: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: #fff; background: linear-gradient(#5f5746, #3d382d); text-shadow: var(--deboss); }
 .pb-hd span:first-child { text-align: center; }
 .pb-hd span:nth-child(2) { padding-left: 8px; }
 .pb-hd span:nth-child(3) { text-align: right; padding-right: 8px; }

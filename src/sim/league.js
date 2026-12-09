@@ -6,7 +6,7 @@ import { shuffle, pick, clamp } from '../util.js';
 
 // Boost to every computer team's ratings. Rookie is the way in (a sensible draft wins a title ~15% of the time);
 // each title unlocks the next level, and they get steep: on G.O.A.T. even a perfect draft wins ~1% of the time.
-export const DIFFICULTY = { rookie: -3, pro: 0, legend: 2, goat: 3.5 };
+export const DIFFICULTY = { rookie: -2.5, pro: 1, legend: 3, goat: 5.5 };
 export const LEVELS = ['rookie', 'pro', 'legend', 'goat'];
 
 /** Levels you may play: Rookie, plus one more for each level you've won a title on (old saves count as Pro). */

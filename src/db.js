@@ -1,13 +1,13 @@
 // Access to the generated player database (web/js/data.js -> window.SD_DATA).
 const D = (typeof window !== 'undefined' ? window : globalThis).SD_DATA;
 
-// Linemen are not drafted (every team gets an even line in the sim), so the game uses 7 position groups.
-export const GROUPS = D.groups.filter((g) => g !== 'OL' && g !== 'DL'); // QB RB WR TE LB DB ST
+// Nine position groups: QB RB WR TE OL DL LB DB ST. Special teams is kickers only.
+export const GROUPS = D.groups;
 /** Players offered per position on a spin. */
 export const PER_GROUP = 3;
 export const GROUP_NAME = {
   QB: 'Quarterback', RB: 'Running Back', WR: 'Wide Receiver', TE: 'Tight End', OL: 'Offensive Line',
-  DL: 'Defensive Line', LB: 'Linebacker', DB: 'Defensive Back', ST: 'Special Teams',
+  DL: 'Defensive Line', LB: 'Linebacker', DB: 'Defensive Back', ST: 'Kicker',
 };
 export const FRANCHISES = D.franchises;
 /** The game covers the 1970s to today. Older team-decades stay in the data file only so old saved seasons still display. */
@@ -42,11 +42,17 @@ export function teamInfo(key) {
   return info;
 }
 
+/** A team-decade's rows at a group, best first (special teams: kickers only, no punters or returners). */
+function rowsAt(t, g) {
+  const rows = t.p[g] || [];
+  return g === 'ST' ? rows.filter((r) => r[1] === 'K') : rows;
+}
+
 /** Up to PER_GROUP players at a position group for a team-decade, best first. */
 export function playersFor(key, g) {
   const t = D.teams[key];
   if (!t || !t.p[g]) return [];
-  return t.p[g].slice(0, PER_GROUP).map(([name, sub, ovr, y0, y1, pid]) => ({
+  return rowsAt(t, g).slice(0, PER_GROUP).map(([name, sub, ovr, y0, y1, pid]) => ({
     id: `${pid}@${key}`, pid: 'p' + pid, name, sub, ovr, y0, y1, g, from: key,
   }));
 }
@@ -113,7 +119,7 @@ const RANKS = (() => {
   for (const k of TEAM_KEYS) {
     const t = D.teams[k];
     for (const g of GROUPS) {
-      for (const row of t.p[g] || []) {
+      for (const row of rowsAt(t, g)) {
         const m = best[g], pid = 'p' + row[5];
         if (!m.has(pid) || m.get(pid) < row[2]) m.set(pid, row[2]);
       }
