@@ -41,7 +41,6 @@ export function render(root, params = {}) {
     game: (b) => gameSheet(+b.dataset.i),
   });
   draw();
-  if (params.intro) introSheet();
   if (params.after) afterGame(params.after);
 }
 
@@ -426,19 +425,4 @@ function rosterSheet() {
       const t = teamInfo(p.from);
       return `<div class="prow" style="--tc:${t.c1};--tc2:${t.c2}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)}</div><div class="prow-meta">${p.sub} · ${t.label}</div><div class="prow-meta">${lg.stats[p.id] ? statLine(p, lg.stats[p.id]) : ''}</div></div>${rankChip(p)}<span class="pos">${g}</span></div>`;
     }).join('')}</div>`);
-}
-
-function introSheet() {
-  const lg = L();
-  const me = T(0);
-  const opps = lg.weeks.map((wk) => { const g = wk.find((x) => x[0] === 0 || x[1] === 0); return T(g[0] === 0 ? g[1] : g[0]); });
-  const toughest = [...opps].sort((a, b) => b.r.ovr - a.r.ovr).slice(0, 3);
-  const m = modal(`<div class="center">
-    <div class="display" style="font-size:15px;letter-spacing:.16em;color:var(--gold)">Season #${store.run.n}</div>
-    <div class="display" style="font-size:40px;line-height:1;margin:6px 0">${esc(me.name)}</div>
-    <div class="dim small" style="font-weight:700">${me.conf} · 17 games · 7 playoff spots per conference</div></div>
-    <div class="section-title">Toughest on the schedule</div>
-    ${toughest.map((t) => `<div class="srow">${teamBadge(t, 'sm')}<div class="oname">${t.dec}s ${esc(t.name)}<small>OVR ${t.r.ovr}</small></div></div>`).join('')}
-    <button class="btn primary block mt" data-ok>Let's play</button>`);
-  m.el.querySelector('[data-ok]').onclick = () => m.close();
 }

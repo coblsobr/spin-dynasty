@@ -2,7 +2,9 @@
 import { esc, onColor } from '../util.js';
 import { sfx } from '../fx.js';
 import { yearsLabel, teamInfo, rankOf } from '../db.js';
-export { icon } from './icons.js';
+import { store } from '../store.js';
+import { icon } from './icons.js';
+export { icon };
 
 const screens = {};
 let root = null;
@@ -12,7 +14,58 @@ const overlays = [];
 
 export function register(name, mod) { screens[name] = mod; }
 
-export function mount(el) { root = el; }
+export function mount(el) {
+  root = el;
+  // Screens redraw parts of themselves, so the sound button is (re)added whenever the screen changes.
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; addSoundButtons(); });
+  }).observe(root, { childList: true, subtree: true });
+}
+
+// ------------------------------------------------------------------ sound button + theme
+function soundHtml(cls = '') {
+  const on = !!store.settings.sound;
+  return `<button class="iconbtn sound-btn ${cls}" data-sound aria-label="${on ? 'Mute' : 'Unmute'}" aria-pressed="${!on}">${icon(on ? 'sound' : 'mute')}</button>`;
+}
+
+/** A mute button at the top of every screen: the nav bar, the live scoreboard, or the corner of the home screen. */
+function addSoundButtons() {
+  const el = root && root.firstElementChild;
+  if (!el) return;
+  const bar = el.querySelector('.topbar');
+  if (bar && !bar.querySelector('[data-sound]')) bar.insertAdjacentHTML('beforeend', soundHtml());
+  const sb = el.querySelector('.sb-top');
+  if (sb && !sb.querySelector('[data-sound]')) sb.insertAdjacentHTML('beforeend', soundHtml('sm'));
+  if (el.classList.contains('home') && !el.querySelector(':scope > [data-sound]')) el.insertAdjacentHTML('afterbegin', soundHtml('home-sound'));
+}
+
+export function setSound(on) {
+  store.settings.sound = !!on;
+  store.saveSettings();
+  for (const b of document.querySelectorAll('[data-sound]')) {
+    b.innerHTML = icon(on ? 'sound' : 'mute');
+    b.setAttribute('aria-label', on ? 'Mute' : 'Unmute');
+    b.setAttribute('aria-pressed', String(!on));
+  }
+  for (const t of document.querySelectorAll('.toggle[data-k="sound"]')) t.classList.toggle('on', !!on);
+}
+
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-sound]');
+  if (!b) return;
+  ev.stopPropagation();
+  setSound(!store.settings.sound);
+  if (store.settings.sound) { sfx.unlock(); sfx.tap(); }
+  toast(store.settings.sound ? 'Sound on' : 'Sound off');
+}, true);
+
+/** Light or dark look, from settings. */
+export function applyTheme() {
+  document.documentElement.classList.toggle('dark', !!store.settings.dark);
+}
 
 let beforeGo = null;
 /** hook(name, params) -> true to cancel the navigation (used to apply a downloaded update between screens). */
@@ -30,6 +83,7 @@ export function go(name, params = {}) {
   currentName = name;
   current = screens[name];
   current.render(el, params);
+  addSoundButtons();
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
   window.scrollTo(0, 0);
 }

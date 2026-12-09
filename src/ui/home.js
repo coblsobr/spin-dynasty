@@ -1,6 +1,7 @@
 import { go, actions, modal, sheet, confirmBox, toast, icon } from './core.js';
 import { store } from '../store.js';
 import { esc } from '../util.js';
+import { GROUPS } from '../db.js';
 import { sfx } from '../fx.js';
 import { canInstall, promptInstall } from '../hosting.js';
 
@@ -14,8 +15,8 @@ function lifetime() {
 function runSummary(run) {
   if (!run) return '';
   if (run.phase === 'draft') {
-    const n = Object.values(run.draft.slots).filter(Boolean).length;
-    return `Draft in progress · ${n}/9 picked`;
+    const n = GROUPS.filter((g) => run.draft.slots[g]).length;
+    return `Draft in progress · ${n}/${GROUPS.length} picked`;
   }
   if (run.phase === 'name') return 'Draft complete · name your team';
   if (run.phase === 'season' || run.phase === 'recap') {
@@ -53,7 +54,7 @@ export function render(el) {
         <button class="tile" data-act="hof"><span class="ti">${icon('trophy')}</span><b>Hall of Fame</b><span>Your champions</span></button>
         <button class="tile" data-act="records"><span class="ti">${icon('ledger')}</span><b>Record Book</b><span>Bests & legends</span></button>
         <button class="tile" data-act="history"><span class="ti">${icon('calendar')}</span><b>History</b><span>Every season</span></button>
-        <button class="tile" data-act="settings"><span class="ti">${icon('sliders')}</span><b>Settings</b><span>Sound, speed, difficulty</span></button>
+        <button class="tile" data-act="settings"><span class="ti">${icon('sliders')}</span><b>Settings</b><span>Sound, speed, dark mode</span></button>
       </div>
       <button class="btn ghost block sm" data-act="how" style="margin-top:4px">How to play</button>
       <div data-slot="install"></div>
@@ -75,10 +76,6 @@ export function render(el) {
     how: () => howTo(),
   });
   if (canInstall()) showInstall();
-  if (!store.seenHow) {
-    store.markSeenHow();
-    setTimeout(howTo, 450);
-  }
 }
 
 /** Chrome on Android/desktop offered to install the site as an app: show a home-screen button for it. */
@@ -108,10 +105,10 @@ export function howTo() {
     <h3 class="m-title">How to play</h3>
     <div class="steps">
       <div class="step"><div class="n">1</div><div><b>Spin</b><p>The machine rolls a franchise and a decade — like <b>1990s Dallas</b>.</p></div></div>
-      <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top players from that team-decade for a position you still need. Filled positions disappear. Ratings are hidden: spend a <b>scout</b> to see a player's rating and all-time rank, or trust your gut. Out of luck? Use a re-spin.</p></div></div>
-      <div class="step"><div class="n">3</div><div><b>Fill 9 spots</b><p>QB, RB, WR, TE, OL, DL, LB, DB and Special Teams. Your team rating is built from your picks.</p></div></div>
+      <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top 3 players at any position you still need. Ratings are hidden: you get one <b>scout</b> per draft to see a player's rating and all-time rank, and one <b>re-spin</b> for a bad roll.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Fill 7 spots</b><p>QB, RB, WR, TE, LB, DB and Special Teams. Your team rating is built from your picks.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Play the season</b><p>17 games against legendary team-decades. It's tough: most great drafts still fall short. Watch any game live (~30 seconds) or sim ahead, then chase the title in the playoffs.</p></div></div>
-      <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Go undefeated for a <b>perfect season</b>.</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Go undefeated for a <b>perfect season</b>.</p></div></div>
     </div>
     <button class="btn primary block" data-close>Let's go</button>`).el.querySelector('[data-close]').addEventListener('click', (e) => {
     e.target.closest('.overlay').querySelector('.scrim').click();

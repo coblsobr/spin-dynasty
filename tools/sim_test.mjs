@@ -14,10 +14,10 @@ const diff = process.argv[3] || 'pro';
 const strat = process.argv[4] || 'greedy';
 function draft() {
   const lineup = {}; const used = new Set(); const seen = new Set();
-  while (Object.keys(lineup).length < 9) {
-    let key; do { key = db.TEAM_KEYS[Math.floor(Math.random() * db.TEAM_KEYS.length)]; } while (seen.has(key)); seen.add(key);
+  while (Object.keys(lineup).length < db.GROUPS.length) {
+    const key = db.spinKey(db.TEAM_KEYS.filter((k) => !seen.has(k))); seen.add(key);
     let best = null;
-    for (const g of db.GROUPS) { if (lineup[g]) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.id)) continue; const v = p.ovr - (strat === 'random' ? Math.random() * 30 : 0); if (!best || v > best.v) best = { p, v }; } }
+    for (const g of db.GROUPS) { if (lineup[g]) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.id)) continue; const v = strat === 'blind' ? Math.random() : p.ovr - (strat === 'random' ? Math.random() * 30 : 0); if (!best || v > best.v) best = { p, v }; } }
     if (best) { lineup[best.p.g] = best.p; used.add(best.p.id); }
   }
   return lineup;

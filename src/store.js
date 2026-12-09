@@ -45,9 +45,7 @@ const DEFAULT_SETTINGS = {
   sound: true,
   haptics: true,
   speed: 30, // seconds per live game
-  difficulty: 'pro',
-  respins: 2,
-  scouts: 3, // per draft; 'open' shows every rating
+  dark: false,
 };
 
 function load(key, fallback) {

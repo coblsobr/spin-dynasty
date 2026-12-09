@@ -20,6 +20,9 @@ const P = {
   ball: '<ellipse cx="12" cy="12" rx="9.6" ry="5.6" transform="rotate(-40 12 12)"/><path d="M9.6 14.4l4.8-4.8M10.3 11.2l2.5 2.5M11.9 9.6l2.5 2.5"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   down: '<path d="M6 9.5l6 6 6-6"/>',
+  sound: '<path d="M3.5 9.5h3.7L12 5.5v13l-4.8-4H3.5z" fill="currentColor" stroke-width="1.8"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.6a8 8 0 0 1 0 10.8"/>',
+  mute: '<path d="M3.5 9.5h3.7L12 5.5v13l-4.8-4H3.5z" fill="currentColor" stroke-width="1.8"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="1.5" fill="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
 };
 
 export function icon(name, cls = '') {

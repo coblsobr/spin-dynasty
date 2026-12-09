@@ -1,7 +1,10 @@
 // Access to the generated player database (web/js/data.js -> window.SD_DATA).
 const D = (typeof window !== 'undefined' ? window : globalThis).SD_DATA;
 
-export const GROUPS = D.groups; // QB RB WR TE OL DL LB DB ST
+// Linemen are not drafted (every team gets an even line in the sim), so the game uses 7 position groups.
+export const GROUPS = D.groups.filter((g) => g !== 'OL' && g !== 'DL'); // QB RB WR TE LB DB ST
+/** Players offered per position on a spin. */
+export const PER_GROUP = 3;
 export const GROUP_NAME = {
   QB: 'Quarterback', RB: 'Running Back', WR: 'Wide Receiver', TE: 'Tight End', OL: 'Offensive Line',
   DL: 'Defensive Line', LB: 'Linebacker', DB: 'Defensive Back', ST: 'Special Teams',
@@ -37,11 +40,11 @@ export function teamInfo(key) {
   return info;
 }
 
-/** Up to 4 players at a position group for a team-decade, best first. */
+/** Up to PER_GROUP players at a position group for a team-decade, best first. */
 export function playersFor(key, g) {
   const t = D.teams[key];
   if (!t || !t.p[g]) return [];
-  return t.p[g].map(([name, sub, ovr, y0, y1, pid]) => ({
+  return t.p[g].slice(0, PER_GROUP).map(([name, sub, ovr, y0, y1, pid]) => ({
     id: `${pid}@${key}`, pid: 'p' + pid, name, sub, ovr, y0, y1, g, from: key,
   }));
 }
@@ -69,6 +72,30 @@ export function decadesFor(fr) {
 }
 
 export const ALL_DECADES = [...new Set(TEAM_KEYS.map((k) => D.teams[k].d))].sort();
+
+/** How often each decade comes up on a spin, in percent (the 1960s no longer come up). */
+export const SPIN_WEIGHTS = { 2020: 20, 2010: 20, 2000: 20, 1990: 15, 1980: 15, 1970: 10 };
+export const SPIN_DECADES = ALL_DECADES.filter((d) => SPIN_WEIGHTS[d] > 0);
+
+/** A random decade, weighted by SPIN_WEIGHTS. */
+export function spinDecade(rand = Math.random) {
+  let r = rand() * SPIN_DECADES.reduce((a, d) => a + SPIN_WEIGHTS[d], 0);
+  for (const d of SPIN_DECADES) { r -= SPIN_WEIGHTS[d]; if (r < 0) return d; }
+  return SPIN_DECADES[SPIN_DECADES.length - 1];
+}
+
+/** A random team-decade from keys: the decade is weighted by SPIN_WEIGHTS, then a franchise is picked within it. */
+export function spinKey(keys, rand = Math.random) {
+  const byDec = {};
+  for (const k of keys) if (SPIN_WEIGHTS[D.teams[k].d] > 0) (byDec[D.teams[k].d] ||= []).push(k);
+  const decs = Object.keys(byDec).map(Number);
+  if (!decs.length) return keys[Math.floor(rand() * keys.length)];
+  let r = rand() * decs.reduce((a, d) => a + SPIN_WEIGHTS[d], 0);
+  let dec = decs[decs.length - 1];
+  for (const d of decs) { r -= SPIN_WEIGHTS[d]; if (r < 0) { dec = d; break; } }
+  const pool = byDec[dec];
+  return pool[Math.floor(rand() * pool.length)];
+}
 export const ALL_FRANCHISES = Object.keys(D.franchises);
 
 // ---------------------------------------------------------------- position ranks

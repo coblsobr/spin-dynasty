@@ -1,9 +1,16 @@
 // Name your team, pick colours, then kick off the season.
-import { go, actions, playerRow, $, $$, icon } from './core.js';
+import { go, actions, playerRow, toast, $, $$, icon } from './core.js';
 import { store } from '../store.js';
 import { GROUPS } from '../db.js';
 import { teamRatings } from '../sim/ratings.js';
-import { createLeague, makeUserTeam, strengthLabel, DIFFICULTY_NAME } from '../sim/league.js';
+import { createLeague, makeUserTeam, strengthLabel, DIFFICULTY_NAME, LEVELS, unlockedLevels } from '../sim/league.js';
+
+const LEVEL_NOTE = {
+  rookie: 'Opponents play below their best',
+  pro: 'Opponents at full strength',
+  legend: 'Opponents boosted',
+  goat: 'Opponents at their all-time peak',
+};
 import { esc, onColor, pick, shuffle } from '../util.js';
 import { sfx, buzz } from '../fx.js';
 
@@ -38,6 +45,9 @@ export function render(el) {
   let abbr = run.teamDraft?.abbr || abbrFrom(name);
   let abbrTouched = !!run.teamDraft?.abbrTouched;
   let palI = pal;
+  const open = unlockedLevels(store.history);
+  let level = run.teamDraft?.level || (open.includes(store.meta.level) ? store.meta.level : 'rookie');
+  if (!open.includes(level)) level = 'rookie';
 
   el.innerHTML = `
     <div class="topbar"><button class="iconbtn" data-act="home">${icon('back')}</button><div class="title">Name your dynasty</div></div>
@@ -52,6 +62,9 @@ export function render(el) {
       <input class="name-input abbr-input" id="ab" maxlength="3" value="${esc(abbr)}" autocomplete="off" spellcheck="false">
       <div class="section-title">Colors</div>
       <div class="swatches">${PALETTES.map(([a, b], i) => `<button class="swatch ${i === palI ? 'sel' : ''}" data-act="pal" data-i="${i}" style="--c1:${a};--c2:${b}"></button>`).join('')}</div>
+      <div class="section-title">Difficulty</div>
+      <div class="seg levels" id="levels">${LEVELS.map((v) => `<button data-act="level" data-v="${v}" class="${v === level ? 'on' : ''} ${open.includes(v) ? '' : 'locked'}">${open.includes(v) ? '' : icon('lock')}${DIFFICULTY_NAME[v]}</button>`).join('')}</div>
+      <p class="dim small level-note" id="lvnote"></p>
       <div class="section-title">Ratings</div>
       <div class="ratings">
         <div class="rbox"><b style="color:var(--gold)">${r.ovr}</b><span>OVERALL</span></div>
@@ -67,14 +80,16 @@ export function render(el) {
 
   const nm = $('#nm', el), ab = $('#ab', el);
   function persist() {
-    run.teamDraft = { name, abbr, pal: palI, abbrTouched };
+    run.teamDraft = { name, abbr, pal: palI, abbrTouched, level };
     store.saveRun();
   }
   function paint() {
     const [c1, c2] = PALETTES[palI];
     $('#pv', el).innerHTML = `<span class="tbadge lg" style="--c1:${c1};--c2:${c2};color:${onColor(c1)}"><span>${esc(abbr || '???')}</span></span>`;
     $('#pvname', el).textContent = name || 'Your team';
-    $('#pvsub', el).textContent = `Season #${run.n} · ${DIFFICULTY_NAME[store.settings.difficulty] || 'Pro'} difficulty`;
+    $('#pvsub', el).textContent = `Season #${run.n} · ${DIFFICULTY_NAME[level]} difficulty`;
+    const next = LEVELS[open.length];
+    $('#lvnote', el).innerHTML = `${LEVEL_NOTE[level]}.${next ? ` <span class="lock-hint">${icon('lock')} Win a title on ${DIFFICULTY_NAME[LEVELS[open.length - 1]]} to unlock ${DIFFICULTY_NAME[next]}.</span>` : ''}`;
   }
   function sugs() {
     $('#sugs', el).innerHTML = suggestions().map((s) => `<button class="chip" data-act="sug">${esc(s)}</button>`).join('') + `<button class="chip dice" data-act="more" aria-label="More names">${icon('dice')}</button>`;
@@ -98,6 +113,20 @@ export function render(el) {
     home: () => go('home'),
     sug: (b) => { name = b.textContent; nm.value = name; if (!abbrTouched) { abbr = abbrFrom(name); ab.value = abbr; } paint(); persist(); sfx.tap(); },
     more: () => { sugs(); sfx.tap(); },
+    level: (b) => {
+      const v = b.dataset.v;
+      if (!open.includes(v)) {
+        const need = LEVELS[LEVELS.indexOf(v) - 1];
+        toast(`Win a title on ${DIFFICULTY_NAME[need]} to unlock ${DIFFICULTY_NAME[v]}`);
+        buzz(10);
+        return;
+      }
+      level = v;
+      $$('#levels button', el).forEach((x) => x.classList.toggle('on', x === b));
+      paint();
+      persist();
+      sfx.tap();
+    },
     pal: (b) => { palI = +b.dataset.i; $$('.swatch', el).forEach((s) => s.classList.toggle('sel', s === b)); paint(); persist(); sfx.tap(); buzz(5); },
     start: () => {
       name = (name || '').trim() || 'Spin Dynasty';
@@ -106,12 +135,14 @@ export function render(el) {
       const words = name.split(' ');
       run.team = { name, short: words.length > 1 ? words.slice(1).join(' ') : name, abbr, c1, c2 };
       const user = makeUserTeam(run.team, lineup);
-      run.league = createLeague(user, store.settings);
+      run.league = createLeague(user, { difficulty: level });
+      store.meta.level = level;
+      store.saveMeta();
       run.phase = 'season';
       delete run.teamDraft;
       store.saveRun();
       sfx.whistle();
-      go('season', { intro: true });
+      go('season');
     },
   });
 }

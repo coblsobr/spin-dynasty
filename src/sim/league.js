@@ -4,8 +4,19 @@ import { teamRatings } from './ratings.js';
 import { simulateGame, blankStats, STAT_FIELDS, impact } from './engine.js';
 import { shuffle, pick, clamp } from '../util.js';
 
-// Boost to every computer team's ratings. Pro is deliberately hard: a near-perfect draft wins a title ~7% of the time.
-export const DIFFICULTY = { rookie: 0, pro: 3, legend: 5, goat: 6.5 };
+// Boost to every computer team's ratings. Rookie is the way in (a sensible draft wins a title ~15% of the time);
+// each title unlocks the next level, and they get steep: on G.O.A.T. even a perfect draft wins ~1% of the time.
+export const DIFFICULTY = { rookie: -3, pro: 0, legend: 2, goat: 3.5 };
+export const LEVELS = ['rookie', 'pro', 'legend', 'goat'];
+
+/** Levels you may play: Rookie, plus one more for each level you've won a title on (old saves count as Pro). */
+export function unlockedLevels(history) {
+  let top = 0;
+  for (const s of history) {
+    if (s.finish === 'champion') top = Math.max(top, LEVELS.indexOf(s.difficulty || 'pro') + 1);
+  }
+  return LEVELS.slice(0, Math.min(LEVELS.length, top + 1));
+}
 export const DIFFICULTY_NAME = { rookie: 'Rookie', pro: 'Pro', legend: 'Legend', goat: 'G.O.A.T.' };
 export const ROUND_NAMES = ['Wild Card', 'Divisional', 'Conference Championship', 'Championship Game'];
 export const ROUND_SHORT = ['WC', 'DIV', 'CONF', 'TITLE'];

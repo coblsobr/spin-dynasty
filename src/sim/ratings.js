@@ -1,11 +1,15 @@
-// Team ratings derived from a 9-man lineup.
-export const OVR_WEIGHTS = { QB: 0.2, RB: 0.09, WR: 0.12, TE: 0.07, OL: 0.12, DL: 0.13, LB: 0.11, DB: 0.12, ST: 0.04 };
+// Team ratings derived from a 7-man lineup (QB RB WR TE LB DB ST).
+export const OVR_WEIGHTS = { QB: 0.24, RB: 0.11, WR: 0.15, TE: 0.08, LB: 0.18, DB: 0.19, ST: 0.05 };
 
 const FILL = 70; // rating of an empty slot
+// Linemen aren't drafted: every team plays behind an even, league-average line (plus the difficulty boost).
+const LINE = 86;
 
 export function teamRatings(lineup, adj = 0) {
   const r = {};
   for (const g of Object.keys(OVR_WEIGHTS)) r[g] = (lineup[g] ? lineup[g].ovr : FILL) + adj;
+  r.OL = LINE + adj;
+  r.DL = LINE + adj;
   const st = lineup.ST;
   r.kick = st && st.sub === 'K' ? st.ovr + adj : 73 + adj;
   r.punt = st && st.sub === 'P' ? st.ovr + adj : 72 + adj;

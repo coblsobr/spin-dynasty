@@ -2,7 +2,7 @@
 import { go, actions, sheet, modal, flyTo, countTo, ovrBadge, playerRow, rankChip, icon, tier, h, $, $$, decHtml } from './core.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
-import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, ALL_DECADES, rankOf } from '../db.js';
+import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade } from '../db.js';
 import { lineupOvr } from '../sim/ratings.js';
 import { strengthLabel } from '../sim/league.js';
 import { esc, pick, uid, sleep, onColor } from '../util.js';
@@ -21,9 +21,9 @@ function newRun() {
     phase: 'draft',
     created: Date.now(),
     draft: {
-      slots: Object.fromEntries(GROUPS.map((g) => [g, null])), respins: store.settings.respins, seen: [], current: null, rolls: 0,
-      // Ratings stay hidden until a player is scouted or drafted (-1 = scouting off, everything visible).
-      scouts: store.settings.scouts === 'open' ? -1 : (store.settings.scouts ?? 3), scouted: [],
+      slots: Object.fromEntries(GROUPS.map((g) => [g, null])), respins: 1, seen: [], current: null, rolls: 0,
+      // Ratings stay hidden until a player is scouted or drafted. One scout and one re-spin per draft.
+      scouts: 1, scouted: [],
     },
   };
   store.saveRun();
@@ -35,11 +35,18 @@ const usedPids = () => new Set(Object.values(D().slots).filter(Boolean).map((p) 
 const isOpen = () => D().scouts === undefined || D().scouts < 0;
 const revealed = (p) => isOpen() || (D().scouted || []).includes(p.id);
 
+// Cards are shown in a fixed shuffled order (not best first), so the layout doesn't give away hidden ratings.
+function mix(s) {
+  let x = 2166136261;
+  for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619);
+  return x >>> 0;
+}
+
 function optionsFor(key) {
   const used = usedPids();
   const out = [];
   for (const g of openGroups()) {
-    const ps = playersFor(key, g).filter((p) => !used.has(p.pid));
+    const ps = playersFor(key, g).filter((p) => !used.has(p.pid)).sort((a, b) => mix(a.id + store.run.id) - mix(b.id + store.run.id));
     if (ps.length) out.push([g, ps]);
   }
   return out;
@@ -50,10 +57,10 @@ function rollKey() {
   let pool = TEAM_KEYS.filter((k) => !seen.has(k));
   if (!pool.length) pool = TEAM_KEYS;
   for (let i = 0; i < 50; i++) {
-    const k = pick(pool);
+    const k = spinKey(pool);
     if (optionsFor(k).length) return k;
   }
-  return pick(pool);
+  return spinKey(pool);
 }
 
 // ---------------------------------------------------------------- render
@@ -68,7 +75,7 @@ export function render(root, params = {}) {
     <div class="topbar">
       <button class="iconbtn" data-act="home" aria-label="Home">${icon('back')}</button>
       <div class="grow"><div class="title">The Draft</div></div>
-      <div class="sub" id="pickno">Pick ${Math.min(9, filled + 1)} / 9</div>
+      <div class="sub" id="pickno">Pick ${Math.min(GROUPS.length, filled + 1)} / ${GROUPS.length}</div>
     </div>
     <div class="tracker" id="tracker" data-act="roster">
       ${GROUPS.map((g) => `<div class="slot" data-g="${g}"><span class="sg">${g}</span><span class="so"></span></div>`).join('')}
@@ -92,7 +99,7 @@ export function render(root, params = {}) {
   updateTracker(false);
   updateScouts();
   // initial reel content
-  const k0 = d.current || pick(TEAM_KEYS);
+  const k0 = d.current || spinKey(TEAM_KEYS);
   setStrip('T', [teamItem(k0)], 0);
   setStrip('D', [decItem(teamInfo(k0).dec)], 0);
   if (d.current) {
@@ -214,11 +221,11 @@ async function doSpin(isRespin) {
   const NT = 34, ND = 26;
   const tItems = [teamItem(pick(TEAM_KEYS)), teamItem(pick(TEAM_KEYS)), prevTeamHtml];
   for (let i = 3; i < NT + 3; i++) tItems.push(i === NT ? teamItem(key) : teamItem(pick(TEAM_KEYS)));
-  const dItems = [decItem(pick(ALL_DECADES)), decItem(pick(ALL_DECADES)), prevDecHtml];
+  const dItems = [decItem(spinDecade()), decItem(spinDecade()), prevDecHtml];
   let lastDec = t.dec;
   for (let i = 3; i < ND + 3; i++) {
     let dec;
-    do { dec = pick(ALL_DECADES); } while (dec === lastDec && i !== ND);
+    do { dec = spinDecade(); } while (dec === lastDec && i !== ND);
     lastDec = dec;
     dItems.push(i === ND ? decItem(t.dec) : decItem(dec));
   }
@@ -444,8 +451,8 @@ function updateTracker(animate, popG) {
   const lineup = d.slots;
   const filled = Object.values(lineup).filter(Boolean).length;
   countTo($('#tovr', el), lineupOvr(lineup), 700);
-  $('#left', el).innerHTML = filled === 9 ? '<b>Roster complete</b>' : `<b>${9 - filled}</b> to go`;
-  $('#pickno', el).textContent = `Pick ${Math.min(9, filled + 1)} / 9`;
+  $('#left', el).innerHTML = filled === GROUPS.length ? '<b>Roster complete</b>' : `<b>${GROUPS.length - filled}</b> to go`;
+  $('#pickno', el).textContent = `Pick ${Math.min(GROUPS.length, filled + 1)} / ${GROUPS.length}`;
 }
 
 function rosterSheet() {

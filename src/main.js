@@ -1,5 +1,5 @@
 // Spin Dynasty entry point.
-import { register, mount, go, handleBack, setBeforeGo, screenName, overlayOpen, toast } from './ui/core.js';
+import { register, mount, go, handleBack, setBeforeGo, screenName, overlayOpen, toast, applyTheme } from './ui/core.js';
 import * as home from './ui/home.js';
 import * as draft from './ui/draft.js';
 import * as teamname from './ui/teamname.js';
@@ -46,6 +46,7 @@ on('install', () => {
   if (screenName() === 'home') home.showInstall();
 });
 
+applyTheme();
 mount(document.getElementById('app'));
 const resume = store.run && store.run.phase !== 'recap' && new URLSearchParams(location.search).get('screen');
 go(resume || 'home');
