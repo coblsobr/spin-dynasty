@@ -1,9 +1,9 @@
 # Spin Dynasty
 
-An ad-free football draft-and-dynasty game for Android. Spin a city and a decade, draft one of up to four real
-players from that team-era for an open position, and fill nine slots (QB, RB, WR, TE, OL, DL, LB, DB, special teams).
-Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green and white).
-Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
+An ad-free football draft-and-dynasty game for Android. Spin a city and a decade (1970s to 2020s), draft one of the
+top three real players at an open position from that team-era, and fill seven slots (QB, RB, WR, TE, LB, DB, special
+teams). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
+and white). Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
 live as a ~30-second highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
 the device.
 
@@ -37,14 +37,17 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 
 ## How it plays
 
-- **Draft**: tap **Spin**. The city reel lands, then the decade reel. You'll see up to 4 players for each position
-  you haven't filled yet (filled positions are hidden). Ratings are hidden: spend one of your **scouts** to reveal a
-  player's rating and all-time rank at his position (e.g. "#24 of 519 QBs"), or draft on instinct. Every player you
-  draft is revealed with his rank. The tracker at the top shows which slots are left. You get a few re-spins per draft.
-- **Name your team**, pick colors, start the season.
+- **Draft**: tap **Spin**. The city reel lands, then the decade reel. Recent decades come up more often
+  (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
+  The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
+  in shuffled order, sized to fit the screen. Ratings are hidden: tap a player and use your one **scout** to reveal
+  his rating and all-time rank at his position (e.g. "#24 of 519 QBs"), or draft on instinct. Every player you
+  draft is revealed with his rank. You get one re-spin per draft.
+- **Name your team**, pick colors and a difficulty, start the season.
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
-- **Difficulty**: it is meant to be hard. On **Pro** (default) even a near-perfect draft wins the title only ~5% of the
-  time; **Rookie** is ~20%, **Legend** under 1%, **G.O.A.T.** almost never.
+- **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
+  (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 15% of the time on Rookie, 3% on Pro, 1% on
+  Legend and under 1% on G.O.A.T. (a perfect draft: about 37% on Rookie, 13% on Pro).
 - **Playoffs**: 7 seeds per conference, byes for the 1 seeds, a neutral-site championship game.
 - **Recap**: MVP, Offensive/Defensive Player of the Year, title-game MVP, All-Pro team. Champions go into the
   **Hall of Fame**; every season is in **History**; **Records** tracks all-time bests.

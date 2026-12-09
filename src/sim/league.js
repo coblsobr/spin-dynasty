@@ -1,5 +1,5 @@
 // League: 32 teams (you + 31 historic team-decades), 17-week schedule, standings, playoffs, awards.
-import { TEAM_KEYS, ALL_FRANCHISES, FRANCHISES, teamInfo, bestLineup, decadesFor, GROUPS, playersFor } from '../db.js';
+import { TEAM_KEYS, ALL_FRANCHISES, FRANCHISES, teamInfo, bestLineup, GROUPS, playersFor, franchiseKeys, spinKey } from '../db.js';
 import { teamRatings } from './ratings.js';
 import { simulateGame, blankStats, STAT_FIELDS, impact } from './engine.js';
 import { shuffle, pick, clamp } from '../util.js';
@@ -80,11 +80,8 @@ export function createLeague(userTeam, settings) {
   const replaced = frs.pop(); // your team takes this franchise's conference slot
   const teams = [userTeam];
   userTeam.conf = FRANCHISES[replaced].conf;
-  for (const fr of frs) {
-    const decs = decadesFor(fr);
-    const dec = pick(decs);
-    teams.push(cpuTeam(teams.length, fr + dec, adj));
-  }
+  // Opponents' decades are weighted like spins, so recent eras show up more often.
+  for (const fr of frs) teams.push(cpuTeam(teams.length, spinKey(franchiseKeys(fr)), adj));
   // Schedule: shuffle ids so the round-robin pairings are random, pick 17 rounds.
   const order = shuffle([...Array(32).keys()]);
   const rr = roundRobin(32).map((g) => g.map(([a, b]) => [order[a], order[b]]));

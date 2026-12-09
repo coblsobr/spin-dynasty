@@ -1,5 +1,5 @@
 // The draft: spin franchise + decade reels, then pick one player for an open position.
-import { go, actions, sheet, modal, flyTo, countTo, ovrBadge, playerRow, rankChip, icon, tier, h, $, $$, decHtml } from './core.js';
+import { go, actions, sheet, modal, flyTo, countTo, ovrBadge, playerRow, icon, tier, h, $, $$, decHtml } from './core.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade } from '../db.js';
@@ -86,9 +86,9 @@ export function render(root, params = {}) {
       <div class="reels">
         <div class="reel"><div class="strip" id="stripT"></div></div>
         <div class="reel"><div class="strip" id="stripD"></div></div>
+        <button class="respin" data-act="respin" id="respin"></button>
         <div class="payline"></div>
       </div>
-      <div class="result"><span class="rlabel" id="rlabel">Choose a player</span><button class="respin" data-act="respin" id="respin"></button></div>
     </div>
     <div class="spin-zone" id="spinzone">
       <button class="btn primary spin-btn pulse" data-act="spin" id="spinbtn">Spin</button>
@@ -110,6 +110,7 @@ export function render(root, params = {}) {
   }
   updateRespin();
   if (!openGroups().length) setTimeout(() => el && draftComplete(), 300); // resumed right after the last pick
+  window.addEventListener('resize', fitBoard);
   actions(el, {
     home: () => go('home'),
     spin: () => doSpin(false),
@@ -127,7 +128,10 @@ export function onBack() {
   return true;
 }
 
-export function destroy() { el = null; }
+export function destroy() {
+  window.removeEventListener('resize', fitBoard);
+  el = null;
+}
 
 // ---------------------------------------------------------------- reels
 function teamItem(key) {
@@ -242,8 +246,9 @@ async function doSpin(isRespin) {
   await sleep(380);
   sfx.reveal();
   machine.classList.add('compact');
-  $('#rlabel', el).innerHTML = `${decHtml(t.dec)} ${esc(t.city)}`;
-  await sleep(240);
+  // let the reels finish shrinking so the board can size its rows to the space left
+  await afterTransition($('.reel', machine), 650);
+  if (!el) return;
   showOptions(key, true);
   busy = false;
 }
@@ -265,22 +270,33 @@ function showReady() {
   $('#hint', el).textContent = filled === 0 ? 'Roll a franchise and a decade' : `${openGroups().length} spot${openGroups().length === 1 ? '' : 's'} left: ${openGroups().join(' · ')}`;
 }
 
-// ---------------------------------------------------------------- options
+// ---------------------------------------------------------------- pick board
+// Every open position's players in one table, sized to fit the screen above the action bar.
+function afterTransition(node, max) {
+  return new Promise((resolve) => {
+    let done = false;
+    const fin = () => {
+      if (done) return;
+      done = true;
+      node.removeEventListener('transitionend', onEnd);
+      resolve();
+    };
+    const onEnd = (e) => { if (e.target === node && e.propertyName === 'height') fin(); };
+    node.addEventListener('transitionend', onEnd);
+    setTimeout(fin, max);
+  });
+}
+
 function showOptions(key, animate) {
   const t = teamInfo(key);
-  $('#rlabel', el).innerHTML = `${decHtml(t.dec)} ${esc(t.city)}`;
   $('#spinzone', el).classList.add('hidden');
   const groups = optionsFor(key);
-  let bestOvr = 0;
-  for (const [, ps] of groups) for (const p of ps) bestOvr = Math.max(bestOvr, p.ovr);
-  const open = isOpen();
-  $('#options', el).innerHTML = groups.map(([g, ps], gi) => `
-    <div class="opt-group" style="animation-delay:${animate ? gi * 70 : 0}ms">
-      <div class="opt-head"><b>${g}</b><span>${GROUP_NAME[g]}</span></div>
-      <div class="opt-grid">
-        ${ps.map((p) => cardHtml(p, t, open && p.ovr === bestOvr)).join('')}
-      </div>
-    </div>`).join('') || '<div class="hint mt">No available players here — use a re-spin.</div>';
+  $('#options', el).innerHTML = groups.length ? `
+    <div class="pboard ${animate ? '' : 'still'}">
+      <div class="pb-hd"><span>POS</span><span>PLAYER</span><span>YEARS</span><span>OVR</span></div>
+      ${groups.map(([g, ps]) => `<div class="pb-grp"><div class="pb-g" title="${GROUP_NAME[g]}">${g}</div><div>${ps.map(rowHtml).join('')}</div></div>`).join('')}
+    </div>` : `<div class="hint mt">No ${esc(t.city)} players left for your open spots. Use a re-spin.</div>`;
+  fitBoard();
   $$('.slot', el).forEach((s) => s.classList.toggle('open-pulse', !D().slots[s.dataset.g] && groups.some(([g]) => g === s.dataset.g)));
   if (!groups.length && D().respins <= 0) {
     // safety valve: give a free spin
@@ -289,22 +305,40 @@ function showOptions(key, animate) {
   }
 }
 
-function cardHtml(p, t, best) {
+function rankMini(p) {
+  const r = rankOf(p);
+  if (!r) return '';
+  return `<span class="rank xs ${r.rank <= 10 ? 'top10' : r.rank <= 50 ? 'top50' : ''}" title="#${r.rank} of ${r.of} ${p.g}s"><b>#${r.rank}</b></span>`;
+}
+
+function rowHtml(p) {
   const rev = revealed(p);
-  return `<button class="pcard ${rev ? 'rev' : 'sealed'}" data-act="pick" data-id="${p.id}" data-g="${p.g}" style="--tc:${t.c1};--tc2:${t.c2}">
-    ${best ? '<span class="star">Best</span>' : ''}
-    <span class="pc-rate">${rev ? ovrBadge(p.ovr) : '<span class="ovr sealed">?</span>'}</span>
-    <div class="grow"><div class="pc-name">${esc(p.name)}</div><div class="pc-meta">${esc(p.sub)} · ${yearsLabel(p)}</div>
-    <div class="pc-rank">${rev ? rankChip(p) : '<span class="rank unk"><b>#??</b> <i>scout</i></span>'}</div></div>
+  return `<button class="pb-r" data-act="pick" data-id="${p.id}" data-g="${p.g}">
+    <span class="pb-n"><b>${esc(p.name)}</b><i>${esc(p.sub)}</i>${rev ? rankMini(p) : ''}</span>
+    <span class="pb-y">${yearsLabel(p)}</span>
+    <span class="pb-o">${rev ? ovrBadge(p.ovr) : '<span class="ovr sealed">?</span>'}</span>
   </button>`;
+}
+
+/** Row height that fits every row between the board's top and the action bar (25-42px; below 25 the page scrolls). */
+function fitBoard() {
+  const b = el && $('.pboard', el);
+  if (!b) return;
+  const n = b.querySelectorAll('.pb-r').length;
+  let top = 0;
+  for (let e = b; e; e = e.offsetParent) top += e.offsetTop;
+  const head = $('.pb-hd', b).offsetHeight + b.querySelectorAll('.pb-grp').length + 2;
+  const dock = parseFloat(getComputedStyle($('#options', el)).paddingBottom) || 72; // room for the action bar
+  const rh = Math.floor((window.innerHeight - top - head - dock) / Math.max(1, n));
+  b.style.setProperty('--rh', Math.max(25, Math.min(42, rh)) + 'px');
 }
 
 function revealIn(b, p) {
   if (!b) return;
-  b.classList.remove('sealed');
-  b.classList.add('rev', 'flipin');
-  $('.pc-rate', b).innerHTML = ovrBadge(p.ovr);
-  $('.pc-rank', b).innerHTML = rankChip(p);
+  b.classList.add('flipin');
+  $('.pb-o', b).innerHTML = ovrBadge(p.ovr);
+  const n = $('.pb-n', b);
+  if (!n.querySelector('.rank')) n.insertAdjacentHTML('beforeend', rankMini(p));
 }
 
 function updateScouts() {
@@ -373,7 +407,7 @@ function rankPop(p) {
 
 function selectCard(b) {
   if (busy) return;
-  $$('.pcard.sel', el).forEach((x) => x.classList.remove('sel'));
+  $$('.pb-r.sel', el).forEach((x) => x.classList.remove('sel'));
   b.classList.add('sel');
   const key = D().current;
   const p = playersFor(key, b.dataset.g).find((x) => x.id === b.dataset.id);
@@ -382,7 +416,7 @@ function selectCard(b) {
   buzz(6);
   updateDock();
   $('#dock', el).classList.add('show');
-  // keep the tapped card clear of the action bar that slides up
+  // keep the tapped row clear of the action bar that slides up
   const r = b.getBoundingClientRect();
   const limit = window.innerHeight - 110;
   if (r.bottom > limit) window.scrollBy({ top: r.bottom - limit, behavior: 'smooth' });
@@ -414,14 +448,14 @@ async function confirmPick() {
   buzz(20);
   const slot = $(`.slot[data-g="${p.g}"]`, el);
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  flyTo(b, slot, () => {
+  flyTo($('.pb-o .ovr', b) || b, slot, () => {
     if (!el) return;
     updateTracker(true, p.g);
     if (!openGroups().length) {
       busy = false;
       return draftComplete();
     }
-    $$('.opt-group', el).forEach((g) => { g.style.transition = 'opacity .25s'; g.style.opacity = '0'; });
+    $$('.pboard', el).forEach((g) => { g.style.transition = 'opacity .25s'; g.style.opacity = '0'; });
     setTimeout(() => {
       if (!el) return;
       showReady();

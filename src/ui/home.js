@@ -36,10 +36,10 @@ export function render(el) {
   el.classList.add('home');
   el.innerHTML = `
     <div class="logo">
-      <div class="l0">Est. 1960 · Gridiron Draft</div>
+      <div class="l0">Est. 1970 · Gridiron Draft</div>
       <div class="l1">SPIN</div>
       <div class="l2"><span>DYNASTY</span></div>
-      <div class="logo-reel"><span>'6</span><span>'8</span><span>'9</span><span>'0</span></div>
+      <div class="logo-reel"><span>'7</span><span>'8</span><span>'9</span><span>'0</span></div>
       <div class="tag">Spin an era · Draft a legend · Run the table</div>
     </div>
     <div class="home-stats">

@@ -10,7 +10,9 @@ export const GROUP_NAME = {
   DL: 'Defensive Line', LB: 'Linebacker', DB: 'Defensive Back', ST: 'Special Teams',
 };
 export const FRANCHISES = D.franchises;
-export const TEAM_KEYS = Object.keys(D.teams);
+/** The game covers the 1970s to today. Older team-decades stay in the data file only so old saved seasons still display. */
+export const FIRST_DECADE = 1970;
+export const TEAM_KEYS = Object.keys(D.teams).filter((k) => D.teams[k].d >= FIRST_DECADE);
 
 const cache = new Map();
 
@@ -73,7 +75,7 @@ export function decadesFor(fr) {
 
 export const ALL_DECADES = [...new Set(TEAM_KEYS.map((k) => D.teams[k].d))].sort();
 
-/** How often each decade comes up on a spin, in percent (the 1960s no longer come up). */
+/** How often each decade comes up, in percent: on a spin, and for the league's other 31 teams. */
 export const SPIN_WEIGHTS = { 2020: 20, 2010: 20, 2000: 20, 1990: 15, 1980: 15, 1970: 10 };
 export const SPIN_DECADES = ALL_DECADES.filter((d) => SPIN_WEIGHTS[d] > 0);
 
@@ -98,12 +100,18 @@ export function spinKey(keys, rand = Math.random) {
 }
 export const ALL_FRANCHISES = Object.keys(D.franchises);
 
+/** A franchise's team-decades in the game. */
+export function franchiseKeys(fr) {
+  return TEAM_KEYS.filter((k) => D.teams[k].f === fr);
+}
+
 // ---------------------------------------------------------------- position ranks
 // Every player in the game is ranked at his position by his best rating (ties share a rank).
 const RANKS = (() => {
   const best = {};
   for (const g of GROUPS) best[g] = new Map();
-  for (const t of Object.values(D.teams)) {
+  for (const k of TEAM_KEYS) {
+    const t = D.teams[k];
     for (const g of GROUPS) {
       for (const row of t.p[g] || []) {
         const m = best[g], pid = 'p' + row[5];
