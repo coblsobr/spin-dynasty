@@ -97,11 +97,12 @@ folder: `SD_RAW=/path/to/csvs npm run data`.
 
 ## Art
 
-Styled like a phone app from around 2012: pinstriped grey background, a glossy navy title bar with an arrow-shaped
-Back button, gel buttons with a hard gloss line across the middle, grouped white table rows with chevrons, ON/OFF
-slide switches, segmented controls, metallic rating badges and a chrome slot machine. The app icon is a glossy tile to
-match. Text is Roboto with Roboto Condensed headlines (Apache License 2.0, bundled offline). Screens are in
-`screenshots/` (`00-overview.png` is in git; run the tour to regenerate the rest).
+Styled like a phone app from around 2012, in the game's original newsprint palette (cream paper, black ink,
+mustard, red and green): a cream pinstripe background, a glossy black title bar with an arrow-shaped Back button,
+gel buttons with a hard gloss line across the middle, grouped cream table rows with chevrons, ON/OFF slide
+switches, segmented controls, metallic rating badges and an enamel slot machine. The app icon is the original
+spin-arrow football, made glossy. Text is Roboto with Roboto Condensed headlines (Apache License 2.0, bundled
+offline). Screens are in `screenshots/` (`00-overview.png` is in git; run the tour to regenerate the rest).
 
 ## Notes
 

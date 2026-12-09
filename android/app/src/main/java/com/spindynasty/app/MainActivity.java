@@ -38,7 +38,7 @@ import java.util.Map;
  * Written without lambdas/AndroidX so it also builds with the plain SDK toolchain (tools/build_apk.sh).
  */
 public class MainActivity extends Activity {
-    private static final int BG = 0xFFCBD2D9; // pinstripe grey, matches the game
+    private static final int BG = 0xFFECE3CF; // cream paper, matches the game
     static final String LIVE_URL = "https://coblsobr.github.io/spin-dynasty/";
     private static final String LIVE_HOST = Uri.parse(LIVE_URL).getHost();
     private static final String BUNDLED_URL = "file:///android_asset/index.html";
