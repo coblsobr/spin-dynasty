@@ -9,14 +9,12 @@ import path from 'path';
 
 const VERSION = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
 
-// [family, package, weights, styles]: all SIL Open Font License 1.1
+// [family, package, weights, styles]: Apache License 2.0
 const FONTS = [
-  ['Alfa Slab One', 'alfa-slab-one', [400], ['normal']],
-  ['Barlow Condensed', 'barlow-condensed', [700, 800], ['normal', 'italic']],
-  ['Barlow Semi Condensed', 'barlow-semi-condensed', [500, 600, 700], ['normal']],
-  ['IBM Plex Mono', 'ibm-plex-mono', [500, 700], ['normal']],
+  ['Roboto', 'roboto', [400, 500, 700], ['normal']],
+  ['Roboto Condensed', 'roboto-condensed', [700, 900], ['normal', 'italic']],
 ];
-let css = '/* Alfa Slab One, Barlow Condensed, Barlow Semi Condensed, IBM Plex Mono: SIL Open Font License 1.1 */\n';
+let css = '/* Roboto, Roboto Condensed: Apache License 2.0 */\n';
 for (const [family, pkg, weights, styles] of FONTS) {
   for (const w of weights) {
     for (const style of styles) {

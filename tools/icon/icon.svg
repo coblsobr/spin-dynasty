@@ -1,27 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
   <defs>
-    <radialGradient id="glow" cx="50%" cy="42%" r="60%">
-      <stop offset="0" stop-color="#f4ecdb"/>
-      <stop offset="1" stop-color="#e3d8c0"/>
+    <radialGradient id="sky" cx="50%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#6fa0e6"/>
+      <stop offset=".55" stop-color="#2f5ea8"/>
+      <stop offset="1" stop-color="#16315e"/>
     </radialGradient>
-    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f6c24a"/>
-      <stop offset="1" stop-color="#f2b530"/>
+    <linearGradient id="arc" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffe27a"/>
+      <stop offset=".5" stop-color="#ffb21e"/>
+      <stop offset="1" stop-color="#e86a0c"/>
     </linearGradient>
+    <radialGradient id="leather" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#c46a35"/>
+      <stop offset=".6" stop-color="#8a3e17"/>
+      <stop offset="1" stop-color="#55230b"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ballclip"><path d="M 30 54 C 38 38, 70 38, 78 54 C 70 70, 38 70, 30 54 Z"/></clipPath>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#07142b" flood-opacity=".6"/>
+    </filter>
   </defs>
-  <g id="bg"><rect width="108" height="108" fill="url(#glow)"/></g>
+  <g id="bg"><rect width="108" height="108" fill="url(#sky)"/></g>
   <g id="fg">
-    <!-- spin arc -->
-    <path d="M 31 76 A 31 31 0 1 1 75.5 77.4" fill="none" stroke="#17150f" stroke-width="8.5" stroke-linecap="round"/><path d="M 31 76 A 31 31 0 1 1 75.5 77.4" fill="none" stroke="#d23a2c" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M 82.6 79.7 L 72.8 70.8 L 71.3 82.6 Z" fill="#d23a2c" stroke="#17150f" stroke-width="2.2" stroke-linejoin="round"/>
-    <!-- football -->
-    <g transform="rotate(-40 54 54)">
-      <path d="M 30 54 C 38 38, 70 38, 78 54 C 70 70, 38 70, 30 54 Z" fill="url(#ball)" stroke="#17150f" stroke-width="2.6" stroke-linejoin="round"/>
-      <rect x="43" y="52" width="22" height="3.6" rx="1.8" fill="#17150f"/>
-      <rect x="46" y="48.5" width="3" height="10.6" rx="1.5" fill="#17150f"/>
-      <rect x="51.5" y="48.5" width="3" height="10.6" rx="1.5" fill="#17150f"/>
-      <rect x="57" y="48.5" width="3" height="10.6" rx="1.5" fill="#17150f"/>
-      <rect x="62.2" y="49.5" width="2.6" height="8.6" rx="1.3" fill="#17150f"/>
+    <g filter="url(#drop)">
+      <!-- spin arc: dark rim, gold tube -->
+      <path d="M 31 76 A 31 31 0 1 1 75.5 77.4" fill="none" stroke="#7a3505" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 31 76 A 31 31 0 1 1 75.5 77.4" fill="none" stroke="url(#arc)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 31 76 A 31 31 0 1 1 75.5 77.4" fill="none" stroke="#fff6cf" stroke-opacity=".65" stroke-width="1.3" stroke-linecap="round" transform="translate(-0.6 -1.1)"/>
+      <path d="M 83.4 80.4 L 72.2 70.2 L 70.6 83.6 Z" fill="url(#arc)" stroke="#7a3505" stroke-width="2" stroke-linejoin="round"/>
+      <!-- football -->
+      <g transform="rotate(-40 54 54)">
+        <path d="M 30 54 C 38 38, 70 38, 78 54 C 70 70, 38 70, 30 54 Z" fill="url(#leather)" stroke="#3a1606" stroke-width="2" stroke-linejoin="round"/>
+        <g clip-path="url(#ballclip)">
+          <rect x="35.5" y="38" width="2.6" height="32" fill="#f7f1e3"/>
+          <rect x="69.9" y="38" width="2.6" height="32" fill="#f7f1e3"/>
+          <ellipse cx="51" cy="46.5" rx="15" ry="4.2" fill="url(#shine)"/>
+        </g>
+        <rect x="43" y="52.4" width="22" height="2.8" rx="1.4" fill="#fbf8f0" stroke="#3a1606" stroke-width=".6"/>
+        <rect x="46.2" y="49" width="2.4" height="9.6" rx="1.2" fill="#fbf8f0" stroke="#3a1606" stroke-width=".6"/>
+        <rect x="51.4" y="49" width="2.4" height="9.6" rx="1.2" fill="#fbf8f0" stroke="#3a1606" stroke-width=".6"/>
+        <rect x="56.6" y="49" width="2.4" height="9.6" rx="1.2" fill="#fbf8f0" stroke="#3a1606" stroke-width=".6"/>
+        <rect x="61.6" y="49.8" width="2.2" height="8" rx="1.1" fill="#fbf8f0" stroke="#3a1606" stroke-width=".6"/>
+      </g>
     </g>
+    <!-- classic glossy sheen over the top half -->
+    <path d="M 0 0 H 108 V 50 Q 54 64 0 50 Z" fill="url(#gloss)"/>
   </g>
 </svg>

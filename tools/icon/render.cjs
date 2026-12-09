@@ -18,12 +18,15 @@ const page_ = (inner, size, shape) => `<html><body style="margin:0;background:tr
   };
   const sized = (s, extra = '') => s.replace('<svg ', `<svg width="100%" height="100%" ${extra}`);
   const fgOnly = svg.replace(/<g id="bg">[\s\S]*?<\/g>/, '');
+  const bgOnly = svg.replace(/<g id="fg">[\s\S]*<\/g>\s*<\/svg>/, '</svg>');
   for (const [d, k] of Object.entries(DENS)) {
     // legacy icons: 48dp, full art cropped to the central 72dp (adaptive safe zone) so the mark reads at small sizes
     const legacy = sized(svg.replace('viewBox="0 0 108 108"', 'viewBox="14 14 80 80"'));
     await shot(page_(legacy, 48 * k, 'border-radius:22%'), 48 * k, `${RES}/mipmap-${d}/ic_launcher.png`);
     // adaptive foreground: 108dp transparent layer
     await shot(page_(sized(fgOnly), 108 * k, ''), 108 * k, `${RES}/mipmap-${d}/ic_launcher_fg.png`);
+    // adaptive background: the glossy blue tile
+    await shot(page_(sized(bgOnly), 108 * k, ''), 108 * k, `${RES}/mipmap-${d}/ic_launcher_bg.png`);
   }
   // store / preview icon
   const cropped = sized(svg.replace('viewBox="0 0 108 108"', 'viewBox="14 14 80 80"'));
@@ -36,16 +39,20 @@ const page_ = (inner, size, shape) => `<html><body style="margin:0;background:tr
   await shot(page_(sized(svg), 512, ''), 512, `${WEB}/maskable-512.png`);
   await shot(page_(cropped, 180, ''), 180, `${WEB}/apple-touch-icon.png`);
   await b.close();
-  // shrink the web icons ~15x with a 256-colour palette (needs Python + Pillow; skipped if missing)
+  // recompress losslessly (needs Python + Pillow; skipped if missing). Palette quantizing was tried and bands the
+  // icon's smooth gradients, so the icons stay full colour; opaque ones drop their unused alpha channel.
   try {
     require('child_process').execFileSync('python3', ['-c', `
 import sys, glob
 from PIL import Image
-for f in glob.glob(sys.argv[1] + '/*.png'):
-    Image.open(f).convert('RGBA').quantize(colors=256, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG).save(f, optimize=True)
-`, WEB]);
+for f in glob.glob(sys.argv[1] + '/*.png') + glob.glob(sys.argv[2] + '/mipmap-*/*.png'):
+    im = Image.open(f).convert('RGBA')
+    if im.getextrema()[3][0] == 255:
+        im = im.convert('RGB')
+    im.save(f, optimize=True)
+`, WEB, RES]);
   } catch (e) {
-    console.warn('icon quantize skipped:', e.message);
+    console.warn('icon recompress skipped:', e.message);
   }
   console.log('icons written');
 })();
