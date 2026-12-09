@@ -10,7 +10,7 @@ import * as settings from './ui/settings.js';
 import { hof, history, detail, records } from './ui/history.js';
 import { store } from './store.js';
 import { sfx } from './fx.js';
-import { initHosting, on, updateReady, applyUpdate, justUpdated } from './hosting.js';
+import { initHosting, on, updateReady, applyUpdate, justUpdated, resumed } from './hosting.js';
 
 register('home', home);
 register('draft', draft);
@@ -25,7 +25,7 @@ register('season-detail', detail);
 register('records', records);
 
 // Called by the Android shell on the hardware back button. true = handled.
-window.SD = { onBack: () => handleBack() };
+window.SD = { onBack: () => handleBack(), resumed: () => resumed() };
 
 document.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
 document.addEventListener('contextmenu', (e) => e.preventDefault());

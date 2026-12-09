@@ -1,7 +1,7 @@
 import { go, actions, confirmBox, toast, icon, setSound, applyTheme } from './core.js';
 import { store } from '../store.js';
 import { sfx } from '../fx.js';
-import { VERSION, BUILD, appVersion } from '../hosting.js';
+import { VERSION, BUILD, appVersion, source } from '../hosting.js';
 
 const SPEED = [[45, 'Slow'], [30, 'Normal'], [15, 'Fast']];
 
@@ -20,7 +20,7 @@ export function render(el) {
       <div class="section-title">Data</div>
       <button class="btn danger block sm" data-act="reset">Erase all history</button>
       <p class="tiny dim" style="margin-top:22px;line-height:1.5">Spin Dynasty is an unofficial fan game, not affiliated with or endorsed by the NFL or any team. Rosters are built from the open nflverse roster data (1970–2025); player ratings are the game's own estimates. All progress is stored only on this device.</p>
-      <p class="tiny dim build-line">v${VERSION} · ${BUILD}${shell ? ` · app ${shell}` : ''}</p>
+      <p class="tiny dim build-line">v${VERSION} · ${BUILD}${shell ? ` · app ${shell}` : ''}${source() === 'bundled' ? ' · offline copy' : ''}</p>
     </div>`;
   actions(el, {
     back: () => go('home'),

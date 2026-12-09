@@ -33,7 +33,8 @@ import java.util.Map;
  * Hosts the game in a full-screen WebView.
  * The live copy is loaded from the game's website, so pushed changes show up the next time the app opens
  * (its service worker keeps an offline copy). If the site can't be reached and nothing is cached yet,
- * the copy bundled in the APK (assets/index.html) is used instead.
+ * the copy bundled in the APK (assets/index.html) is used instead; that copy keeps checking for the site
+ * and switches back to it (reloadLive) as soon as it answers. Every fresh start tries the site first.
  * Saves are mirrored to SharedPreferences so the live and bundled copies share one career.
  * Written without lambdas/AndroidX so it also builds with the plain SDK toolchain (tools/build_apk.sh).
  */
@@ -43,7 +44,8 @@ public class MainActivity extends Activity {
     private static final String LIVE_HOST = Uri.parse(LIVE_URL).getHost();
     private static final String BUNDLED_URL = "file:///android_asset/index.html";
     private static final String MIGRATE_URL = "file:///android_asset/migrate.html";
-    private static final long LIVE_TIMEOUT_MS = 12000;
+    private static final long LIVE_TIMEOUT_MS = 12000;      // no answer from the site at all
+    private static final long LIVE_SLOW_TIMEOUT_MS = 30000; // the site answered; give the game time to load
 
     private WebView web;
     private SharedPreferences saves;   // mirror of the game's localStorage (sd.* keys)
@@ -113,6 +115,15 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                // The site is answering (slow network, not offline): wait longer before giving up on it.
+                if (!booted && !onBundled && isLive(Uri.parse(url))) {
+                    ui.removeCallbacks(liveTimeout);
+                    ui.postDelayed(liveTimeout, LIVE_SLOW_TIMEOUT_MS);
+                }
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError err) {
                 if (req.isForMainFrame() && isLive(req.getUrl())) useBundled();
             }
@@ -123,20 +134,19 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (state != null) web.restoreState(state);
-        if (web.getUrl() == null) {
-            // First launch after updating from 1.1 (bundled-only): copy its saves into the shared mirror first.
-            if (!prefs.getBoolean("migrated", false)) web.loadUrl(MIGRATE_URL);
-            else loadLive();
-        }
+        // Always start from the live site (never restore a page, which could pin an old bundled copy).
+        // Saves live in localStorage + the mirror, so nothing is lost by starting fresh.
+        // First launch after updating from 1.1 (bundled-only): copy its saves into the shared mirror first.
+        if (!prefs.getBoolean("migrated", false)) web.loadUrl(MIGRATE_URL);
+        else loadLive(LIVE_URL);
     }
 
-    private void loadLive() {
+    private void loadLive(String url) {
         booted = false;
         onBundled = false;
         ui.removeCallbacks(liveTimeout);
         ui.postDelayed(liveTimeout, LIVE_TIMEOUT_MS);
-        web.loadUrl(LIVE_URL);
+        web.loadUrl(url);
     }
 
     /** The site is unreachable (offline on first run, site down): play the copy shipped inside the APK. */
@@ -175,12 +185,6 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle out) {
-        super.onSaveInstanceState(out);
-        web.saveState(out);
-    }
-
-    @Override
     protected void onPause() {
         web.onPause();
         super.onPause();
@@ -190,6 +194,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        // Back in the app: the page looks for a newer build (live) or for the site (bundled copy).
+        web.evaluateJavascript("window.SD && SD.resumed && SD.resumed()", null);
     }
 
     @Override
@@ -223,20 +229,25 @@ public class MainActivity extends Activity {
             ui.post(new Runnable() {
                 @Override
                 public void run() {
-                    if (web != null) loadLive();
+                    if (web != null) loadLive(LIVE_URL);
                 }
             });
         }
 
-        /** Try the live site again (from the bundled copy's Settings). */
+        /** The bundled copy found the site reachable: switch to it (the page shows "Updated"). */
         @JavascriptInterface
         public void reloadLive() {
             ui.post(new Runnable() {
                 @Override
                 public void run() {
-                    if (web != null) loadLive();
+                    if (web != null) loadLive(LIVE_URL + "#updated");
                 }
             });
+        }
+
+        @JavascriptInterface
+        public String liveUrl() {
+            return LIVE_URL;
         }
 
         @JavascriptInterface

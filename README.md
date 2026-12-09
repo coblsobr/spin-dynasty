@@ -33,6 +33,9 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   storage, every save is mirrored into the app (`AndroidBridge.storePut`) and whichever copy runs adopts the newer
   one at startup (`syncWithApp` in `src/store.js`). The first launch after updating from 1.1 runs
   `web/migrate.html` once to carry 1.1 saves over.
+- If the site can't be reached at launch, the app plays its bundled copy (Settings shows "offline copy"). That copy
+  keeps checking for the site (at start, when the app comes back to the front, every 5 minutes) and hands over to
+  it on the home screen as soon as it answers. Every fresh start of the app tries the site first.
 - The APK itself only needs rebuilding when the Android shell changes (rare). Install new APKs over the old one: they
   must be signed with the same key (`android/spin-dynasty.keystore`).
 
