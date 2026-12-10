@@ -21,7 +21,10 @@ RAW = os.environ.get("SD_RAW", os.path.join(HERE, "raw"))
 NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download"
 FIRST, LAST = 1960, 2025
 
-GROUPS = ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "ST"]
+GROUPS = ["QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "ST"]  # as the rosters and tools/curated list them
+# What the game drafts: the defensive line splits into ends and tackles, the secondary into corners and safeties.
+OUT_GROUPS = ["QB", "RB", "WR", "TE", "OL", "DE", "DT", "LB", "CB", "S", "ST"]
+SPLIT = {"DL": ("DE", "DT"), "DB": ("CB", "S")}
 
 FRANCHISES = {
     # code: (nickname, conference, primary, secondary)
@@ -438,33 +441,27 @@ def build():
             print("   ", m, file=sys.stderr)
 
     # Un-curated players: cap so curated stars stay on top, scale by data baseline.
-    pid_index = {}
     teams = {}
     for (fr, dec, g), lst in by_key.items():
         for st in lst:
             if "rating" not in st:
                 st["rating"] = min(st["base"], 79 if st["draft"] else 77)
+    by_key = split_groups(by_key)
     even_out(by_key)
     for (fr, dec, g), lst in by_key.items():
         lst.sort(key=lambda s: (-s["rating"], -s["s"]))
         top = lst[:4]
         key = f"{fr}{dec}"
         t = teams.setdefault(key, {"fr": fr, "dec": dec, "p": {}})
-        out = []
-        for st in top:
-            pk = st["pid"]
-            if pk not in pid_index:
-                pid_index[pk] = len(pid_index)
-            y0, y1 = st["y0"], st["y1"]
-            out.append([st["name"], st["sub"], st["rating"], y0, y1, pid_index[pk]])
-        t["p"][g] = out
+        t["p"][g] = [[st["name"], st["sub"], st["rating"], st["y0"], st["y1"], st["pid"]] for st in top]
 
+    pid_index = assign_pids(teams)
     top_is_99(teams)
 
     # Drop team-decades that are too thin (e.g. franchise existed only 1 season in decade)
     final = {}
     for key, t in teams.items():
-        if all(g in t["p"] and t["p"][g] for g in GROUPS):
+        if all(g in t["p"] and t["p"][g] for g in OUT_GROUPS):
             fr, dec = t["fr"], t["dec"]
             yrs = [y for y in range(dec, dec + 10) if y <= LAST]
             # representative city/name: most seasons in decade (ties -> later)
@@ -477,7 +474,7 @@ def build():
             # Cities only: no club nicknames are shipped with the game.
             final[key] = {"f": fr, "d": dec, "c": best[0], "a": era_abbr(fr, best[0]), "c1": prim, "c2": sec, "p": t["p"]}
     data = {
-        "groups": GROUPS,
+        "groups": OUT_GROUPS,
         "franchises": {k: {"conf": v[1], "c1": v[2], "c2": v[3]} for k, v in FRANCHISES.items()},
         "teams": final,
         "built": "nflverse rosters 1960-2025 + curated ratings",
@@ -490,6 +487,76 @@ def build():
         json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
         f.write(";\n")
     print(f"wrote {out}: {len(final)} team-decades, {len(pid_index)} players, {os.path.getsize(out)//1024} KB")
+
+
+PIDS = os.path.join(HERE, "pids.json")
+
+
+def assign_pids(teams):
+    """Replace each row's person key with the number the game knows him by. Saves count drafts and rings per number,
+    so a person keeps his number from build to build (tools/pids.json). The first time, numbers are taken from the
+    data file being replaced, matched by team-decade and name."""
+    known = json.load(open(PIDS)) if os.path.exists(PIDS) else {}
+    seed = {}
+    if not known:
+        old = os.path.join(ROOT, "web", "js", "data.js")
+        if os.path.exists(old):
+            txt = open(old, encoding="utf-8").read()
+            prev = json.loads(txt[txt.index("=") + 1:].rstrip().rstrip(";"))
+            for key, t in prev["teams"].items():
+                for rows in t["p"].values():
+                    for r in rows:
+                        seed[(key, r[0])] = r[5]
+    pk_str = lambda pk: "|".join(str(x) for x in pk)
+    taken = set(known.values())
+    rows = [(key, r) for key in sorted(teams) for g in OUT_GROUPS for r in teams[key]["p"].get(g, [])]
+    for key, r in rows:
+        k = pk_str(r[5])
+        if k not in known and (key, r[0]) in seed and seed[(key, r[0])] not in taken:
+            known[k] = seed[(key, r[0])]
+            taken.add(known[k])
+    nxt = max(taken, default=-1) + 1
+    used = {}
+    for key, r in rows:
+        k = pk_str(r[5])
+        if k not in known:
+            known[k] = nxt
+            nxt += 1
+        r[5] = known[k]
+        used[k] = known[k]
+    with open(PIDS, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(known.items(), key=lambda kv: kv[1])), f, ensure_ascii=False, indent=0)
+        f.write("\n")
+    return used
+
+
+def out_group(g, sub):
+    if g == "DL":
+        return "DE" if sub == "DE" else "DT" if sub in ("DT", "NT") else None
+    if g == "DB":
+        return "CB" if sub == "CB" else "S" if sub == "S" else None
+    return g
+
+
+def split_groups(by_key):
+    """Re-file the defensive line as DE / DT (nose tackles are tackles) and the secondary as CB / S. A player listed
+    only as "DL" or "DB" goes to whichever side of his team-decade is thinner."""
+    out = collections.defaultdict(list)
+    generic = []
+    for (fr, dec, g), lst in by_key.items():
+        for st in lst:
+            og = out_group(g, st["sub"])
+            if og:
+                out[(fr, dec, og)].append(dict(st, g=og) if og != g else st)
+            else:
+                generic.append((fr, dec, g, st))
+    for fr, dec, g, st in sorted(generic, key=lambda x: -x[3]["rating"]):
+        def fourth(og):
+            rs = sorted((s["rating"] for s in out[(fr, dec, og)]), reverse=True)
+            return rs[3] if len(rs) > 3 else -1
+        og = min(SPLIT[g], key=fourth)
+        out[(fr, dec, og)].append(dict(st, g=og, sub=og))
+    return out
 
 
 def plays(g, st):
@@ -512,7 +579,7 @@ def even_out(by_key):
     avg = {g: sum(v) / len(v) for g, v in best.items()}
     target = max(avg.values())
     pivot = 89
-    for g in GROUPS:
+    for g in OUT_GROUPS:
         off = target - avg[g]
         print(f"  {g if g != 'ST' else 'K'}: best per team {avg[g]:.1f} -> lift {off:+.1f}", file=sys.stderr)
         if off <= 0.05:
@@ -531,7 +598,7 @@ def even_out(by_key):
 
 def top_is_99(teams):
     """The best player at every position (in the decades the game uses) is rated 99."""
-    for g in GROUPS:
+    for g in OUT_GROUPS:
         rows = [r for k, t in teams.items() if t["dec"] >= 1970 for r in t["p"].get(g, []) if g != "ST" or r[1] == "K"]
         if not rows:
             continue

@@ -1,9 +1,9 @@
 # Spin Dynasty
 
 An ad-free football draft-and-dynasty game for Android. Spin a city and a decade (1970s to 2020s), draft one of the
-top three real players at an open position from that team-era, and fill eleven spots (QB, two RBs, two WRs, TE,
-offensive line, defensive line, LB, DB and a kicker). Every player is rated for his years with that team, so a star's late-career
-stop rates far below his prime (Aaron Rodgers: 98 on the 2010s Packers, 81 on the 2025 Steelers). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
+top three real players at an open position from that team-era, and fill eleven spots: five on offense (QB, RB, WR, TE,
+offensive line), five on defense (DE, DT, LB, CB, S) and a kicker. Every player is rated for his years with that team, so a star's late-career
+stop rates far below his prime (Aaron Rodgers: 98 on the 2010s Packers, 80 on the 2025 Steelers). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
 and white). Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
 live as a ~30-second highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
 the device.
@@ -60,12 +60,18 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   A card's rank counts every player rated above that card, the player's own better years included, and the best
   player at every position is a 99, so only a 99 reads #1.
 - **Your team** plays as your home city, in its colors, shown on the draft-complete card; kick off from there.
+- **Saves from older versions**: a season already under way finishes with the roster it started with (two RBs and WRs,
+  one DL and one DB). A draft in progress moves its DL and DB picks to DE/DT and CB/S by where they played, lets a
+  second RB or WR go, and opens the new spots.
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
   **Sim to playoffs** turns the screen into just your 17 games, sized to fit, filling in week by week (no buttons,
   no scrolling) until the playoff picture appears.
 - **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
-  (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 17% of the time on Rookie, 2.5% on Pro and
-  under 1% on Legend and G.O.A.T. (a perfect draft: about 42% on Rookie, 13% on Pro, 3% on Legend, 1% on G.O.A.T.).
+  (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 15% of the time on Rookie, 3% on Pro and
+  under 1% on Legend and G.O.A.T. (a perfect draft: about 50% on Rookie, 17% on Pro, 6% on Legend, under 1% on G.O.A.T.).
+- **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
+  by about the same amount, defensive or not (10 rating points at a defensive spot are worth 2 to 3 points a game, as
+  at RB, WR or OL; the tight end and kicker a little less). The team overall weighs the spots the same way.
 - **League format**: the real league's layout with the game's own names. Two conferences, **Liberty** and
   **Heritage**, each with East, North, South and West divisions of four, matching today's alignment. Each team's
   17 games follow the real formula: division rivals twice (6), every team in one other division of the conference (4)
@@ -104,8 +110,11 @@ tools/
   site/get.html      install page
   build_apk.sh       builds + signs dist/SpinDynasty.apk with the plain Android SDK tools
   build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
-                     (every position lifted to the same level: the best player per team-decade averages
-                     about 88 at each; the order is kept and each position's best is 99)
+                     (the defensive line is split into DE and DT, nose tackles counting as DT, and the
+                     secondary into CB and S; every position lifted to the same level: the best player per
+                     team-decade averages about 88 at each; the order is kept and each position's best is 99)
+  pids.json          the number each player is known by; kept from build to build so saved draft and ring
+                     counts stay with the right player
   curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
   schedule_test.mjs  checks every generated schedule against the 17-game formula and the playoff seeding

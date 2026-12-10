@@ -1,5 +1,5 @@
 // The permanent record of a finished season (saved to history). No DOM: also used by the headless tests.
-import { GROUPS, SLOTS, slotGroup, rosterOf } from '../db.js';
+import { ALL_GROUPS, ALL_SLOTS, slotGroup, rosterOf } from '../db.js';
 import { record, userFinish, userSeed, computeAwards } from './league.js';
 import { statLine } from './engine.js';
 
@@ -39,7 +39,7 @@ export function buildSummary(run) {
     div: lg.fmt ? me.div : null,
     divWin: !!(lg.fmt && userSeed(lg) && userSeed(lg) <= 4),
     divRec: lg.fmt ? { w: r.dw, l: r.dl, t: r.dt } : null,
-    roster: SLOTS.filter((s) => me.lineup[s]).map((s) => {
+    roster: ALL_SLOTS.filter((s) => me.lineup[s]).map((s) => {
       const p = me.lineup[s];
       return { id: p.id, pid: p.pid, name: p.name, g: slotGroup(s), sub: p.sub, ovr: p.ovr, from: p.from, y0: p.y0, y1: p.y1 };
     }),
@@ -53,8 +53,8 @@ export function buildSummary(run) {
     stats: Object.fromEntries(mine.map((p) => [p.id, lg.stats[p.id] || null])),
     pstats: Object.fromEntries(mine.map((p) => [p.id, (lg.pstats && lg.pstats[p.id]) || null])),
     awards: { mvp: pack(aw.mvp, lg), opoy: pack(aw.opoy, lg), dpoy: pack(aw.dpoy, lg), finalMvp: pack(aw.finalMvp, lg) },
-    allPro: GROUPS.filter((g) => aw.allPro[g] && aw.allPro[g].team === 0),
-    allProIds: GROUPS.filter((g) => aw.allPro[g] && aw.allPro[g].team === 0).map((g) => aw.allPro[g].id),
+    allPro: ALL_GROUPS.filter((g) => aw.allPro[g] && aw.allPro[g].team === 0),
+    allProIds: ALL_GROUPS.filter((g) => aw.allPro[g] && aw.allPro[g].team === 0).map((g) => aw.allPro[g].id),
     champion: champT ? { name: champT.user ? champT.name : `${champT.dec}s ${champT.name}`, mine: champT.user } : null,
   };
 }

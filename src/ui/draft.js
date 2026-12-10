@@ -2,7 +2,7 @@
 import { go, actions, sheet, modal, flyTo, countTo, ovrBadge, playerRow, icon, tier, h, $, $$, decHtml } from './core.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
-import { GROUPS, GROUP_NAME, SLOTS, slotGroup, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade, posLabel } from '../db.js';
+import { GROUPS, GROUP_NAME, SLOTS, slotGroup, splitGroup, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade, posLabel } from '../db.js';
 import { lineupOvr } from '../sim/ratings.js';
 import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME, DIV_OF } from '../sim/league.js';
 import { defaultLevel } from './levels.js';
@@ -37,7 +37,14 @@ function newRun(level) {
 
 const D = () => {
   const d = store.run.draft;
-  // drafts started before the second back and receiver get the two new spots
+  // A draft started on an older version: its DL and DB picks move to DE/DT and CB/S by where they played, a
+  // second back or receiver is let go (one of each now), and the new spots open up.
+  for (const s of ['DL', 'DB', 'RB2', 'WR2']) {
+    if (!(s in d.slots)) continue;
+    const p = d.slots[s];
+    delete d.slots[s];
+    if (p && (s === 'DL' || s === 'DB')) { p.g = splitGroup(p); d.slots[p.g] = p; }
+  }
   for (const s of SLOTS) if (!(s in d.slots)) d.slots[s] = null;
   return d;
 };

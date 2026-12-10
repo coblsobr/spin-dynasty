@@ -7,7 +7,7 @@ globalThis.localStorage = { getItem: (k) => (mem.has(k) ? mem.get(k) : null), se
 (0, eval)(fs.readFileSync(new URL('../web/js/data.js', import.meta.url), 'utf8'));
 const db = await import('../src/db.js');
 const { createLeague, makeUserTeam, playWeek, userFinish, record } = await import('../src/sim/league.js');
-const { buildSummary } = await import('../src/ui/recap.js');
+const { buildSummary } = await import('../src/sim/summary.js');
 
 function draft() {
   const lineup = {}; const used = new Set(); const seen = new Set();

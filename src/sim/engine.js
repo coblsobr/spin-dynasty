@@ -35,6 +35,8 @@ export function simulateGame(home, away, opts = {}) {
   // Per-game form (upsets happen) + home field.
   const form = [gauss() * 1.8 + HFA, gauss() * 1.8];
   const rt = (ti, g) => R[ti][g] + form[ti];
+  // Defensive blends of today's lineups (DE/DT, CB/S); ratings saved by older versions only have DL and DB.
+  const rtx = (ti, k, old) => (R[ti][k] ?? R[ti][old]) + form[ti];
 
   const events = [];
   const score = [0, 0];
@@ -120,14 +122,19 @@ export function simulateGame(home, away, opts = {}) {
     const [a, b] = !rb || (rb2.ovr > rb.ovr && rb2.sub !== 'FB') ? [rb2, rb] : [rb, rb2];
     return pickW([[a, w(a, 50)], [b, w(b, 26)], [null, 24]]);
   }
+  // Lineups from before the split defense (one DL, one DB) keep their old shares.
+  const oldD = (d) => !!(T[d].lineup.DL || T[d].lineup.DB);
   function pickTackler(d) {
-    return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 16)], [P(d, 'DB'), wt(P(d, 'DB'), 9)], [P(d, 'DL'), wt(P(d, 'DL'), 7)], [null, 68]]);
+    if (oldD(d)) return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 16)], [P(d, 'DB'), wt(P(d, 'DB'), 9)], [P(d, 'DL'), wt(P(d, 'DL'), 7)], [null, 68]]);
+    return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 16)], [P(d, 'S'), wt(P(d, 'S'), 6)], [P(d, 'CB'), wt(P(d, 'CB'), 4)], [P(d, 'DT'), wt(P(d, 'DT'), 4)], [P(d, 'DE'), wt(P(d, 'DE'), 4)], [null, 66]]);
   }
   function pickSacker(d) {
-    return pickW([[P(d, 'DL'), wt(P(d, 'DL'), 24)], [P(d, 'LB'), wt(P(d, 'LB'), 14)], [P(d, 'DB'), wt(P(d, 'DB'), 3)], [null, 59]]);
+    if (oldD(d)) return pickW([[P(d, 'DL'), wt(P(d, 'DL'), 24)], [P(d, 'LB'), wt(P(d, 'LB'), 14)], [P(d, 'DB'), wt(P(d, 'DB'), 3)], [null, 59]]);
+    return pickW([[P(d, 'DE'), wt(P(d, 'DE'), 17)], [P(d, 'DT'), wt(P(d, 'DT'), 9)], [P(d, 'LB'), wt(P(d, 'LB'), 13)], [P(d, 'S'), wt(P(d, 'S'), 2)], [P(d, 'CB'), wt(P(d, 'CB'), 1)], [null, 58]]);
   }
   function pickInterceptor(d) {
-    return pickW([[P(d, 'DB'), wt(P(d, 'DB'), 27)], [P(d, 'LB'), wt(P(d, 'LB'), 10)], [P(d, 'DL'), wt(P(d, 'DL'), 2)], [null, 61]]);
+    if (oldD(d)) return pickW([[P(d, 'DB'), wt(P(d, 'DB'), 27)], [P(d, 'LB'), wt(P(d, 'LB'), 10)], [P(d, 'DL'), wt(P(d, 'DL'), 2)], [null, 61]]);
+    return pickW([[P(d, 'CB'), wt(P(d, 'CB'), 16)], [P(d, 'S'), wt(P(d, 'S'), 13)], [P(d, 'LB'), wt(P(d, 'LB'), 8)], [P(d, 'DE'), wt(P(d, 'DE'), 1)], [P(d, 'DT'), wt(P(d, 'DT'), 1)], [null, 61]]);
   }
   const kicker = (ti) => (P(ti, 'ST') && P(ti, 'ST').sub === 'K' ? P(ti, 'ST') : null);
   const punter = (ti) => (P(ti, 'ST') && P(ti, 'ST').sub === 'P' ? P(ti, 'ST') : null);
@@ -330,8 +337,8 @@ export function simulateGame(home, away, opts = {}) {
     const oldDown = down;
 
     if (isPass) {
-      const rush = rt(d, 'DL') * 0.6 + rt(d, 'LB') * 0.4;
-      const sackP = clamp(0.066 + (rush - rt(o, 'OL')) * 0.0028 - (rt(o, 'QB') - AVG) * 0.0007, 0.02, 0.15);
+      const rush = rtx(d, 'PR', 'DL') * 0.6 + rt(d, 'LB') * 0.4;
+      const sackP = clamp(0.066 + (rush - AVG) * 0.0028 - (rt(o, 'OL') - AVG) * 0.0019 - (rt(o, 'QB') - AVG) * 0.0007, 0.02, 0.15);
       if (chance(sackP)) {
         gain = -ri(3, 10);
         const sk = pickSacker(d);
@@ -363,11 +370,13 @@ export function simulateGame(home, away, opts = {}) {
       } else {
         const tgt = pickTarget(o);
         const tgtR = tgt ? tgt.ovr + form[o] : 78 + form[o];
+        // the whole receiving corps gets open, whoever the ball goes to
+        const corps = rt(o, 'WR') * 0.5 + rt(o, 'TE') * 0.3 + rt(o, 'RB') * 0.2;
         if (qbS) qbS.pAtt++;
         const tS = st(tgt);
         if (tS) tS.tgt++;
-        const intP = clamp(0.0175 - (rt(o, 'QB') - AVG) * 0.0008 + (rt(d, 'DB') - AVG) * 0.0007 + (rt(d, 'LB') - AVG) * 0.0002 + (hurry ? 0.012 : 0), 0.006, 0.07);
-        const compP = clamp(0.662 + (rt(o, 'QB') - AVG) * 0.0062 + (tgtR - AVG) * 0.0028 - (rt(d, 'DB') - AVG) * 0.0048 - (rt(d, 'LB') - AVG) * 0.0012 - (togo > 15 ? 0.05 : 0), 0.38, 0.84);
+        const intP = clamp(0.0175 - (rt(o, 'QB') - AVG) * 0.0008 + (rtx(d, 'BALL', 'DB') - AVG) * 0.0007 + (rt(d, 'LB') - AVG) * 0.0002 + (hurry ? 0.012 : 0), 0.006, 0.07);
+        const compP = clamp(0.662 + (rt(o, 'QB') - AVG) * 0.0062 + (tgtR - AVG) * 0.0035 + (corps - AVG) * 0.004 - (rtx(d, 'COV', 'DB') - AVG) * 0.0048 - (rush - AVG) * 0.0025 - (rt(d, 'LB') - AVG) * 0.0012 - (togo > 15 ? 0.05 : 0), 0.38, 0.84);
         const roll = Math.random();
         if (roll < intP) {
           const ip = pickInterceptor(d);
@@ -395,7 +404,7 @@ export function simulateGame(home, away, opts = {}) {
           return;
         } else if (roll < intP + compP) {
           const base = !tgt ? 11.6 : tgt.g === 'WR' ? 13.9 : tgt.g === 'TE' ? 11.7 : 8.8;
-          const bigP = clamp(0.045 + (tgtR - rt(d, 'DB')) * 0.0022 + (rt(o, 'QB') - AVG) * 0.0012, 0.015, 0.12);
+          const bigP = clamp(0.045 + (tgtR - rtx(d, 'DEEP', 'DB')) * 0.003 + (corps - AVG) * 0.0015 + (rt(o, 'QB') - AVG) * 0.0012, 0.015, 0.12);
           if (chance(bigP)) gain = ri(24, 75);
           else gain = Math.max(-2, Math.round(base * (0.35 + Math.random() * 0.9) + gauss() * 2.5));
           if (togo >= 8 && down >= 3 && gain < togo && chance(0.25)) gain = togo + ri(0, 4);
@@ -450,9 +459,9 @@ export function simulateGame(home, away, opts = {}) {
       const cS = st(carrier);
       const isQB = carrier && carrier.g === 'QB';
       const rbR = carrier ? carrier.ovr + form[o] : 76 + form[o];
-      const mean = 4.6 + (rbR - AVG) * 0.05 + (rt(o, 'OL') - AVG) * 0.04 - (rt(d, 'DL') - AVG) * 0.04 - (rt(d, 'LB') - AVG) * 0.022;
-      const stuffP = clamp(0.17 + (rt(d, 'DL') - rt(o, 'OL')) * 0.004, 0.07, 0.3);
-      const breakP = clamp(0.03 + (rbR - AVG) * 0.0016 + (rt(o, 'OL') - rt(d, 'LB')) * 0.0006, 0.008, 0.08);
+      const mean = 4.6 + (rbR - AVG) * 0.065 + (rt(o, 'OL') - AVG) * 0.03 - (rtx(d, 'RD', 'DL') - AVG) * 0.05 - (rt(d, 'LB') - AVG) * 0.022;
+      const stuffP = clamp(0.17 + (rtx(d, 'RD', 'DL') - AVG) * 0.005 - (rt(o, 'OL') - AVG) * 0.003, 0.07, 0.3);
+      const breakP = clamp(0.03 + (rbR - AVG) * 0.0022 + (rt(o, 'OL') - rt(d, 'LB')) * 0.0006, 0.008, 0.08);
       if (chance(stuffP)) gain = -ri(0, 3);
       else if (chance(breakP)) gain = ri(14, 70);
       else gain = Math.max(-2, Math.round(mean + gauss() * 2.8));

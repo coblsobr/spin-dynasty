@@ -1,20 +1,31 @@
 // Access to the generated player database (web/js/data.js -> window.SD_DATA).
 const D = (typeof window !== 'undefined' ? window : globalThis).SD_DATA;
 
-// Nine position groups: QB RB WR TE OL DL LB DB ST (kickers only, shown as K).
+// Eleven position groups: QB RB WR TE OL | DE DT LB CB S | ST (kickers only, shown as K).
 export const GROUPS = D.groups;
 /** How a position group is shown: special teams is kickers only, so it reads K. */
 export const posLabel = (g) => (g === 'ST' ? 'K' : g);
-/** Roster spots: two running backs and two receivers, one of everything else. RB2/WR2 belong to the RB/WR groups. */
-export const SLOTS = ['QB', 'RB', 'RB2', 'WR', 'WR2', 'TE', 'OL', 'DL', 'LB', 'DB', 'ST'];
+/** Roster spots: five on offense, five on defense and a kicker, one player at every position. */
+export const SLOTS = ['QB', 'RB', 'WR', 'TE', 'OL', 'DE', 'DT', 'LB', 'CB', 'S', 'ST'];
+/**
+ * Every spot a saved lineup can hold, in roster order. Seasons started on older versions keep their own shape:
+ * a second back and receiver (RB2, WR2), and the defensive line and secondary as one spot each (DL, DB).
+ */
+export const ALL_SLOTS = ['QB', 'RB', 'RB2', 'WR', 'WR2', 'TE', 'OL', 'DL', 'DE', 'DT', 'LB', 'DB', 'CB', 'S', 'ST'];
+/** Groups a saved season can hold players at: today's plus the old DL and DB. */
+export const ALL_GROUPS = [...GROUPS, 'DL', 'DB'];
+export const DEF_GROUPS = ['DE', 'DT', 'LB', 'CB', 'S', 'DL', 'DB'];
 export const slotGroup = (s) => (s.endsWith('2') ? s.slice(0, -1) : s);
-/** The players of a lineup in roster order (lineups from before the second RB/WR simply have none). */
-export const rosterOf = (lineup) => SLOTS.map((s) => lineup[s]).filter(Boolean);
+/** The players of a lineup in roster order. */
+export const rosterOf = (lineup) => ALL_SLOTS.map((s) => lineup[s]).filter(Boolean);
+/** Where a player from the old DL / DB groups plays today: DE or DT, CB or S. */
+export const splitGroup = (p) => (p.g === 'DL' ? (p.sub === 'DE' ? 'DE' : 'DT') : p.g === 'DB' ? (p.sub === 'CB' ? 'CB' : 'S') : p.g);
 /** Players offered per position on a spin. */
 export const PER_GROUP = 3;
 export const GROUP_NAME = {
   QB: 'Quarterback', RB: 'Running Back', WR: 'Wide Receiver', TE: 'Tight End', OL: 'Offensive Line',
-  DL: 'Defensive Line', LB: 'Linebacker', DB: 'Defensive Back', ST: 'Kicker',
+  DE: 'Defensive End', DT: 'Defensive Tackle', LB: 'Linebacker', CB: 'Cornerback', S: 'Safety', ST: 'Kicker',
+  DL: 'Defensive Line', DB: 'Defensive Back',
 };
 export const FRANCHISES = D.franchises;
 /** The game covers the 1970s to today. Older team-decades stay in the data file only so old saved seasons still display. */
@@ -64,10 +75,10 @@ export function playersFor(key, g) {
   }));
 }
 
-/** The best player at every spot (the two best backs and receivers): computer-controlled team-decades. */
+/** The best player at every spot: computer-controlled team-decades. */
 export function bestLineup(key) {
   const out = {};
-  for (const s of SLOTS) out[s] = playersFor(key, slotGroup(s))[s === slotGroup(s) ? 0 : 1] || null;
+  for (const s of SLOTS) out[s] = playersFor(key, s)[0] || null;
   return out;
 }
 
@@ -140,7 +151,7 @@ const RANKS = (() => {
 
 /** { rank, of } for a player at his position, e.g. { rank: 12, of: 548 }. */
 export function rankOf(p) {
-  const R = p && RANKS[p.g];
+  const R = p && RANKS[splitGroup(p)];
   if (!R) return null;
   const arr = R.sorted;
   // number of players rated strictly higher (binary search on a descending list)

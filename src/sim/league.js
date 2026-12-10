@@ -1,5 +1,5 @@
 // League: 32 teams (you + 31 historic team-decades), 17-week schedule, standings, playoffs, awards.
-import { TEAM_KEYS, ALL_FRANCHISES, FRANCHISES, teamInfo, bestLineup, GROUPS, playersFor, franchiseKeys, spinKey, rosterOf } from '../db.js';
+import { TEAM_KEYS, ALL_FRANCHISES, FRANCHISES, teamInfo, bestLineup, ALL_GROUPS, DEF_GROUPS, playersFor, franchiseKeys, spinKey, rosterOf } from '../db.js';
 import { teamRatings } from './ratings.js';
 import { simulateGame, blankStats, STAT_FIELDS, impact } from './engine.js';
 import { shuffle, pick, clamp } from '../util.js';
@@ -513,23 +513,23 @@ export function computeAwards(league) {
   const W = teamWins(league);
   const S = league.stats;
   const pool = allPlayers(league).map((x) => ({ ...x, s: S[x.p.id] || blankStats() }));
-  const posMul = { QB: 1.0, RB: 0.92, WR: 0.8, TE: 0.72, DL: 0.62, LB: 0.58, DB: 0.6, OL: 0, ST: 0 };
+  const posMul = { QB: 1.0, RB: 0.92, WR: 0.8, TE: 0.72, DE: 0.62, DT: 0.6, LB: 0.58, CB: 0.6, S: 0.58, DL: 0.62, DB: 0.6, OL: 0, ST: 0 };
   const by = (fn) => pool.map((x) => ({ ...x, v: fn(x) })).sort((a, b) => b.v - a.v);
-  const mvpList = by((x) => (offScore(x.s) + (['DL', 'LB', 'DB'].includes(x.p.g) ? defScore(x.s) * 2.2 : 0)) * (posMul[x.p.g] ?? 0) + W[x.team].w * 9);
+  const mvpList = by((x) => (offScore(x.s) + (DEF_GROUPS.includes(x.p.g) ? defScore(x.s) * 2.2 : 0)) * (posMul[x.p.g] ?? 0) + W[x.team].w * 9);
   const opoyList = by((x) => (['QB', 'RB', 'WR', 'TE'].includes(x.p.g) ? offScore(x.s) * (x.p.g === 'QB' ? 0.78 : 1) : -1));
-  const dpoyList = by((x) => (['DL', 'LB', 'DB'].includes(x.p.g) ? defScore(x.s) + x.p.ovr * 0.15 : -1));
+  const dpoyList = by((x) => (DEF_GROUPS.includes(x.p.g) ? defScore(x.s) + x.p.ovr * 0.15 : -1));
   const pack = (x) => ({ id: x.p.id, name: x.p.name, g: x.p.g, sub: x.p.sub, team: x.team, s: x.s, from: x.p.from });
   const mvp = pack(mvpList[0]);
   const opoy = pack(opoyList[0].id === mvp.id ? opoyList[0] : opoyList[0]);
   const dpoy = pack(dpoyList[0]);
 
-  // All-Pro: best per group
+  // All-Pro: best per group (a season from an older version has DL and DB instead of DE/DT and CB/S)
   const allPro = {};
-  for (const g of GROUPS) {
+  for (const g of ALL_GROUPS) {
     const cands = pool.filter((x) => x.p.g === g);
     let fn;
     if (['QB', 'RB', 'WR', 'TE'].includes(g)) fn = (x) => offScore(x.s) + x.p.ovr * 0.3;
-    else if (['DL', 'LB', 'DB'].includes(g)) fn = (x) => defScore(x.s) + x.p.ovr * 0.4;
+    else if (DEF_GROUPS.includes(g)) fn = (x) => defScore(x.s) + x.p.ovr * 0.4;
     else if (g === 'OL') fn = (x) => x.p.ovr * 2 + (league.teamStats[x.team].yds / 300) + W[x.team].w;
     else fn = (x) => x.p.ovr + x.s.fgm * 0.4 + x.s.retTD * 4 + (x.s.punts ? (x.s.puntYds / x.s.punts - 42) : 0);
     cands.sort((a, b) => fn(b) - fn(a));
