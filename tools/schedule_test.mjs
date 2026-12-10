@@ -12,7 +12,7 @@ const fail = (msg) => { console.error('FAIL', msg); process.exit(1); };
 function lineup() {
   const out = {};
   const k = db.TEAM_KEYS[Math.floor(Math.random() * db.TEAM_KEYS.length)];
-  for (const g of db.GROUPS) out[g] = db.bestLineup(k)[g];
+  Object.assign(out, db.bestLineup(k));
   return out;
 }
 const cities = db.ALL_FRANCHISES;

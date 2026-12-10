@@ -98,20 +98,27 @@ export function simulateGame(home, away, opts = {}) {
 
   // ---- weighted player selection ----
   const wt = (p, base) => (p ? base * Math.pow(p.ovr / AVG, 2.2) : 0);
+  // Lineups from before the second back and receiver (seasons already under way) keep their old shares.
   function pickTarget(o) {
-    const wr = P(o, 'WR'), te = P(o, 'TE'), rb = P(o, 'RB');
+    const wr = P(o, 'WR'), te = P(o, 'TE'), rb = P(o, 'RB'), wr2 = P(o, 'WR2'), rb2 = P(o, 'RB2');
+    if (!wr2 && !rb2) return pickW([[wr, wt(wr, 23)], [te, wt(te, 15)], [rb, wt(rb, 10)], [null, 52]]);
     return pickW([
-      [wr, wt(wr, 23)],
-      [te, wt(te, 15)],
-      [rb, wt(rb, 10)],
-      [null, 52],
+      [wr, wt(wr, 22)],
+      [wr2, wt(wr2, 16)],
+      [te, wt(te, 13)],
+      [rb, wt(rb, 8)],
+      [rb2, wt(rb2, 4)],
+      [null, 37],
     ]);
   }
   function pickRusher(o) {
-    const rb = P(o, 'RB');
+    const rb = P(o, 'RB'), rb2 = P(o, 'RB2');
     if (chance(0.05)) return P(o, 'QB');
-    if (rb && rb.sub === 'FB') return pickW([[rb, 40], [null, 60]]);
-    return pickW([[rb, wt(rb, 56)], [null, 44]]);
+    const w = (p, base) => (p && p.sub === 'FB' ? base * 0.6 : wt(p, base));
+    if (!rb2) return rb && rb.sub === 'FB' ? pickW([[rb, 40], [null, 60]]) : pickW([[rb, wt(rb, 56)], [null, 44]]);
+    // the better back gets the bigger share
+    const [a, b] = !rb || (rb2.ovr > rb.ovr && rb2.sub !== 'FB') ? [rb2, rb] : [rb, rb2];
+    return pickW([[a, w(a, 50)], [b, w(b, 26)], [null, 24]]);
   }
   function pickTackler(d) {
     return pickW([[P(d, 'LB'), wt(P(d, 'LB'), 16)], [P(d, 'DB'), wt(P(d, 'DB'), 9)], [P(d, 'DL'), wt(P(d, 'DL'), 7)], [null, 68]]);

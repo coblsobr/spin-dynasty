@@ -1,7 +1,7 @@
 // Season hub: next game, schedule, standings, stats, leaders, bracket.
 import { go, actions, modal, sheet, toast, teamBadge, ovrBadge, rankChip, countTo, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
-import { GROUPS, GROUP_NAME, teamInfo, posLabel } from '../db.js';
+import { GROUPS, GROUP_NAME, teamInfo, posLabel, rosterOf } from '../db.js';
 import { playWeek, standings, record, userGameThisWeek, userHasBye, userAlive, userSeed, userFinish, leaders, ROUND_NAMES, seedOrder, confName, divName, DIV_NAMES } from '../sim/league.js';
 import { statLine } from '../sim/engine.js';
 import { esc, sleep, accent, ord } from '../util.js';
@@ -237,11 +237,10 @@ function standingsHtml() {
 function statsHtml() {
   const lg = L();
   const me = T(0);
-  const rows = GROUPS.map((g) => {
-    const p = me.lineup[g];
+  const rows = rosterOf(me.lineup).map((p) => {
     const s = lg.stats[p.id];
     const ps = lg.pstats && lg.pstats[p.id];
-    return `<div class="boxrow"><span class="bp">${posLabel(g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${s ? statLine(p, s) : '—'}${ps && ps.gp ? `<br><span style="color:var(--gold)">Playoffs: ${statLine(p, ps)}</span>` : ''}</span></div>`;
+    return `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${s ? statLine(p, s) : '—'}${ps && ps.gp ? `<br><span style="color:var(--gold)">Playoffs: ${statLine(p, ps)}</span>` : ''}</span></div>`;
   }).join('');
   const ts = lg.teamStats[0];
   const gp = Math.max(1, lg.results.length);
@@ -466,7 +465,7 @@ export function resultModal(entry, then) {
   entry.res === 'W' ? sfx.win() : entry.res === 'L' ? sfx.lose() : sfx.score();
   buzz(entry.res === 'W' ? 30 : 15);
   const pog = entry.pog;
-  const top = GROUPS.map((g) => me.lineup[g]).filter((p) => entry.box[p.id] && statLine(p, entry.box[p.id]) !== '—' && p.g !== 'OL').slice(0, 5);
+  const top = rosterOf(me.lineup).filter((p) => entry.box[p.id] && statLine(p, entry.box[p.id]) !== '—' && p.g !== 'OL').slice(0, 5);
   const m = modal(`
     <div class="result-head">
       <div class="dim tiny" style="letter-spacing:.14em;font-weight:800">${entry.round !== undefined ? ROUND_NAMES[entry.round].toUpperCase() : `WEEK ${entry.wk}`}</div>
@@ -485,7 +484,7 @@ function gameSheet(i) {
   const e = lg.log[i];
   if (!e) return;
   const me = T(0), opp = T(e.opp);
-  const lines = GROUPS.map((g) => me.lineup[g]).map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${e.box[p.id] ? statLine(p, e.box[p.id]) : '—'}</span></div>`).join('');
+  const lines = rosterOf(me.lineup).map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${e.box[p.id] ? statLine(p, e.box[p.id]) : '—'}</span></div>`).join('');
   sheet(`<div class="result-head"><div class="wl ${e.res}">${e.res === 'W' ? 'Win' : e.res === 'L' ? 'Loss' : 'Tie'} ${e.us}–${e.them}${e.ot ? ' (OT)' : ''}</div>
     <div class="dim small mt">${e.round !== undefined ? ROUND_NAMES[e.round] : `Week ${e.wk}`} · ${e.home ? 'vs' : '@'} ${opp.dec}s ${esc(opp.name)}</div></div>
     ${e.pog ? `<div class="pog"><span class="pog-ic">${icon('star')}</span><div class="grow"><div class="lab">PLAYER OF THE GAME</div><div class="who">${esc(e.pog.name)}</div><div class="line">${statLine(e.pog, e.pog.s)}</div></div></div>` : ''}
@@ -502,9 +501,8 @@ function rosterSheet() {
   const lg = L();
   sheet(`<h3 class="m-title">${esc(me.name)}</h3>
     <div class="ratings mt"><div class="rbox"><b style="color:var(--gold)">${me.r.ovr}</b><span>OVR</span></div><div class="rbox"><b>${me.r.off}</b><span>OFF</span></div><div class="rbox"><b>${me.r.def}</b><span>DEF</span></div><div class="rbox"><b>${me.r.st}</b><span>K</span></div></div>
-    <div class="mt">${GROUPS.map((g) => {
-      const p = me.lineup[g];
+    <div class="mt">${rosterOf(me.lineup).map((p) => {
       const t = teamInfo(p.from);
-      return `<div class="prow" style="--tc:${t.c1};--tc2:${t.c2}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)}</div><div class="prow-meta">${p.sub} · ${t.label}</div><div class="prow-meta">${lg.stats[p.id] ? statLine(p, lg.stats[p.id]) : ''}</div></div>${rankChip(p)}<span class="pos">${posLabel(g)}</span></div>`;
+      return `<div class="prow" style="--tc:${t.c1};--tc2:${t.c2}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)}</div><div class="prow-meta">${p.sub} · ${t.label}</div><div class="prow-meta">${lg.stats[p.id] ? statLine(p, lg.stats[p.id]) : ''}</div></div>${rankChip(p)}<span class="pos">${posLabel(p.g)}</span></div>`;
     }).join('')}</div>`);
 }

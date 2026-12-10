@@ -1,7 +1,7 @@
 // Live game: the whole game is simulated up front, then played back as highlights in ~30 seconds.
 import { go, actions, modal, teamBadge, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
-import { GROUPS, posLabel } from '../db.js';
+import { posLabel, rosterOf } from '../db.js';
 import { userGameThisWeek, playWeek, ROUND_NAMES } from '../sim/league.js';
 import { scanGames } from '../achievements.js';
 import { announce } from './achievements.js';
@@ -237,7 +237,7 @@ function showFinal(entry) {
   if (!entry) return leave();
   const me = L().teams[0];
   const opp = L().teams[entry.opp];
-  const lines = GROUPS.map((g) => me.lineup[g]).filter((p) => p.g !== 'OL').map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${entry.box[p.id] ? statLine(p, entry.box[p.id]) : '—'}</span></div>`).join('');
+  const lines = rosterOf(me.lineup).filter((p) => p.g !== 'OL').map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${entry.box[p.id] ? statLine(p, entry.box[p.id]) : '—'}</span></div>`).join('');
   const pog = entry.pog;
   const m = modal(`
     <div class="result-head">

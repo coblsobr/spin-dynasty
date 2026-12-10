@@ -14,18 +14,18 @@ const diff = process.argv[3] || 'rookie';
 const strat = process.argv[4] || 'greedy';
 function draft() {
   const lineup = {}; const used = new Set(); const seen = new Set();
-  while (Object.keys(lineup).length < db.GROUPS.length) {
+  while (Object.keys(lineup).length < db.SLOTS.length) {
     const key = db.spinKey(db.TEAM_KEYS.filter((k) => !seen.has(k))); seen.add(key);
     let best = null;
-    for (const g of db.GROUPS) { if (lineup[g]) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.id)) continue; const v = p.ovr - (strat === 'random' ? Math.random() * 30 : 0); if (!best || v > best.v) best = { p, v }; } }
-    if (best) { lineup[best.p.g] = best.p; used.add(best.p.id); }
+    for (const g of db.GROUPS) { if (!db.SLOTS.some((s) => db.slotGroup(s) === g && !lineup[s])) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.pid)) continue; const v = p.ovr - (strat === 'random' ? Math.random() * 30 : 0); if (!best || v > best.v) best = { p, v }; } }
+    if (best) { lineup[db.SLOTS.find((s) => db.slotGroup(s) === best.p.g && !lineup[s])] = best.p; used.add(best.p.pid); }
   }
   return lineup;
 }
 const c = {}; let games = 0;
 for (let i = 0; i < N; i++) {
   const lineup = draft();
-  for (const id of draftAch(db.GROUPS.map((g) => lineup[g]), Math.random() < 0.1 ? 3 : 0)) c[id] = (c[id] || 0) + 1;
+  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0)) c[id] = (c[id] || 0) + 1;
   const run = { id: 'x' + i, n: i, team: { name: 'Test', abbr: 'TST', c1: '#ff0', c2: '#000' } };
   const lg = createLeague(makeUserTeam(run.team, lineup), { difficulty: diff });
   run.league = lg;

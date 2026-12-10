@@ -2,7 +2,8 @@
 // (store.meta.ach = { id: times }). The checks are plain functions of a game entry, a finished season
 // summary or a drafted lineup, so finished seasons from before achievements existed are credited too.
 import { store } from './store.js';
-import { GROUPS } from './db.js';
+import { SLOTS } from './db.js';
+import { lineupOvr } from './sim/ratings.js';
 
 export const SECTIONS = [
   ['game', 'Games'],
@@ -44,15 +45,15 @@ export const ACH = [
   { id: 'champ_legend', sec: 'season', icon: 'trophy', name: 'Legend Champion', desc: 'Win a title on Legend' },
   { id: 'champ_goat', sec: 'season', icon: 'crown', name: 'G.O.A.T. Champion', desc: 'Win a title on G.O.A.T.' },
   { id: 'cinderella', sec: 'season', icon: 'star', name: 'Cinderella', desc: 'Win the title as a wild card (5, 6 or 7 seed)' },
-  { id: 'underdog', sec: 'season', icon: 'star', name: 'Against All Odds', desc: 'Win the title with a team rated 87 or lower' },
+  { id: 'underdog', sec: 'season', icon: 'star', name: 'Against All Odds', desc: 'Win the title with a team rated 88 or lower' },
   { id: 'divchamp', sec: 'season', icon: 'shield', name: 'Division Champs', desc: 'Win your division' },
   { id: 'divsweep', sec: 'season', icon: 'check', name: 'Division Sweep', desc: 'Win all 6 division games' },
   { id: 'topseed', sec: 'season', icon: 'check', name: 'Top Seed', desc: 'Earn the #1 seed and a bye' },
   { id: 'soclose', sec: 'season', icon: 'slump', name: 'So Close', desc: 'Lose the Championship Game', bad: true },
   { id: 'missed', sec: 'season', icon: 'calendar', name: 'Wait Till Next Year', desc: 'Miss the playoffs', bad: true },
   // ---- drafts
-  { id: 'juggernaut', sec: 'draft', icon: 'bolt', name: 'Juggernaut', desc: 'Draft a team rated 92 or higher' },
-  { id: 'allstars', sec: 'draft', icon: 'star', name: 'No Weak Links', desc: 'Every player you draft is rated 88+' },
+  { id: 'juggernaut', sec: 'draft', icon: 'bolt', name: 'Juggernaut', desc: 'Draft a team rated 93 or higher' },
+  { id: 'allstars', sec: 'draft', icon: 'star', name: 'No Weak Links', desc: 'Every player you draft is rated 89+' },
   { id: 'timetravel', sec: 'draft', icon: 'respin', name: 'Time Traveler', desc: 'Draft players from all six decades' },
   { id: 'hometown', sec: 'draft', icon: 'roster', name: 'Hometown Crew', desc: 'Draft 3 players from the same franchise' },
   { id: 'blind', sec: 'draft', icon: 'scout', name: 'Blind Faith', desc: 'Finish a draft without using a scout' },
@@ -101,7 +102,7 @@ export function seasonAch(s) {
   if (champ) {
     out.push('champ', 'champ_' + (s.difficulty || 'pro'));
     if (s.seed >= 5) out.push('cinderella');
-    if (s.ovr <= 87) out.push('underdog');
+    if (s.ovr <= 88) out.push('underdog');
   }
   if (s.divWin) out.push('divchamp');
   if (s.divRec && s.divRec.w === 6) out.push('divsweep');
@@ -120,16 +121,13 @@ export function seasonAch(s) {
   return out;
 }
 
-/** Achievements from a completed draft: `players` is the 9 picks, `scoutsLeft` how many scouts went unused. */
-export function draftAch(players, scoutsLeft) {
+/** Achievements from a completed draft: `slots` is the roster by spot, `scoutsLeft` how many scouts went unused. */
+export function draftAch(slots, scoutsLeft) {
   const out = [];
-  const ps = players.filter(Boolean);
-  if (ps.length < GROUPS.length) return out;
-  let o = 0;
-  const W = { QB: 0.2, RB: 0.09, WR: 0.12, TE: 0.07, OL: 0.12, DL: 0.13, LB: 0.11, DB: 0.12, ST: 0.04 };
-  for (const p of ps) o += p.ovr * (W[p.g] || 0);
-  if (Math.round(o) >= 92) out.push('juggernaut');
-  if (ps.every((p) => p.ovr >= 88)) out.push('allstars');
+  const ps = Object.values(slots).filter(Boolean);
+  if (SLOTS.some((s) => !slots[s])) return out;
+  if (lineupOvr(slots) >= 93) out.push('juggernaut');
+  if (ps.every((p) => p.ovr >= 89)) out.push('allstars');
   const decades = new Set(ps.map((p) => String(p.from).slice(-4)));
   if (decades.size >= 6) out.push('timetravel');
   const fr = {};
@@ -186,7 +184,7 @@ export function scanDraft(run) {
   if (!run || run.achDraft || !run.draft) return [];
   run.achDraft = true;
   const d = run.draft;
-  return grant(draftAch(GROUPS.map((g) => d.slots[g]), d.scouts));
+  return grant(draftAch(d.slots, d.scouts));
 }
 
 /** One-time credit for seasons finished before achievements existed. */

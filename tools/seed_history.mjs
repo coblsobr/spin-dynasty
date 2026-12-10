@@ -11,11 +11,11 @@ const { buildSummary } = await import('../src/ui/recap.js');
 
 function draft() {
   const lineup = {}; const used = new Set(); const seen = new Set();
-  while (Object.keys(lineup).length < db.GROUPS.length) {
+  while (Object.keys(lineup).length < db.SLOTS.length) {
     let key; do { key = db.TEAM_KEYS[Math.floor(Math.random() * db.TEAM_KEYS.length)]; } while (seen.has(key)); seen.add(key);
     let best = null;
-    for (const g of db.GROUPS) { if (lineup[g]) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.pid)) continue; if (!best || p.ovr > best.ovr) best = p; } }
-    if (best) { lineup[best.g] = best; used.add(best.pid); }
+    for (const g of db.GROUPS) { if (!db.SLOTS.some((s) => db.slotGroup(s) === g && !lineup[s])) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.pid)) continue; if (!best || p.ovr > best.ovr) best = p; } }
+    if (best) { lineup[db.SLOTS.find((s) => db.slotGroup(s) === best.g && !lineup[s])] = best; used.add(best.pid); }
   }
   return lineup;
 }

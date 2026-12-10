@@ -2,7 +2,7 @@
 import { go, actions, sheet, modal, flyTo, countTo, ovrBadge, playerRow, icon, tier, h, $, $$, decHtml } from './core.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
-import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade, posLabel } from '../db.js';
+import { GROUPS, GROUP_NAME, SLOTS, slotGroup, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade, posLabel } from '../db.js';
 import { lineupOvr } from '../sim/ratings.js';
 import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME, DIV_OF } from '../sim/league.js';
 import { defaultLevel } from './levels.js';
@@ -27,7 +27,7 @@ function newRun(level) {
     city: homeCity(),
     created: Date.now(),
     draft: {
-      slots: Object.fromEntries(GROUPS.map((g) => [g, null])), respins: 1, seen: [], current: null, rolls: 0,
+      slots: Object.fromEntries(SLOTS.map((s) => [s, null])), respins: 1, seen: [], current: null, rolls: 0,
       // Ratings stay hidden until a player is scouted or drafted. Three scouts and one re-spin per draft.
       scouts: 3, scouted: [],
     },
@@ -35,8 +35,18 @@ function newRun(level) {
   store.saveRun();
 }
 
-const D = () => store.run.draft;
-const openGroups = () => GROUPS.filter((g) => !D().slots[g]);
+const D = () => {
+  const d = store.run.draft;
+  // drafts started before the second back and receiver get the two new spots
+  for (const s of SLOTS) if (!(s in d.slots)) d.slots[s] = null;
+  return d;
+};
+const openSlots = () => SLOTS.filter((s) => !D().slots[s]);
+/** Position groups with at least one open spot. */
+const openGroups = () => GROUPS.filter((g) => openSlots().some((s) => slotGroup(s) === g));
+const filledCount = () => SLOTS.length - openSlots().length;
+/** "RB ×2 · WR · TE" for the open spots. */
+const openLabel = () => openGroups().map((g) => { const n = openSlots().filter((s) => slotGroup(s) === g).length; return posLabel(g) + (n > 1 ? ` ×${n}` : ''); }).join(' · ');
 const usedPids = () => new Set(Object.values(D().slots).filter(Boolean).map((p) => p.pid));
 const isOpen = () => D().scouts === undefined || D().scouts < 0;
 const revealed = (p) => isOpen() || (D().scouted || []).includes(p.id);
@@ -77,15 +87,15 @@ export function render(root, params = {}) {
   if (params.fresh || !store.run || store.run.phase !== 'draft') newRun(params.level || defaultLevel());
   if (!store.run.level) { store.run.level = defaultLevel(); store.saveRun(); }
   const d = D();
-  const filled = GROUPS.length - openGroups().length;
+  const filled = filledCount();
   el.innerHTML = `
     <div class="topbar">
       <button class="iconbtn" data-act="home" aria-label="Home">${icon('back')}</button>
       <div class="grow"><div class="title">The Draft <span class="lvl-tag">${DIFFICULTY_NAME[store.run.level]}</span></div></div>
-      <div class="sub" id="pickno">Pick ${Math.min(GROUPS.length, filled + 1)} / ${GROUPS.length}</div>
+      <div class="sub" id="pickno">Pick ${Math.min(SLOTS.length, filled + 1)} / ${SLOTS.length}</div>
     </div>
     <div class="tracker" id="tracker" data-act="roster">
-      ${GROUPS.map((g) => `<div class="slot" data-g="${g}"><span class="sg">${posLabel(g)}</span><span class="so"></span></div>`).join('')}
+      ${SLOTS.map((s) => `<div class="slot" data-s="${s}" data-g="${slotGroup(s)}"><span class="sg">${posLabel(slotGroup(s))}</span><span class="so"></span></div>`).join('')}
     </div>
     <div class="tracker-meta"><span id="left"></span><span class="scouts" id="scouts"></span><span class="teamovr">Team <b id="tovr">0</b></span></div>
     <div class="machine" id="machine">
@@ -273,8 +283,9 @@ function showReady() {
   machine.classList.remove('compact', 'locked');
   $('#spinzone', el).classList.remove('hidden');
   $('#options', el).innerHTML = '';
-  const filled = GROUPS.length - openGroups().length;
-  $('#hint', el).textContent = filled === 0 ? 'Roll a franchise and a decade' : `${openGroups().length} spot${openGroups().length === 1 ? '' : 's'} left: ${openGroups().join(' · ')}`;
+  const filled = filledCount();
+  const left = openSlots().length;
+  $('#hint', el).textContent = filled === 0 ? 'Roll a franchise and a decade' : `${left} spot${left === 1 ? '' : 's'} left: ${openLabel()}`;
 }
 
 // ---------------------------------------------------------------- pick board
@@ -304,7 +315,7 @@ function showOptions(key, animate) {
       ${groups.map(([g, ps]) => `<div class="pb-grp"><div class="pb-g" title="${GROUP_NAME[g]}">${posLabel(g)}</div><div>${ps.map(rowHtml).join('')}</div></div>`).join('')}
     </div>` : `<div class="hint mt">No ${esc(t.city)} players left for your open spots. Use a re-spin.</div>`;
   fitBoard();
-  $$('.slot', el).forEach((s) => s.classList.toggle('open-pulse', !D().slots[s.dataset.g] && groups.some(([g]) => g === s.dataset.g)));
+  $$('.slot', el).forEach((s) => s.classList.toggle('open-pulse', !D().slots[s.dataset.s] && groups.some(([g]) => g === s.dataset.g)));
   if (!groups.length && D().respins <= 0) {
     // safety valve: give a free spin
     D().respins = 1;
@@ -449,7 +460,8 @@ async function confirmPick() {
   // Commit first so closing the app during the reveal never loses the pick.
   const d = D();
   const wasSealed = !revealed(p);
-  d.slots[p.g] = p;
+  const spot = SLOTS.find((s) => slotGroup(s) === p.g && !d.slots[s]);
+  d.slots[spot] = p;
   d.current = null;
   store.saveRun();
   if (wasSealed) {
@@ -459,11 +471,11 @@ async function confirmPick() {
   }
   sfx.pick();
   buzz(20);
-  const slot = $(`.slot[data-g="${p.g}"]`, el);
+  const slot = $(`.slot[data-s="${spot}"]`, el);
   window.scrollTo({ top: 0, behavior: 'smooth' });
   flyTo($('.pb-o .ovr', b) || b, slot, () => {
     if (!el) return;
-    updateTracker(true, p.g);
+    updateTracker(true, spot);
     if (!openGroups().length) {
       busy = false;
       return draftComplete();
@@ -478,10 +490,10 @@ async function confirmPick() {
   }, 560);
 }
 
-function updateTracker(animate, popG) {
+function updateTracker(animate, popS) {
   const d = D();
   for (const s of $$('.slot', el)) {
-    const p = d.slots[s.dataset.g];
+    const p = d.slots[s.dataset.s];
     s.classList.toggle('filled', !!p);
     s.classList.remove('open-pulse');
     if (p) {
@@ -489,7 +501,7 @@ function updateTracker(animate, popG) {
       s.style.setProperty('--sc', t ? t.c1 : '#334');
       s.querySelector('.so').textContent = p.ovr;
     }
-    if (animate && s.dataset.g === popG) {
+    if (animate && s.dataset.s === popS) {
       s.classList.remove('pop');
       void s.offsetWidth;
       s.classList.add('pop');
@@ -498,13 +510,13 @@ function updateTracker(animate, popG) {
   const lineup = d.slots;
   const filled = Object.values(lineup).filter(Boolean).length;
   countTo($('#tovr', el), lineupOvr(lineup), 700);
-  $('#left', el).innerHTML = filled === GROUPS.length ? '<b>Roster complete</b>' : `<b>${GROUPS.length - filled}</b> to go`;
-  $('#pickno', el).textContent = `Pick ${Math.min(GROUPS.length, filled + 1)} / ${GROUPS.length}`;
+  $('#left', el).innerHTML = filled === SLOTS.length ? '<b>Roster complete</b>' : `<b>${SLOTS.length - filled}</b> to go`;
+  $('#pickno', el).textContent = `Pick ${Math.min(SLOTS.length, filled + 1)} / ${SLOTS.length}`;
 }
 
 function rosterSheet() {
   const d = D();
-  const rows = GROUPS.map((g) => (d.slots[g] ? playerRow(d.slots[g], `<span class="pos">${posLabel(g)}</span>`) : `<div class="prow" style="opacity:.5;border-left-style:dashed"><span class="ovr sm base">–</span><div class="prow-main"><div class="prow-name">${GROUP_NAME[g]}</div><div class="prow-meta">Open</div></div><span class="pos">${posLabel(g)}</span></div>`)).join('');
+  const rows = SLOTS.map((s) => { const g = slotGroup(s); return d.slots[s] ? playerRow(d.slots[s], `<span class="pos">${posLabel(g)}</span>`) : `<div class="prow" style="opacity:.5;border-left-style:dashed"><span class="ovr sm base">–</span><div class="prow-main"><div class="prow-name">${GROUP_NAME[g]}</div><div class="prow-meta">Open</div></div><span class="pos">${posLabel(g)}</span></div>`; }).join('');
   sheet(`<h3 class="m-title">Your roster</h3><div class="mt">${rows}</div>`);
 }
 
@@ -543,7 +555,7 @@ async function draftComplete() {
     </div>
     <div class="newteam"><span class="tbadge lg" style="--c1:${t.c1};--c2:${t.c2};color:${onColor(t.c1)}"><span>${esc(t.abbr)}</span></span>
       <div class="grow"><div class="nt-k">Your team</div><div class="nt-n">${esc(t.name)}</div><div class="nt-s">${esc(cityInfo(run.city).divName)} · ${DIFFICULTY_NAME[run.level]}</div></div></div>
-    <div class="mt">${GROUPS.map((g) => playerRow(d.slots[g], `<span class="pos">${posLabel(g)}</span>`)).join('')}</div>
+    <div class="mt">${SLOTS.filter((s) => d.slots[s]).map((s) => playerRow(d.slots[s], `<span class="pos">${posLabel(slotGroup(s))}</span>`)).join('')}</div>
     <button class="btn primary block mt shine" data-next>Kick off the season</button>`, { dismissable: false });
   m.el.querySelector('[data-next]').addEventListener('click', () => {
     m.close(true);

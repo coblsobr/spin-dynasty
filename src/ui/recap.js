@@ -92,13 +92,13 @@ export function seasonHtml(s) {
     ${award(icon('bolt'), 'Offensive Player of the Year', s.awards.opoy)}
     ${award(icon('shield'), 'Defensive Player of the Year', s.awards.dpoy)}
     ${award(icon('trophy'), 'Championship Game MVP', s.awards.finalMvp)}
-    ${s.allPro.length ? `<div class="section-title">All-Pro selections</div><div class="chips">${s.allPro.map((g) => { const p = s.roster.find((x) => x.g === g); return `<span class="pill gold">${icon('star')} ${posLabel(g)} · ${esc(p.name)}</span>`; }).join('')}</div>` : ''}
+    ${s.allPro.length ? `<div class="section-title">All-Pro selections</div><div class="chips">${s.allPro.map((g, i) => { const p = (s.allProIds && s.roster.find((x) => x.id === s.allProIds[i])) || s.roster.find((x) => x.g === g); return `<span class="pill gold">${icon('star')} ${posLabel(g)} · ${esc(p.name)}</span>`; }).join('')}</div>` : ''}
     ${po.length ? `<div class="section-title">Playoff run</div>${po.map((g) => `<div class="srow"><span class="wkn" style="color:var(--gold)">${['WC', 'DIV', 'CONF', 'FINAL'][g.round]}</span>${teamBadge(g.opp, 'sm')}<div class="oname">${g.home ? 'vs' : '@'} ${g.opp.dec}s ${esc(g.opp.name)}<small>${ROUND_NAMES[g.round]}</small></div><span class="res ${g.res}">${g.res} ${g.us}-${g.them}${g.ot ? ' OT' : ''}</span></div>`).join('')}` : ''}
     <div class="section-title">Your roster</div>
     ${s.roster.map((p) => {
       const t = teamInfo(p.from);
       const st = s.stats[p.id];
-      return `<div class="prow" style="--tc:${t ? t.c1 : '#888'};--tc2:${t ? t.c2 : '#ccc'}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)} ${s.allPro.includes(p.g) ? '<span class="pill gold">All-Pro</span>' : ''}</div><div class="prow-meta">${p.sub} · ${t ? esc(t.label) : ''}</div><div class="prow-meta">${st ? esc(statLine(p, st)) : ''}</div></div>${rankChip(p)}<span class="pos">${posLabel(p.g)}</span></div>`;
+      return `<div class="prow" style="--tc:${t ? t.c1 : '#888'};--tc2:${t ? t.c2 : '#ccc'}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)} ${(s.allProIds ? s.allProIds.includes(p.id) : s.allPro.includes(p.g)) ? '<span class="pill gold">All-Pro</span>' : ''}</div><div class="prow-meta">${p.sub} · ${t ? esc(t.label) : ''}</div><div class="prow-meta">${st ? esc(statLine(p, st)) : ''}</div></div>${rankChip(p)}<span class="pos">${posLabel(p.g)}</span></div>`;
     }).join('')}
     <div class="section-title">Regular season</div>
     <div class="sched">${s.games.filter((g) => g.round === undefined).map((g) => `<div class="srow"><span class="wkn">${g.wk}</span>${teamBadge(g.opp, 'sm')}<div class="oname">${g.home ? 'vs' : '@'} ${esc(g.opp.name)}<small>${g.opp.dec}s${g.pog && g.pog.mine ? ` · ${icon('star')} ${esc(g.pog.name)}` : ''}</small></div><span class="res ${g.res}">${g.res} ${g.us}-${g.them}${g.ot ? ' OT' : ''}</span></div>`).join('')}</div>

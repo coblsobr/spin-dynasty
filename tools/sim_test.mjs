@@ -14,11 +14,11 @@ const diff = process.argv[3] || 'pro';
 const strat = process.argv[4] || 'greedy';
 function draft() {
   const lineup = {}; const used = new Set(); const seen = new Set();
-  while (Object.keys(lineup).length < db.GROUPS.length) {
+  while (Object.keys(lineup).length < db.SLOTS.length) {
     const key = db.spinKey(db.TEAM_KEYS.filter((k) => !seen.has(k))); seen.add(key);
     let best = null;
-    for (const g of db.GROUPS) { if (lineup[g]) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.id)) continue; const v = strat === 'blind' ? Math.random() : p.ovr - (strat === 'random' ? Math.random() * 30 : 0); if (!best || v > best.v) best = { p, v }; } }
-    if (best) { lineup[best.p.g] = best.p; used.add(best.p.id); }
+    for (const g of db.GROUPS) { if (!db.SLOTS.some((s) => db.slotGroup(s) === g && !lineup[s])) continue; for (const p of db.playersFor(key, g)) { if (used.has(p.pid)) continue; const v = strat === 'blind' ? Math.random() : p.ovr - (strat === 'random' ? Math.random() * 30 : 0); if (!best || v > best.v) best = { p, v }; } }
+    if (best) { lineup[db.SLOTS.find((s) => db.slotGroup(s) === best.p.g && !lineup[s])] = best.p; used.add(best.p.pid); }
   }
   return lineup;
 }
@@ -44,7 +44,7 @@ const { lg, aw } = sample;
 let tp = 0, tg = 0; for (const wk of lg.results) for (const g of wk) { tp += g.hs + g.as; tg += 2; }
 console.log('league ppg', (tp / tg).toFixed(1));
 const u = lg.teams[0];
-for (const g of db.GROUPS) { const p = u.lineup[g]; const s = lg.stats[p.id]; console.log(g, p.name, p.ovr, JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k, v]) => v)))); }
+for (const g of db.SLOTS) { const p = u.lineup[g]; const s = lg.stats[p.id]; console.log(g, p.name, p.ovr, JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k, v]) => v)))); }
 console.log('MVP', aw.mvp.name, aw.mvp.g, 'OPOY', aw.opoy.name, 'DPOY', aw.dpoy.name, 'FinalMVP', aw.finalMvp && aw.finalMvp.name);
 // one game with text
 const g = simulateGame(lg.teams[1], lg.teams[2]);

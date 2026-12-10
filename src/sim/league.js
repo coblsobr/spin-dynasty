@@ -1,12 +1,12 @@
 // League: 32 teams (you + 31 historic team-decades), 17-week schedule, standings, playoffs, awards.
-import { TEAM_KEYS, ALL_FRANCHISES, FRANCHISES, teamInfo, bestLineup, GROUPS, playersFor, franchiseKeys, spinKey } from '../db.js';
+import { TEAM_KEYS, ALL_FRANCHISES, FRANCHISES, teamInfo, bestLineup, GROUPS, playersFor, franchiseKeys, spinKey, rosterOf } from '../db.js';
 import { teamRatings } from './ratings.js';
 import { simulateGame, blankStats, STAT_FIELDS, impact } from './engine.js';
 import { shuffle, pick, clamp } from '../util.js';
 
 // Boost to every computer team's ratings. Rookie is the way in (a sensible draft wins a title ~15% of the time);
 // each title unlocks the next level, and they get steep: on G.O.A.T. even a perfect draft wins ~1% of the time.
-export const DIFFICULTY = { rookie: -2.5, pro: 1, legend: 3, goat: 5.5 };
+export const DIFFICULTY = { rookie: -2, pro: 1.8, legend: 3.8, goat: 6.3 };
 export const LEVELS = ['rookie', 'pro', 'legend', 'goat'];
 
 /** Levels you may play: Rookie, plus one more for each level you've won a title on (old saves count as Pro). */
@@ -252,7 +252,7 @@ function recordUserGame(league, game, res, extra) {
   // player of the game for each side + your players' lines
   const box = res.box.players;
   const all = [];
-  for (const t of [game.home, game.away]) for (const g of GROUPS) if (t.lineup[g]) all.push({ p: t.lineup[g], team: t.id });
+  for (const t of [game.home, game.away]) for (const p of rosterOf(t.lineup)) all.push({ p, team: t.id });
   all.sort((a, b) => impact(b.p, box[b.p.id]) - impact(a.p, box[a.p.id]));
   const pog = all[0] ? { id: all[0].p.id, name: all[0].p.name, g: all[0].p.g, team: all[0].team, s: box[all[0].p.id] } : null;
   const entry = {
@@ -268,10 +268,7 @@ function recordUserGame(league, game, res, extra) {
     up: res.maxLead ? res.maxLead[uHome ? 0 : 1] : undefined,
     down: res.maxLead ? res.maxLead[uHome ? 1 : 0] : undefined,
     pog,
-    box: Object.fromEntries(GROUPS.filter((g) => game.home.id === 0 ? game.home.lineup[g] : game.away.lineup[g]).map((g) => {
-      const p = (uHome ? game.home : game.away).lineup[g];
-      return [p.id, box[p.id]];
-    })),
+    box: Object.fromEntries(rosterOf((uHome ? game.home : game.away).lineup).map((p) => [p.id, box[p.id]])),
     ts: res.box.teams[uHome ? 0 : 1],
     tsOpp: res.box.teams[uHome ? 1 : 0],
   };
@@ -447,10 +444,8 @@ function playPlayoffRound(league, userResult) {
         const box = res.box.players;
         const wt = league.teams[win];
         let best = null, bv = -1e9;
-        for (const gg of GROUPS) {
-          const p = wt.lineup[gg];
-          if (!p) continue;
-          const v = impact(p, box[p.id]) * (gg === 'QB' ? 1.15 : 1);
+        for (const p of rosterOf(wt.lineup)) {
+          const v = impact(p, box[p.id]) * (p.g === 'QB' ? 1.15 : 1);
           if (v > bv) { bv = v; best = p; }
         }
         po.finalMvp = best ? { id: best.id, name: best.name, g: best.g, team: win, s: box[best.id] } : null;
@@ -460,7 +455,7 @@ function playPlayoffRound(league, userResult) {
       const wt = league.teams[win];
       const box = res.box.players;
       let best = null, bv = -1e9;
-      for (const gg of GROUPS) { const p = wt.lineup[gg]; if (p) { const v = impact(p, box[p.id]); if (v > bv) { bv = v; best = p; } } }
+      for (const p of rosterOf(wt.lineup)) { const v = impact(p, box[p.id]); if (v > bv) { bv = v; best = p; } }
       po.finalMvp = best ? { id: best.id, name: best.name, g: best.g, team: win, s: box[best.id] } : null;
     }
   }
@@ -507,7 +502,7 @@ function teamWins(league) {
 
 function allPlayers(league) {
   const out = [];
-  for (const t of league.teams) for (const g of GROUPS) if (t.lineup[g]) out.push({ p: t.lineup[g], team: t.id });
+  for (const t of league.teams) for (const p of rosterOf(t.lineup)) out.push({ p, team: t.id });
   return out;
 }
 
@@ -554,7 +549,7 @@ export function leaders(league, field, n = 5, filterG) {
 }
 
 export function strengthLabel(ovr) {
-  return ovr >= 92 ? 'Juggernaut' : ovr >= 88 ? 'Contender' : ovr >= 84 ? 'Playoff team' : ovr >= 80 ? 'Bubble' : 'Rebuilding';
+  return ovr >= 93 ? 'Juggernaut' : ovr >= 89 ? 'Contender' : ovr >= 85 ? 'Playoff team' : ovr >= 81 ? 'Bubble' : 'Rebuilding';
 }
 
 export { clamp };

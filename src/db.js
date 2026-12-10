@@ -5,6 +5,11 @@ const D = (typeof window !== 'undefined' ? window : globalThis).SD_DATA;
 export const GROUPS = D.groups;
 /** How a position group is shown: special teams is kickers only, so it reads K. */
 export const posLabel = (g) => (g === 'ST' ? 'K' : g);
+/** Roster spots: two running backs and two receivers, one of everything else. RB2/WR2 belong to the RB/WR groups. */
+export const SLOTS = ['QB', 'RB', 'RB2', 'WR', 'WR2', 'TE', 'OL', 'DL', 'LB', 'DB', 'ST'];
+export const slotGroup = (s) => (s.endsWith('2') ? s.slice(0, -1) : s);
+/** The players of a lineup in roster order (lineups from before the second RB/WR simply have none). */
+export const rosterOf = (lineup) => SLOTS.map((s) => lineup[s]).filter(Boolean);
 /** Players offered per position on a spin. */
 export const PER_GROUP = 3;
 export const GROUP_NAME = {
@@ -59,10 +64,10 @@ export function playersFor(key, g) {
   }));
 }
 
-/** The best player at every group: used for computer-controlled team-decades. */
+/** The best player at every spot (the two best backs and receivers): computer-controlled team-decades. */
 export function bestLineup(key) {
   const out = {};
-  for (const g of GROUPS) out[g] = playersFor(key, g)[0] || null;
+  for (const s of SLOTS) out[s] = playersFor(key, slotGroup(s))[s === slotGroup(s) ? 0 : 1] || null;
   return out;
 }
 

@@ -444,9 +444,8 @@ def build():
         for st in lst:
             if "rating" not in st:
                 st["rating"] = min(st["base"], 79 if st["draft"] else 77)
-            if g == "ST" and st["sub"] == "K" and not st.get("kick"):
-                st["rating"] = kicker_scale(st["rating"])
-                st["kick"] = True
+    even_out(by_key)
+    for (fr, dec, g), lst in by_key.items():
         lst.sort(key=lambda s: (-s["rating"], -s["s"]))
         top = lst[:4]
         key = f"{fr}{dec}"
@@ -493,12 +492,41 @@ def build():
     print(f"wrote {out}: {len(final)} team-decades, {len(pid_index)} players, {os.path.getsize(out)//1024} KB")
 
 
-def kicker_scale(r):
-    """Kickers get one Pro Bowl spot per conference, few All-Pros, almost no high draft picks or Hall of Famers,
-    so the honours-based baseline (and the curated scale built on it) left them about 5 points under every other
-    position: the best kicker on a team-decade averaged 82, other positions 87-88. Lift them by 5, compressing
-    the top so the very best still tops out at 99."""
-    return r + 5 if r <= 89 else round(94 + (r - 89) * 5 / 8)
+def plays(g, st):
+    """Stints the game uses: special teams is kickers only."""
+    return g != "ST" or st["sub"] == "K"
+
+
+def even_out(by_key):
+    """Positions came out of the honours-based ratings unevenly: kickers and tight ends get few Pro Bowl / All-Pro
+    spots and rarely go early in the draft, so the best one on a team-decade averaged about 82 while the defensive
+    line averaged 88. Lift every position so its best-per-team average matches the highest one, compressing the
+    top so the order is kept and nobody passes 99."""
+    best = collections.defaultdict(list)
+    top = collections.defaultdict(int)
+    for (fr, dec, g), lst in by_key.items():
+        rs = [st["rating"] for st in lst if plays(g, st)]
+        if dec >= 1970 and rs:
+            best[g].append(max(rs))
+            top[g] = max(top[g], max(rs))
+    avg = {g: sum(v) / len(v) for g, v in best.items()}
+    target = max(avg.values())
+    pivot = 89
+    for g in GROUPS:
+        off = target - avg[g]
+        print(f"  {g if g != 'ST' else 'K'}: best per team {avg[g]:.1f} -> lift {off:+.1f}", file=sys.stderr)
+        if off <= 0.05:
+            continue
+        hi = pivot + off
+        for (fr, dec, gg), lst in by_key.items():
+            if gg != g:
+                continue
+            for st in lst:
+                if not plays(g, st):
+                    continue
+                r = st["rating"]
+                x = r + off if r <= pivot else hi + (r - pivot) * (99 - hi) / (top[g] - pivot)
+                st["rating"] = min(99, int(x + 0.5))
 
 
 def top_is_99(teams):

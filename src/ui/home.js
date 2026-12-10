@@ -1,7 +1,7 @@
 import { go, actions, modal, sheet, confirmBox, toast, icon, overlayOpen } from './core.js';
 import { store } from '../store.js';
 import { esc } from '../util.js';
-import { GROUPS } from '../db.js';
+import { SLOTS } from '../db.js';
 import { sfx } from '../fx.js';
 import { canInstall, promptInstall } from '../hosting.js';
 import { chooseLevel } from './levels.js';
@@ -21,8 +21,8 @@ function lifetime() {
 function runSummary(run) {
   if (!run) return '';
   if (run.phase === 'draft') {
-    const n = GROUPS.filter((g) => run.draft.slots[g]).length;
-    return `Draft in progress · ${n}/${GROUPS.length} picked`;
+    const n = SLOTS.filter((s) => run.draft.slots[s]).length;
+    return `Draft in progress · ${n}/${SLOTS.length} picked`;
   }
   if (run.phase === 'name') return 'Draft complete · ready for kickoff';
   if (run.phase === 'season' || run.phase === 'recap') {
@@ -125,9 +125,9 @@ export function howTo() {
   sheet(`
     <h3 class="m-title">How to play</h3>
     <div class="steps">
-      <div class="step"><div class="n">1</div><div><b>Pick a level, then spin</b><p>Choose a difficulty (and, the first time, your home city), then the machine rolls a franchise and a decade — like <b>1990s Dallas</b>.</p></div></div>
+      <div class="step"><div class="n">1</div><div><b>Spin</b><p>The first time, pick your home city and a difficulty (both can be changed in Settings). Then the machine rolls a franchise and a decade — like <b>1990s Dallas</b>.</p></div></div>
       <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top 3 players at any position you still need. A player is rated for those years with that team: Aaron Rodgers on the 2010s Packers is far better than on the 2025 Steelers. Ratings are hidden: you get three <b>scouts</b> per draft to see a player's rating and all-time rank, and one <b>re-spin</b> for a bad roll.</p></div></div>
-      <div class="step"><div class="n">3</div><div><b>Fill 9 spots</b><p>QB, RB, WR, TE, offensive line, defensive line, LB, DB and a kicker (K). Your team rating is built from your picks, and your team plays as your home city, in its colors.</p></div></div>
+      <div class="step"><div class="n">3</div><div><b>Fill 11 spots</b><p>QB, two RBs, two WRs, TE, offensive line, defensive line, LB, DB and a kicker (K). Your team rating is built from your picks, and your team plays as your home city, in its colors.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Play the season</b><p>17 games against legendary team-decades, scheduled like the real league: you play in your home city's division and face your 3 rivals twice. Division winners take seeds 1–4, three wild cards per conference also get in. It's tough: most great drafts still fall short. Watch any game live (~30 seconds) or sim ahead, then chase the title in the playoffs.</p></div></div>
       <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Earn <b>achievements</b> for comebacks, overtime wins, perfect seasons and more; each one counts how many times you've done it.</p></div></div>
     </div>

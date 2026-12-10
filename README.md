@@ -1,9 +1,9 @@
 # Spin Dynasty
 
 An ad-free football draft-and-dynasty game for Android. Spin a city and a decade (1970s to 2020s), draft one of the
-top three real players at an open position from that team-era, and fill nine slots (QB, RB, WR, TE, offensive line,
-defensive line, LB, DB and a kicker). Every player is rated for his years with that team, so a star's late-career
-stop rates far below his prime (Aaron Rodgers: 98 on the 2010s Packers, 79 on the 2025 Steelers). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
+top three real players at an open position from that team-era, and fill eleven spots (QB, two RBs, two WRs, TE,
+offensive line, defensive line, LB, DB and a kicker). Every player is rated for his years with that team, so a star's late-career
+stop rates far below his prime (Aaron Rodgers: 98 on the 2010s Packers, 81 on the 2025 Steelers). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
 and white). Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
 live as a ~30-second highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
 the device.
@@ -49,8 +49,8 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 
 - **Home city and difficulty first**: the home screen asks for a home city until you have one; your team takes that city's
   place in its division (that franchise isn't an opponent, but you can still draft its players). Change it from the
-  pre-draft sheet or Settings; it applies from the next draft. Every new draft starts by choosing a level (locked
-  levels show a padlock).
+  pre-draft sheet or Settings; it applies from the next draft. The difficulty is chosen before your first draft and
+  kept from then on (change it in Settings); you're asked again only when a title unlocks a new level.
 - **Draft**: tap **Spin**. The city reel lands, then the decade reel. Recent decades come up more often
   (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
   The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
@@ -104,7 +104,8 @@ tools/
   site/get.html      install page
   build_apk.sh       builds + signs dist/SpinDynasty.apk with the plain Android SDK tools
   build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
-                     (kickers lifted 5 points to match other positions; each position's best set to 99)
+                     (every position lifted to the same level: the best player per team-decade averages
+                     about 88 at each; the order is kept and each position's best is 99)
   curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
   schedule_test.mjs  checks every generated schedule against the 17-game formula and the playoff seeding
