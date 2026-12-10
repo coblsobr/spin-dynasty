@@ -10,3 +10,6 @@ android/.idea/
 # full screen set is large; keep only the overview in git
 screenshots/*
 !screenshots/00-overview.png
+
+# nflverse downloads cached by tools/build_data.py
+tools/raw/

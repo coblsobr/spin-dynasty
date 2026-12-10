@@ -1,7 +1,7 @@
 // Hall of Fame, season history, season detail and the record book.
 import { go, actions, teamBadge, emptyState, icon } from './core.js';
 import { store } from '../store.js';
-import { teamInfo } from '../db.js';
+import { teamInfo, posLabel } from '../db.js';
 import { seasonHtml } from './recap.js';
 import { esc, fmt } from '../util.js';
 
@@ -12,7 +12,7 @@ function hofCard(s) {
   return `<button class="hof-card ${s.perfect ? 'perfect' : ''}" data-act="open" data-id="${s.id}" style="--c1:${s.team.c1}">
     <div class="hc-top">${teamBadge(s.team, 'md')}<div class="grow"><div class="hc-name">${esc(s.team.name)}</div><div class="hc-sub">Season #${s.n} · OVR ${s.ovr}${s.awards.mvp && s.awards.mvp.mine ? ` · MVP ${esc(s.awards.mvp.name)}` : ''}</div></div>
     <div class="hc-rec">${recStr(s)}<small>${s.perfect ? 'PERFECT' : 'CHAMPS'}</small></div></div>
-    <div class="hc-body">${stars.map((p) => `<span class="pill">${p.g} · ${esc(p.name)}</span>`).join('')}${s.awards.finalMvp && s.awards.finalMvp.mine ? `<span class="pill gold">${icon('trophy')} MVP ${esc(s.awards.finalMvp.name)}</span>` : ''}</div>
+    <div class="hc-body">${stars.map((p) => `<span class="pill">${posLabel(p.g)} · ${esc(p.name)}</span>`).join('')}${s.awards.finalMvp && s.awards.finalMvp.mine ? `<span class="pill gold">${icon('trophy')} MVP ${esc(s.awards.finalMvp.name)}</span>` : ''}</div>
   </button>`;
 }
 

@@ -1,7 +1,7 @@
 // Router, DOM helpers, sheets/modals, toasts and shared UI components.
 import { esc, onColor } from '../util.js';
 import { sfx } from '../fx.js';
-import { yearsLabel, teamInfo, rankOf } from '../db.js';
+import { yearsLabel, teamInfo, rankOf, posLabel } from '../db.js';
 import { store } from '../store.js';
 import { icon } from './icons.js';
 export { icon };
@@ -233,7 +233,7 @@ export function rankChip(p, long = false) {
   const r = rankOf(p);
   if (!r) return '';
   const cls = r.rank <= 10 ? 'top10' : r.rank <= 50 ? 'top50' : '';
-  return `<span class="rank ${cls}" title="#${r.rank} of ${r.of}"><b>#${r.rank}</b>${long ? ` <i>of ${r.of} ${p.g}s</i>` : ` <i>${p.g}</i>`}</span>`;
+  return `<span class="rank ${cls}" title="#${r.rank} of ${r.of}"><b>#${r.rank}</b>${long ? ` <i>of ${r.of} ${posLabel(p.g)}s</i>` : ` <i>${posLabel(p.g)}</i>`}</span>`;
 }
 
 export function playerRow(p, extra = '') {

@@ -1,8 +1,10 @@
 // Access to the generated player database (web/js/data.js -> window.SD_DATA).
 const D = (typeof window !== 'undefined' ? window : globalThis).SD_DATA;
 
-// Nine position groups: QB RB WR TE OL DL LB DB ST. Special teams is kickers only.
+// Nine position groups: QB RB WR TE OL DL LB DB ST (kickers only, shown as K).
 export const GROUPS = D.groups;
+/** How a position group is shown: special teams is kickers only, so it reads K. */
+export const posLabel = (g) => (g === 'ST' ? 'K' : g);
 /** Players offered per position on a spin. */
 export const PER_GROUP = 3;
 export const GROUP_NAME = {
@@ -112,7 +114,8 @@ export function franchiseKeys(fr) {
 }
 
 // ---------------------------------------------------------------- position ranks
-// Every player in the game is ranked at his position by his best rating (ties share a rank).
+// Every player in the game is ranked at his position by his best rating (ties share a rank). A card's rank counts
+// everyone rated above that card, the player's own better stints included, so only a 99 card reads #1.
 const RANKS = (() => {
   const best = {};
   for (const g of GROUPS) best[g] = new Map();
@@ -138,8 +141,5 @@ export function rankOf(p) {
   // number of players rated strictly higher (binary search on a descending list)
   let lo = 0, hi = arr.length;
   while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] > p.ovr) lo = mid + 1; else hi = mid; }
-  let above = lo;
-  const own = R.best.get(p.pid);
-  if (own !== undefined && own > p.ovr) above--; // don't count his own better stint
-  return { rank: above + 1, of: arr.length };
+  return { rank: lo + 1, of: arr.length };
 }

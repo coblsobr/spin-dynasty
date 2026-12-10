@@ -1,7 +1,7 @@
 // Season hub: next game, schedule, standings, stats, leaders, bracket.
 import { go, actions, modal, sheet, toast, teamBadge, ovrBadge, rankChip, countTo, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
-import { GROUPS, GROUP_NAME, teamInfo } from '../db.js';
+import { GROUPS, GROUP_NAME, teamInfo, posLabel } from '../db.js';
 import { playWeek, standings, record, userGameThisWeek, userHasBye, userAlive, userSeed, userFinish, leaders, ROUND_NAMES, seedOrder, confName, divName, DIV_NAMES } from '../sim/league.js';
 import { statLine } from '../sim/engine.js';
 import { esc, sleep, accent, ord } from '../util.js';
@@ -241,7 +241,7 @@ function statsHtml() {
     const p = me.lineup[g];
     const s = lg.stats[p.id];
     const ps = lg.pstats && lg.pstats[p.id];
-    return `<div class="boxrow"><span class="bp">${g}</span><span class="bn">${esc(p.name)}</span><span class="bl">${s ? statLine(p, s) : '—'}${ps && ps.gp ? `<br><span style="color:var(--gold)">Playoffs: ${statLine(p, ps)}</span>` : ''}</span></div>`;
+    return `<div class="boxrow"><span class="bp">${posLabel(g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${s ? statLine(p, s) : '—'}${ps && ps.gp ? `<br><span style="color:var(--gold)">Playoffs: ${statLine(p, ps)}</span>` : ''}</span></div>`;
   }).join('');
   const ts = lg.teamStats[0];
   const gp = Math.max(1, lg.results.length);
@@ -474,8 +474,8 @@ export function resultModal(entry, then) {
       <div class="final-score">${teamBadge(me, 'md')}<span>${entry.us}</span><span class="vs">–</span><span>${entry.them}</span>${teamBadge(opp, 'md')}</div>
       <div class="dim small mt">${entry.home ? 'vs' : '@'} ${opp.dec}s ${esc(opp.name)}${entry.ot ? ' · OT' : ''}</div>
     </div>
-    ${pog ? `<div class="pog"><span class="pog-ic">${icon('star')}</span><div class="grow"><div class="lab">PLAYER OF THE GAME</div><div class="who">${esc(pog.name)} <span class="dim small">${pog.g} · ${pog.team === 0 ? esc(me.abbr) : esc(opp.abbr)}</span></div><div class="line">${statLine(pog, pog.s)}</div></div></div>` : ''}
-    <div class="mt">${top.map((p) => `<div class="boxrow"><span class="bp">${p.g}</span><span class="bn">${esc(p.name)}</span><span class="bl">${statLine(p, entry.box[p.id])}</span></div>`).join('')}</div>
+    ${pog ? `<div class="pog"><span class="pog-ic">${icon('star')}</span><div class="grow"><div class="lab">PLAYER OF THE GAME</div><div class="who">${esc(pog.name)} <span class="dim small">${posLabel(pog.g)} · ${pog.team === 0 ? esc(me.abbr) : esc(opp.abbr)}</span></div><div class="line">${statLine(pog, pog.s)}</div></div></div>` : ''}
+    <div class="mt">${top.map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${statLine(p, entry.box[p.id])}</span></div>`).join('')}</div>
     <button class="btn primary block mt" data-ok>Continue</button>`, { onClose: () => then && then() });
   m.el.querySelector('[data-ok]').onclick = () => m.close();
 }
@@ -485,7 +485,7 @@ function gameSheet(i) {
   const e = lg.log[i];
   if (!e) return;
   const me = T(0), opp = T(e.opp);
-  const lines = GROUPS.map((g) => me.lineup[g]).map((p) => `<div class="boxrow"><span class="bp">${p.g}</span><span class="bn">${esc(p.name)}</span><span class="bl">${e.box[p.id] ? statLine(p, e.box[p.id]) : '—'}</span></div>`).join('');
+  const lines = GROUPS.map((g) => me.lineup[g]).map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${e.box[p.id] ? statLine(p, e.box[p.id]) : '—'}</span></div>`).join('');
   sheet(`<div class="result-head"><div class="wl ${e.res}">${e.res === 'W' ? 'Win' : e.res === 'L' ? 'Loss' : 'Tie'} ${e.us}–${e.them}${e.ot ? ' (OT)' : ''}</div>
     <div class="dim small mt">${e.round !== undefined ? ROUND_NAMES[e.round] : `Week ${e.wk}`} · ${e.home ? 'vs' : '@'} ${opp.dec}s ${esc(opp.name)}</div></div>
     ${e.pog ? `<div class="pog"><span class="pog-ic">${icon('star')}</span><div class="grow"><div class="lab">PLAYER OF THE GAME</div><div class="who">${esc(e.pog.name)}</div><div class="line">${statLine(e.pog, e.pog.s)}</div></div></div>` : ''}
@@ -501,10 +501,10 @@ function rosterSheet() {
   const me = T(0);
   const lg = L();
   sheet(`<h3 class="m-title">${esc(me.name)}</h3>
-    <div class="ratings mt"><div class="rbox"><b style="color:var(--gold)">${me.r.ovr}</b><span>OVR</span></div><div class="rbox"><b>${me.r.off}</b><span>OFF</span></div><div class="rbox"><b>${me.r.def}</b><span>DEF</span></div><div class="rbox"><b>${me.r.st}</b><span>ST</span></div></div>
+    <div class="ratings mt"><div class="rbox"><b style="color:var(--gold)">${me.r.ovr}</b><span>OVR</span></div><div class="rbox"><b>${me.r.off}</b><span>OFF</span></div><div class="rbox"><b>${me.r.def}</b><span>DEF</span></div><div class="rbox"><b>${me.r.st}</b><span>K</span></div></div>
     <div class="mt">${GROUPS.map((g) => {
       const p = me.lineup[g];
       const t = teamInfo(p.from);
-      return `<div class="prow" style="--tc:${t.c1};--tc2:${t.c2}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)}</div><div class="prow-meta">${p.sub} · ${t.label}</div><div class="prow-meta">${lg.stats[p.id] ? statLine(p, lg.stats[p.id]) : ''}</div></div>${rankChip(p)}<span class="pos">${g}</span></div>`;
+      return `<div class="prow" style="--tc:${t.c1};--tc2:${t.c2}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)}</div><div class="prow-meta">${p.sub} · ${t.label}</div><div class="prow-meta">${lg.stats[p.id] ? statLine(p, lg.stats[p.id]) : ''}</div></div>${rankChip(p)}<span class="pos">${posLabel(g)}</span></div>`;
     }).join('')}</div>`);
 }

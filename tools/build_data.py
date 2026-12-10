@@ -444,6 +444,9 @@ def build():
         for st in lst:
             if "rating" not in st:
                 st["rating"] = min(st["base"], 79 if st["draft"] else 77)
+            if g == "ST" and st["sub"] == "K" and not st.get("kick"):
+                st["rating"] = kicker_scale(st["rating"])
+                st["kick"] = True
         lst.sort(key=lambda s: (-s["rating"], -s["s"]))
         top = lst[:4]
         key = f"{fr}{dec}"
@@ -456,6 +459,8 @@ def build():
             y0, y1 = st["y0"], st["y1"]
             out.append([st["name"], st["sub"], st["rating"], y0, y1, pid_index[pk]])
         t["p"][g] = out
+
+    top_is_99(teams)
 
     # Drop team-decades that are too thin (e.g. franchise existed only 1 season in decade)
     final = {}
@@ -486,6 +491,28 @@ def build():
         json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
         f.write(";\n")
     print(f"wrote {out}: {len(final)} team-decades, {len(pid_index)} players, {os.path.getsize(out)//1024} KB")
+
+
+def kicker_scale(r):
+    """Kickers get one Pro Bowl spot per conference, few All-Pros, almost no high draft picks or Hall of Famers,
+    so the honours-based baseline (and the curated scale built on it) left them about 5 points under every other
+    position: the best kicker on a team-decade averaged 82, other positions 87-88. Lift them by 5, compressing
+    the top so the very best still tops out at 99."""
+    return r + 5 if r <= 89 else round(94 + (r - 89) * 5 / 8)
+
+
+def top_is_99(teams):
+    """The best player at every position (in the decades the game uses) is rated 99."""
+    for g in GROUPS:
+        rows = [r for k, t in teams.items() if t["dec"] >= 1970 for r in t["p"].get(g, []) if g != "ST" or r[1] == "K"]
+        if not rows:
+            continue
+        top = max(r[2] for r in rows)
+        if top < 99:
+            for r in rows:
+                if r[2] == top:
+                    print(f"  #1 {g if g != 'ST' else 'K'}: {r[0]} {top} -> 99", file=sys.stderr)
+                    r[2] = 99
 
 
 FOUNDED = {"ATL": 1966, "MIA": 1966, "NO": 1967, "CIN": 1968, "MIN": 1961, "SEA": 1976, "TB": 1976,

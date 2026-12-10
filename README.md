@@ -54,10 +54,12 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 - **Draft**: tap **Spin**. The city reel lands, then the decade reel. Recent decades come up more often
   (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
   The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
-  in shuffled order, sized to fit the screen (special teams lists kickers only). Ratings are hidden: tap a player
+  in shuffled order, sized to fit the screen (the kicker spot is shown as K). Ratings are hidden: tap a player
   and use one of your three **scouts** to reveal his rating and all-time rank at his position (e.g. "#24 of 519
   QBs"), or draft on instinct. Every player you draft is revealed with his rank. You get one re-spin per draft.
-- **Your team** gets a new random name and colors every season, shown on the draft-complete card; kick off from there.
+  A card's rank counts every player rated above that card, the player's own better years included, and the best
+  player at every position is a 99, so only a 99 reads #1.
+- **Your team** plays as your home city, in its colors, shown on the draft-complete card; kick off from there.
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
   **Sim to playoffs** turns the screen into just your 17 games, sized to fit, filling in week by week (no buttons,
   no scrolling) until the playoff picture appears.
@@ -89,7 +91,6 @@ src/                 game source (vanilla JS modules)
   sim/league.js      schedule, standings, playoffs, awards, leaders
   sim/ratings.js     team ratings from a lineup
   sim/summary.js     the saved record of a finished season
-  sim/identity.js    random team names and colors
   ui/city.js         home city picker
   achievements.js    achievement list, checks and counts
   ui/*.js            screens: home, levels (difficulty picker), draft, season, live, recap, achievements, history, settings
@@ -103,6 +104,7 @@ tools/
   site/get.html      install page
   build_apk.sh       builds + signs dist/SpinDynasty.apk with the plain Android SDK tools
   build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
+                     (kickers lifted 5 points to match other positions; each position's best set to 99)
   curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
   schedule_test.mjs  checks every generated schedule against the 17-game formula and the playoff seeding

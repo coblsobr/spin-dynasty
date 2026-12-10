@@ -1,7 +1,7 @@
 // End of season: crown awards, save the season to history, celebrate.
 import { go, actions, teamBadge, ovrBadge, rankChip, $, icon } from './core.js';
 import { store } from '../store.js';
-import { GROUPS, teamInfo, yearsLabel } from '../db.js';
+import { GROUPS, teamInfo, yearsLabel, posLabel } from '../db.js';
 import { ROUND_NAMES, DIFFICULTY_NAME } from '../sim/league.js';
 import { buildSummary } from '../sim/summary.js';
 export { buildSummary };
@@ -70,7 +70,7 @@ export function seasonHtml(s) {
   const champ = s.finish === 'champion';
   const allW = s.rec.w + s.playoffWins;
   const recStr = `${s.rec.w}-${s.rec.l}${s.rec.t ? '-' + s.rec.t : ''}`;
-  const award = (icon, label, a) => (a ? `<div class="award ${a.mine ? 'mine' : ''}"><span class="ai">${icon}</span><div class="grow"><div class="an">${label}${a.mine ? ' · Yours' : ''}</div><div class="aw">${esc(a.name)} <span class="dim small">${a.g}</span></div><div class="al">${esc(a.team)}${a.line && a.line !== '—' ? ` · ${esc(a.line)}` : ''}</div></div></div>` : '');
+  const award = (icon, label, a) => (a ? `<div class="award ${a.mine ? 'mine' : ''}"><span class="ai">${icon}</span><div class="grow"><div class="an">${label}${a.mine ? ' · Yours' : ''}</div><div class="aw">${esc(a.name)} <span class="dim small">${posLabel(a.g)}</span></div><div class="al">${esc(a.team)}${a.line && a.line !== '—' ? ` · ${esc(a.line)}` : ''}</div></div></div>` : '');
   const po = s.games.filter((g) => g.round !== undefined);
   return `
     <div class="banner ${champ ? 'champ' : ''}" style="--c1:${s.team.c1};--c2:${s.team.c2}">
@@ -92,13 +92,13 @@ export function seasonHtml(s) {
     ${award(icon('bolt'), 'Offensive Player of the Year', s.awards.opoy)}
     ${award(icon('shield'), 'Defensive Player of the Year', s.awards.dpoy)}
     ${award(icon('trophy'), 'Championship Game MVP', s.awards.finalMvp)}
-    ${s.allPro.length ? `<div class="section-title">All-Pro selections</div><div class="chips">${s.allPro.map((g) => { const p = s.roster.find((x) => x.g === g); return `<span class="pill gold">${icon('star')} ${g} · ${esc(p.name)}</span>`; }).join('')}</div>` : ''}
+    ${s.allPro.length ? `<div class="section-title">All-Pro selections</div><div class="chips">${s.allPro.map((g) => { const p = s.roster.find((x) => x.g === g); return `<span class="pill gold">${icon('star')} ${posLabel(g)} · ${esc(p.name)}</span>`; }).join('')}</div>` : ''}
     ${po.length ? `<div class="section-title">Playoff run</div>${po.map((g) => `<div class="srow"><span class="wkn" style="color:var(--gold)">${['WC', 'DIV', 'CONF', 'FINAL'][g.round]}</span>${teamBadge(g.opp, 'sm')}<div class="oname">${g.home ? 'vs' : '@'} ${g.opp.dec}s ${esc(g.opp.name)}<small>${ROUND_NAMES[g.round]}</small></div><span class="res ${g.res}">${g.res} ${g.us}-${g.them}${g.ot ? ' OT' : ''}</span></div>`).join('')}` : ''}
     <div class="section-title">Your roster</div>
     ${s.roster.map((p) => {
       const t = teamInfo(p.from);
       const st = s.stats[p.id];
-      return `<div class="prow" style="--tc:${t ? t.c1 : '#888'};--tc2:${t ? t.c2 : '#ccc'}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)} ${s.allPro.includes(p.g) ? '<span class="pill gold">All-Pro</span>' : ''}</div><div class="prow-meta">${p.sub} · ${t ? esc(t.label) : ''}</div><div class="prow-meta">${st ? esc(statLine(p, st)) : ''}</div></div>${rankChip(p)}<span class="pos">${p.g}</span></div>`;
+      return `<div class="prow" style="--tc:${t ? t.c1 : '#888'};--tc2:${t ? t.c2 : '#ccc'}">${ovrBadge(p.ovr)}<div class="prow-main"><div class="prow-name">${esc(p.name)} ${s.allPro.includes(p.g) ? '<span class="pill gold">All-Pro</span>' : ''}</div><div class="prow-meta">${p.sub} · ${t ? esc(t.label) : ''}</div><div class="prow-meta">${st ? esc(statLine(p, st)) : ''}</div></div>${rankChip(p)}<span class="pos">${posLabel(p.g)}</span></div>`;
     }).join('')}
     <div class="section-title">Regular season</div>
     <div class="sched">${s.games.filter((g) => g.round === undefined).map((g) => `<div class="srow"><span class="wkn">${g.wk}</span>${teamBadge(g.opp, 'sm')}<div class="oname">${g.home ? 'vs' : '@'} ${esc(g.opp.name)}<small>${g.opp.dec}s${g.pog && g.pog.mine ? ` · ${icon('star')} ${esc(g.pog.name)}` : ''}</small></div><span class="res ${g.res}">${g.res} ${g.us}-${g.them}${g.ot ? ' OT' : ''}</span></div>`).join('')}</div>

@@ -2,10 +2,9 @@
 import { go, actions, sheet, modal, flyTo, countTo, ovrBadge, playerRow, icon, tier, h, $, $$, decHtml } from './core.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
-import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade } from '../db.js';
+import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade, posLabel } from '../db.js';
 import { lineupOvr } from '../sim/ratings.js';
-import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME } from '../sim/league.js';
-import { randomTeam } from '../sim/identity.js';
+import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME, DIV_OF } from '../sim/league.js';
 import { defaultLevel } from './levels.js';
 import { homeCity, cityInfo, chooseCity } from './city.js';
 import { scanDraft } from '../achievements.js';
@@ -86,7 +85,7 @@ export function render(root, params = {}) {
       <div class="sub" id="pickno">Pick ${Math.min(GROUPS.length, filled + 1)} / ${GROUPS.length}</div>
     </div>
     <div class="tracker" id="tracker" data-act="roster">
-      ${GROUPS.map((g) => `<div class="slot" data-g="${g}"><span class="sg">${g}</span><span class="so"></span></div>`).join('')}
+      ${GROUPS.map((g) => `<div class="slot" data-g="${g}"><span class="sg">${posLabel(g)}</span><span class="so"></span></div>`).join('')}
     </div>
     <div class="tracker-meta"><span id="left"></span><span class="scouts" id="scouts"></span><span class="teamovr">Team <b id="tovr">0</b></span></div>
     <div class="machine" id="machine">
@@ -302,7 +301,7 @@ function showOptions(key, animate) {
   $('#options', el).innerHTML = groups.length ? `
     <div class="pboard ${animate ? '' : 'still'}">
       <div class="pb-hd"><span>POS</span><span>PLAYER</span><span>YEARS</span><span>OVR</span></div>
-      ${groups.map(([g, ps]) => `<div class="pb-grp"><div class="pb-g" title="${GROUP_NAME[g]}">${g}</div><div>${ps.map(rowHtml).join('')}</div></div>`).join('')}
+      ${groups.map(([g, ps]) => `<div class="pb-grp"><div class="pb-g" title="${GROUP_NAME[g]}">${posLabel(g)}</div><div>${ps.map(rowHtml).join('')}</div></div>`).join('')}
     </div>` : `<div class="hint mt">No ${esc(t.city)} players left for your open spots. Use a re-spin.</div>`;
   fitBoard();
   $$('.slot', el).forEach((s) => s.classList.toggle('open-pulse', !D().slots[s.dataset.g] && groups.some(([g]) => g === s.dataset.g)));
@@ -316,7 +315,7 @@ function showOptions(key, animate) {
 function rankMini(p) {
   const r = rankOf(p);
   if (!r) return '';
-  return `<span class="rank xs ${r.rank <= 10 ? 'top10' : r.rank <= 50 ? 'top50' : ''}" title="#${r.rank} of ${r.of} ${p.g}s"><b>#${r.rank}</b></span>`;
+  return `<span class="rank xs ${r.rank <= 10 ? 'top10' : r.rank <= 50 ? 'top50' : ''}" title="#${r.rank} of ${r.of} ${posLabel(p.g)}s"><b>#${r.rank}</b></span>`;
 }
 
 function rowHtml(p) {
@@ -369,7 +368,7 @@ function updateDock() {
   sb.classList.toggle('hidden', !canScout);
   sb.disabled = D().scouts <= 0;
   sb.innerHTML = `${icon('scout')} Scout <small>${D().scouts} left</small>`;
-  $('#draftbtn', el).innerHTML = `Draft ${esc(p.name)} <small>${p.g}${revealed(p) ? ` · ${p.ovr}` : ''}</small>`;
+  $('#draftbtn', el).innerHTML = `Draft ${esc(p.name)} <small>${posLabel(p.g)}${revealed(p) ? ` · ${p.ovr}` : ''}</small>`;
 }
 
 function doScout() {
@@ -400,7 +399,7 @@ function rankPop(p) {
       <div class="rp-tier">${TIER_WORD[tier(p.ovr)]}</div>
       <div class="rp-name">${esc(p.name)}</div>
       <div class="rp-meta">${esc(p.sub)} · ${yearsLabel(p)}</div>
-      ${r ? `<div class="rp-rank"><b>#${r.rank}</b><span>of ${r.of} ${p.g}s</span></div>` : ''}
+      ${r ? `<div class="rp-rank"><b>#${r.rank}</b><span>of ${r.of} ${posLabel(p.g)}s</span></div>` : ''}
     </div></div>`);
     document.body.appendChild(pop);
     requestAnimationFrame(() => pop.classList.add('in'));
@@ -505,18 +504,17 @@ function updateTracker(animate, popG) {
 
 function rosterSheet() {
   const d = D();
-  const rows = GROUPS.map((g) => (d.slots[g] ? playerRow(d.slots[g], `<span class="pos">${g}</span>`) : `<div class="prow" style="opacity:.5;border-left-style:dashed"><span class="ovr sm base">–</span><div class="prow-main"><div class="prow-name">${GROUP_NAME[g]}</div><div class="prow-meta">Open</div></div><span class="pos">${g}</span></div>`)).join('');
+  const rows = GROUPS.map((g) => (d.slots[g] ? playerRow(d.slots[g], `<span class="pos">${posLabel(g)}</span>`) : `<div class="prow" style="opacity:.5;border-left-style:dashed"><span class="ovr sm base">–</span><div class="prow-main"><div class="prow-name">${GROUP_NAME[g]}</div><div class="prow-meta">Open</div></div><span class="pos">${posLabel(g)}</span></div>`)).join('');
   sheet(`<h3 class="m-title">Your roster</h3><div class="mt">${rows}</div>`);
 }
 
-/** Your team gets a random name and colours, and the season is set up right away. */
+/** Your team plays as your home city, in its colours, and the season is set up right away. */
 export function startSeason(run) {
-  const last = store.history.length ? store.history[store.history.length - 1].team.name : null;
-  run.team = randomTeam(last);
   run.level ||= (run.teamDraft && run.teamDraft.level) || defaultLevel();
-  run.city ||= homeCity();
+  run.city ||= homeCity() || pick(Object.keys(DIV_OF));
+  const c = cityInfo(run.city);
+  run.team = { name: c.city, short: c.city, abbr: c.abbr, c1: c.c1, c2: c.c2 };
   run.league = createLeague(makeUserTeam(run.team, run.draft.slots), { difficulty: run.level, city: run.city });
-  run.city = run.league.teams[0].city;
   store.meta.level = run.level;
   store.saveMeta();
   run.phase = 'season';
@@ -544,8 +542,8 @@ async function draftComplete() {
       <div class="dim" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px">Team overall · ${strengthLabel(ovr)}</div>
     </div>
     <div class="newteam"><span class="tbadge lg" style="--c1:${t.c1};--c2:${t.c2};color:${onColor(t.c1)}"><span>${esc(t.abbr)}</span></span>
-      <div class="grow"><div class="nt-k">Your team</div><div class="nt-n">${esc(t.name)}</div><div class="nt-s">${esc(cityInfo(run.city).city)} · ${esc(cityInfo(run.city).divName)} · ${DIFFICULTY_NAME[run.level]}</div></div></div>
-    <div class="mt">${GROUPS.map((g) => playerRow(d.slots[g], `<span class="pos">${g}</span>`)).join('')}</div>
+      <div class="grow"><div class="nt-k">Your team</div><div class="nt-n">${esc(t.name)}</div><div class="nt-s">${esc(cityInfo(run.city).divName)} · ${DIFFICULTY_NAME[run.level]}</div></div></div>
+    <div class="mt">${GROUPS.map((g) => playerRow(d.slots[g], `<span class="pos">${posLabel(g)}</span>`)).join('')}</div>
     <button class="btn primary block mt shine" data-next>Kick off the season</button>`, { dismissable: false });
   m.el.querySelector('[data-next]').addEventListener('click', () => {
     m.close(true);

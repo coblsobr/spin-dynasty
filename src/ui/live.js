@@ -1,7 +1,7 @@
 // Live game: the whole game is simulated up front, then played back as highlights in ~30 seconds.
 import { go, actions, modal, teamBadge, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
-import { GROUPS } from '../db.js';
+import { GROUPS, posLabel } from '../db.js';
 import { userGameThisWeek, playWeek, ROUND_NAMES } from '../sim/league.js';
 import { scanGames } from '../achievements.js';
 import { announce } from './achievements.js';
@@ -237,7 +237,7 @@ function showFinal(entry) {
   if (!entry) return leave();
   const me = L().teams[0];
   const opp = L().teams[entry.opp];
-  const lines = GROUPS.map((g) => me.lineup[g]).filter((p) => p.g !== 'OL').map((p) => `<div class="boxrow"><span class="bp">${p.g}</span><span class="bn">${esc(p.name)}</span><span class="bl">${entry.box[p.id] ? statLine(p, entry.box[p.id]) : '—'}</span></div>`).join('');
+  const lines = GROUPS.map((g) => me.lineup[g]).filter((p) => p.g !== 'OL').map((p) => `<div class="boxrow"><span class="bp">${posLabel(p.g)}</span><span class="bn">${esc(p.name)}</span><span class="bl">${entry.box[p.id] ? statLine(p, entry.box[p.id]) : '—'}</span></div>`).join('');
   const pog = entry.pog;
   const m = modal(`
     <div class="result-head">
@@ -245,7 +245,7 @@ function showFinal(entry) {
       <div class="final-score">${teamBadge(me)}<span>${entry.us}</span><span class="vs">–</span><span>${entry.them}</span>${teamBadge(opp)}</div>
       <div class="dim small mt">${entry.round !== undefined ? ROUND_NAMES[entry.round] : `Week ${entry.wk}`} · ${entry.home ? 'vs' : '@'} ${opp.dec}s ${esc(opp.name)}${entry.ot ? ' · OT' : ''}</div>
     </div>
-    ${pog ? `<div class="pog"><span class="pog-ic">${icon('star')}</span><div class="grow"><div class="lab">PLAYER OF THE GAME</div><div class="who">${esc(pog.name)} <span class="dim small">${pog.g} · ${pog.team === 0 ? esc(me.abbr) : esc(opp.abbr)}</span></div><div class="line">${statLine(pog, pog.s)}</div></div></div>` : ''}
+    ${pog ? `<div class="pog"><span class="pog-ic">${icon('star')}</span><div class="grow"><div class="lab">PLAYER OF THE GAME</div><div class="who">${esc(pog.name)} <span class="dim small">${posLabel(pog.g)} · ${pog.team === 0 ? esc(me.abbr) : esc(opp.abbr)}</span></div><div class="line">${statLine(pog, pog.s)}</div></div></div>` : ''}
     <div class="section-title">Team stats</div>
     <div class="tstats"><span class="l">${entry.ts.yds}</span><span class="m">Total yds</span><span class="r">${entry.tsOpp.yds}</span>
       <span class="l">${entry.ts.pYds}</span><span class="m">Passing</span><span class="r">${entry.tsOpp.pYds}</span>
