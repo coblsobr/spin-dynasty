@@ -29,6 +29,8 @@ const canWorker = () =>
   'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname));
 
 let updateWaiting = false; // a newer build is installed and waiting for a reload
+let hardUpdate = false; // the site has a newer build the offline copy didn't pick up: reload through reset.html
+const HARD_TRY = 'hardUpdateAt'; // last forced refresh (not an sd.* key, so it isn't part of the saves)
 let installEvent = null;
 const listeners = { update: [], install: [] };
 const emit = (k) => listeners[k].forEach((f) => f());
@@ -43,6 +45,12 @@ export function applyUpdate() {
     localStorage.setItem(LIVE_TRY, String(Date.now()));
     updateWaiting = false;
     call('reloadLive');
+    return;
+  }
+  if (hardUpdate) {
+    // Drops the cached copy and service worker, then loads the game fresh from the site (saves are kept).
+    localStorage.setItem(HARD_TRY, String(Date.now()));
+    location.replace('reset.html');
     return;
   }
   sessionStorage.setItem('sd.updated', BUILD);
@@ -104,28 +112,55 @@ export function resumed() {
   }
 }
 
-/** Ask the server for a newer build. Resolves true if one is (or already was) waiting. */
+/** The build the site is serving right now, or null when it can't be reached. */
+async function latestBuild() {
+  try {
+    const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return null;
+    const v = await res.json();
+    return (v && v.build) || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Ask the site whether there's a newer build than the one running. The service worker normally downloads it
+ * in the background and the page reloads into it between screens; if it hasn't within a few seconds, the
+ * update goes through reset.html instead, which always works. Resolves true if an update is waiting.
+ */
 export async function checkForUpdate() {
   if (updateWaiting) return true;
-  if (!canWorker()) return false;
-  try {
-    const reg = await navigator.serviceWorker.getRegistration();
-    if (!reg) return false;
-    await reg.update();
-    const next = reg.installing || reg.waiting;
-    if (next) {
-      await new Promise((res) => {
-        const done = () => (next.state === 'activated' || next.state === 'redundant') && res();
-        next.addEventListener('statechange', done);
-        done();
-        setTimeout(res, 20000);
-      });
-      if (next.state === 'activated') updateWaiting = true;
+  if (source() !== 'live') return false;
+  const latest = await latestBuild();
+  if (!latest || latest === BUILD || updateWaiting) return updateWaiting;
+  if (canWorker()) {
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) {
+        await Promise.race([reg.update(), new Promise((res) => setTimeout(res, 5000))]);
+        const next = reg.installing || reg.waiting;
+        if (next) {
+          await new Promise((res) => {
+            const done = () => (next.state === 'activated' || next.state === 'redundant') && res();
+            next.addEventListener('statechange', done);
+            done();
+            setTimeout(res, 8000);
+          });
+        }
+      }
+    } catch (e) {
+      /* fall through to the forced refresh */
     }
-  } catch (e) {
-    /* offline */
+    if (updateWaiting) return true; // the new build took over (controllerchange)
   }
-  return updateWaiting;
+  // A forced refresh at most every 10 minutes: right after a deploy the site can briefly serve old files.
+  const last = +localStorage.getItem(HARD_TRY) || 0;
+  if (Date.now() - last < 10 * 60e3) return false;
+  hardUpdate = true;
+  updateWaiting = true;
+  emit('update');
+  return true;
 }
 
 export async function promptInstall() {
@@ -175,6 +210,7 @@ export function initHosting() {
       });
       setInterval(() => document.hidden || checkForUpdate(), 30 * 60e3);
     }
+    setTimeout(checkForUpdate, 1500);
   } else if (source() === 'bundled') {
     setTimeout(probeLive, 3000);
     document.addEventListener('visibilitychange', () => document.hidden || probeLive());

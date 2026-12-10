@@ -29,6 +29,12 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 - `web/sw.js` (generated from `tools/sw.js`) caches every file of one build under `sd-<build>`. The build id is a hash
   of everything that ships, so only real changes trigger an update. A changed `sw.js` installs the new build in the
   background; `src/hosting.js` reloads into it between screens (never mid-game) and shows "Updated".
+- Backstop: at every start (and when the app comes back to the front) the page compares its build with the site's
+  `version.json`. If the site is newer and the service worker hasn't delivered it within a few seconds, the page goes
+  through `web/reset.html`, which drops the cached copy and service worker and loads the game fresh from the site
+  (saves untouched). At most once every 10 minutes, so a CDN that briefly serves mixed files can't cause a reload loop.
+- App 1.2.2+ opens `reset.html` on its first launch after being installed or updated, so a phone stuck on an old
+  cached copy gets the current game, and the bundled copy hands over to the site through it too.
 - The Android app (`MainActivity`) loads the live site. Because the live site and the bundled copy have separate
   storage, every save is mirrored into the app (`AndroidBridge.storePut`) and whichever copy runs adopts the newer
   one at startup (`syncWithApp` in `src/store.js`). The first launch after updating from 1.1 runs
@@ -41,7 +47,7 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 
 ## How it plays
 
-- **Home city and difficulty first**: before your first draft you pick a home city; your team takes that city's
+- **Home city and difficulty first**: the home screen asks for a home city until you have one; your team takes that city's
   place in its division (that franchise isn't an opponent, but you can still draft its players). Change it from the
   pre-draft sheet or Settings; it applies from the next draft. Every new draft starts by choosing a level (locked
   levels show a padlock).

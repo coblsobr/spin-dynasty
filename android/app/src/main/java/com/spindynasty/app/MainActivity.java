@@ -44,6 +44,9 @@ public class MainActivity extends Activity {
     private static final String LIVE_HOST = Uri.parse(LIVE_URL).getHost();
     private static final String BUNDLED_URL = "file:///android_asset/index.html";
     private static final String MIGRATE_URL = "file:///android_asset/migrate.html";
+    // Drops the site's cached copy and loads the latest build (keeps saves). Never cached itself, so it
+    // always comes from the site, even when an old cached copy would otherwise keep being served.
+    private static final String RESET_URL = LIVE_URL + "reset.html";
     private static final long LIVE_TIMEOUT_MS = 12000;      // no answer from the site at all
     private static final long LIVE_SLOW_TIMEOUT_MS = 30000; // the site answered; give the game time to load
 
@@ -137,8 +140,22 @@ public class MainActivity extends Activity {
         // Always start from the live site (never restore a page, which could pin an old bundled copy).
         // Saves live in localStorage + the mirror, so nothing is lost by starting fresh.
         // First launch after updating from 1.1 (bundled-only): copy its saves into the shared mirror first.
+        // First launch of a new app version: start from a fresh copy of the site, in case an old one is stuck.
         if (!prefs.getBoolean("migrated", false)) web.loadUrl(MIGRATE_URL);
-        else loadLive(LIVE_URL);
+        else loadLive(needsReset() ? RESET_URL : LIVE_URL);
+    }
+
+    @SuppressWarnings("deprecation")
+    private int versionCode() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private boolean needsReset() {
+        return prefs.getInt("resetFor", 0) != versionCode();
     }
 
     private void loadLive(String url) {
@@ -229,9 +246,15 @@ public class MainActivity extends Activity {
             ui.post(new Runnable() {
                 @Override
                 public void run() {
-                    if (web != null) loadLive(LIVE_URL);
+                    if (web != null) loadLive(needsReset() ? RESET_URL : LIVE_URL);
                 }
             });
+        }
+
+        /** reset.html cleared the cached copy (done once per app version). */
+        @JavascriptInterface
+        public void resetDone() {
+            prefs.edit().putInt("resetFor", versionCode()).apply();
         }
 
         /** The bundled copy found the site reachable: switch to it (the page shows "Updated"). */
@@ -240,7 +263,7 @@ public class MainActivity extends Activity {
             ui.post(new Runnable() {
                 @Override
                 public void run() {
-                    if (web != null) loadLive(LIVE_URL + "#updated");
+                    if (web != null) loadLive(RESET_URL);
                 }
             });
         }

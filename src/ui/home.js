@@ -1,4 +1,4 @@
-import { go, actions, modal, sheet, confirmBox, toast, icon } from './core.js';
+import { go, actions, modal, sheet, confirmBox, toast, icon, overlayOpen } from './core.js';
 import { store } from '../store.js';
 import { esc } from '../util.js';
 import { GROUPS } from '../db.js';
@@ -7,6 +7,9 @@ import { canInstall, promptInstall } from '../hosting.js';
 import { chooseLevel } from './levels.js';
 import { progress } from '../achievements.js';
 import { startSeason } from './draft.js';
+import { homeCity, chooseCity } from './city.js';
+
+let cityAsked = false; // asked once per launch, until a city is picked
 
 function lifetime() {
   const H = store.history;
@@ -83,6 +86,17 @@ export function render(el) {
     how: () => howTo(),
   });
   if (canInstall()) showInstall();
+  // No home city yet (new player, or updated from a version without one): ask right away.
+  if (!homeCity() && !cityAsked) {
+    cityAsked = true;
+    setTimeout(async () => {
+      if (!el.isConnected || overlayOpen()) return;
+      const later = !!(store.run && store.run.phase === 'season');
+      const fr = await chooseCity({ first: true, later });
+      if (fr) toast(later ? 'Home city set for your next draft' : 'Home city set');
+      go('home'); // also applies an update that arrived while the sheet was open
+    }, 400);
+  }
 }
 
 /** Chrome on Android/desktop offered to install the site as an app: show a home-screen button for it. */

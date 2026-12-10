@@ -22,7 +22,7 @@ export function cityBadge(c, size = 'sm') {
 }
 
 /** Ask for a home city. Resolves to the franchise code, or null if dismissed. */
-export function chooseCity({ first = false } = {}) {
+export function chooseCity({ first = false, later = false } = {}) {
   const cur = homeCity();
   return new Promise((resolve) => {
     let done = false;
@@ -34,7 +34,7 @@ export function chooseCity({ first = false } = {}) {
       }).join('')}</div>`).join('')).join('');
     const s = sheet(`
       <h3 class="m-title">${first ? 'Pick your home city' : 'Home city'}</h3>
-      <p class="dim small" style="margin:4px 0 4px;line-height:1.4">Your team plays in that city's division and takes its place in the league. You can still draft its players. ${first ? 'Change it any time in Settings.' : 'Takes effect from your next draft.'}</p>
+      <p class="dim small" style="margin:4px 0 4px;line-height:1.4">Your team plays in that city's division and takes its place in the league. You can still draft its players. ${later ? 'Your season in progress finishes as it is; the city applies from your next draft.' : first ? 'Change it any time in Settings.' : 'Takes effect from your next draft.'}</p>
       ${groups}`, { cls: 'city-sheet', onClose: () => { if (!done) { done = true; resolve(null); } } });
     s.el.querySelectorAll('.city-btn').forEach((b) => b.addEventListener('click', () => {
       sfx.tap();

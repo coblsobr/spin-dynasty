@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17150f">
+  <title>Spin Dynasty</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #ece3cf; color: #5a5040; font: 500 15px/1.4 sans-serif; }
+    body { display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <p>Updating&hellip;</p>
+  <script>
+    // Swaps a stuck offline copy for the latest build: drops the game's cached copy and service worker, then
+    // reloads the game from the network. Saves live in localStorage and are not touched. This page is never
+    // cached by the service worker, so even an old one fetches it from the site.
+    (async function () {
+      var to = './#updated';
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          var regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(function (r) { return r.unregister(); }));
+        }
+      } catch (e) {}
+      try {
+        if (window.caches) {
+          var keys = await caches.keys();
+          await Promise.all(keys.filter(function (k) { return k.indexOf('sd-') === 0; }).map(function (k) { return caches.delete(k); }));
+        }
+      } catch (e) {}
+      // Refresh the browser's own cache too (the site allows it to keep files for 10 minutes).
+      try {
+        var files = ['./', 'index.html', 'js/app.js', 'js/data.js', 'css/app.css', 'css/fonts.css', 'sw.js', 'version.json'];
+        await Promise.all(files.map(function (f) { return fetch(f, { cache: 'reload' }).catch(function () {}); }));
+      } catch (e) {}
+      try { if (window.AndroidBridge && AndroidBridge.resetDone) AndroidBridge.resetDone(); } catch (e) {}
+      location.replace(to);
+    })();
+  </script>
+</body>
+</html>
