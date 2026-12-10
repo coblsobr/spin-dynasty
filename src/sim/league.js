@@ -19,6 +19,22 @@ export function unlockedLevels(history) {
 }
 export const DIFFICULTY_NAME = { rookie: 'Rookie', pro: 'Pro', legend: 'Legend', goat: 'G.O.A.T.' };
 export const ROUND_NAMES = ['Wild Card', 'Divisional', 'Conference Championship', 'Championship Game'];
+
+// ---------------------------------------------------------------- league format
+// Laid out like the real league today: two conferences of four divisions of four teams, the same
+// 17-game schedule formula and the same playoff format. The conference names are the game's own.
+export const CONF_NAME = { AFC: 'Liberty', NFC: 'Heritage' };
+export const DIV_NAMES = ['East', 'North', 'South', 'West'];
+export const DIVISIONS = {
+  AFC: { East: ['BUF', 'MIA', 'NE', 'NYJ'], North: ['BAL', 'CIN', 'CLE', 'PIT'], South: ['HOU', 'IND', 'JAX', 'TEN'], West: ['DEN', 'KC', 'LAC', 'LV'] },
+  NFC: { East: ['DAL', 'NYG', 'PHI', 'WAS'], North: ['CHI', 'DET', 'GB', 'MIN'], South: ['ATL', 'CAR', 'NO', 'TB'], West: ['ARI', 'LAR', 'SEA', 'SF'] },
+};
+/** franchise code -> { conf, div } */
+export const DIV_OF = {};
+for (const [conf, ds] of Object.entries(DIVISIONS)) for (const [div, frs] of Object.entries(ds)) for (const fr of frs) DIV_OF[fr] = { conf, div };
+export const confName = (c) => CONF_NAME[c] || c;
+/** "Heritage North" for a team (or "Heritage" for a team from an old save, which has no division). */
+export const divName = (t) => (t.div ? `${confName(t.conf)} ${t.div}` : confName(t.conf));
 export const ROUND_SHORT = ['WC', 'DIV', 'CONF', 'TITLE'];
 
 export function makeUserTeam(meta, lineup) {
@@ -52,55 +68,145 @@ export function cpuTeam(id, key, adj) {
     c1: t.c1,
     c2: t.c2,
     conf: t.conf,
+    div: DIV_OF[t.fr] ? DIV_OF[t.fr].div : undefined,
     label: t.label,
     lineup,
     r: teamRatings(lineup, adj),
   };
 }
 
-/** Round-robin "circle" method -> 31 rounds; we use 17 of them. */
-function roundRobin(n) {
-  const ids = [...Array(n).keys()];
-  const rounds = [];
-  for (let r = 0; r < n - 1; r++) {
-    const games = [];
-    for (let i = 0; i < n / 2; i++) {
-      const a = ids[i], b = ids[n - 1 - i];
-      games.push((r + i) % 2 ? [a, b] : [b, a]);
+/**
+ * The real 17-game formula. Every team plays: its 3 division rivals twice (6), all 4 teams of one other
+ * division in its conference (4) and of one division in the other conference (4), the same-place finisher
+ * of the conference's two remaining divisions (2), and one same-place finisher from another division in the
+ * other conference (1). "Last season's finish" is each team's rating rank in its division.
+ * Built as 17 rounds in which all 32 teams play; the last week is all division games.
+ */
+export function nflSchedule(teams) {
+  const D = {};
+  for (const t of teams) ((D[t.conf] ||= {})[t.div] ||= []).push(t.id);
+  for (const c in D) for (const d in D[c]) D[c][d] = shuffle(D[c][d]).sort((a, b) => teams[b].r.ovr - teams[a].r.ovr);
+  const A = 'AFC', B = 'NFC';
+  const divs = (c) => DIV_NAMES.map((d) => D[c][d]);
+  // 1. division: each rival home and away
+  const K4 = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
+  const divRounds = [];
+  for (const rev of [false, true]) {
+    for (const m of K4) {
+      const wk = [];
+      for (const c of [A, B]) for (const dv of divs(c)) for (const [i, j] of m) wk.push(rev ? [dv[j], dv[i]] : [dv[i], dv[j]]);
+      divRounds.push(wk);
     }
-    rounds.push(games);
-    ids.splice(1, 0, ids.pop());
   }
-  return rounds;
+  // 2 + 3. a whole division: 4 rounds, two home and two away for everyone
+  const full = (X, Y) => [0, 1, 2, 3].map((r) => X.map((x, i) => {
+    const j = (i + r) % 4;
+    return (i + j) % 2 ? [Y[j], x] : [x, Y[j]];
+  }));
+  const pairUp = () => { const o = shuffle([0, 1, 2, 3]); return [[o[0], o[1]], [o[2], o[3]]]; };
+  const intraPairs = { [A]: pairUp(), [B]: pairUp() };
+  const intra = [[], [], [], []];
+  for (const c of [A, B]) for (const [x, y] of intraPairs[c]) full(divs(c)[x], divs(c)[y]).forEach((wk, w) => intra[w].push(...wk));
+  const p = shuffle([0, 1, 2, 3]);
+  const inter = [[], [], [], []];
+  for (let i = 0; i < 4; i++) full(divs(A)[i], divs(B)[p[i]]).forEach((wk, w) => inter[w].push(...wk));
+  // 4. same-place finishers of the other two divisions in the conference
+  const place = [[], []];
+  for (const c of [A, B]) {
+    const [[d1, d2], [d3, d4]] = intraPairs[c];
+    const dv = divs(c);
+    for (let k = 0; k < 4; k++) {
+      place[0].push([dv[d1][k], dv[d3][k]], [dv[d2][k], dv[d4][k]]);
+      place[1].push([dv[d4][k], dv[d1][k]], [dv[d3][k], dv[d2][k]]);
+    }
+  }
+  // 5. the 17th game: a same-place finisher from a different division of the other conference
+  let q;
+  do q = shuffle([0, 1, 2, 3]); while (q.some((v, i) => v === p[i]));
+  const homeA = Math.random() < 0.5;
+  const extra = [];
+  for (let i = 0; i < 4; i++) {
+    for (let k = 0; k < 4; k++) {
+      const a = divs(A)[i][k], b = divs(B)[q[i]][k];
+      extra.push(homeA ? [a, b] : [b, a]);
+    }
+  }
+  return arrangeWeeks([...divRounds, ...intra, ...inter, ...place, extra], teams.length);
+}
+
+/**
+ * Put the 17 rounds in order and choose who hosts, without changing anyone's home-game count or the
+ * home-and-away split against division rivals: no team plays more than 3 straight at home or on the
+ * road (and 3 rarely), a division rematch is never the very next week, and the last week is all division
+ * games. Rounds: 0-5 division (r and r+3 are the same pairings), 6-9 and 10-13 the whole-division blocks,
+ * 14-15 same-place games, 16 the 17th game.
+ */
+function arrangeWeeks(all, n) {
+  const R = all.length;
+  const V = all.map((wk) => { const v = new Array(n); for (const [h, a] of wk) { v[h] = 1; v[a] = -1; } return v; });
+  const twin = (r) => (r < 6 ? (r + 3) % 6 : -1);
+  const flip = new Array(R).fill(1);
+  let order = shuffle([...Array(R).keys()].filter((r) => r !== 3)).concat(3);
+  // in a whole-division block every round is home for one side, away for the other: flip two opposite rounds
+  const x0 = all[6][0][0], y0 = all[10][0][0];
+  const block = (r) => (r >= 6 && r <= 9 ? [6, 7, 8, 9] : r >= 10 && r <= 13 ? [10, 11, 12, 13] : null);
+  const cost = () => {
+    let c = 0;
+    for (let t = 0; t < n; t++) {
+      let run = 0, prev = 0;
+      for (const r of order) {
+        const v = V[r][t] * flip[r];
+        run = v === prev ? run + 1 : 1;
+        prev = v;
+        if (run === 3) c += 1;
+        else if (run > 3) c += 25;
+      }
+    }
+    for (let w = 1; w < R; w++) if (twin(order[w]) === order[w - 1]) c += 1000;
+    if (order[R - 1] >= 6) c += 1000;
+    return c;
+  };
+  let best = cost();
+  for (let it = 0; it < 4000 && best > 0; it++) {
+    const undo = [];
+    const m = Math.random();
+    if (m < 0.55) {
+      const i = Math.floor(Math.random() * R), j = Math.floor(Math.random() * R);
+      [order[i], order[j]] = [order[j], order[i]];
+      undo.push(() => { [order[i], order[j]] = [order[j], order[i]]; });
+    } else {
+      const r = Math.floor(Math.random() * R);
+      let rs;
+      if (r < 6) rs = [r, twin(r)];
+      else if (r >= 14 && r <= 15) rs = [14, 15];
+      else if (r === 16) rs = [16];
+      else {
+        const b = block(r), ref = r <= 9 ? x0 : y0;
+        const other = b.filter((q) => V[q][ref] * flip[q] !== V[r][ref] * flip[r]);
+        rs = [r, other[Math.floor(Math.random() * other.length)]];
+      }
+      for (const q of rs) flip[q] = -flip[q];
+      undo.push(() => { for (const q of rs) flip[q] = -flip[q]; });
+    }
+    const c = cost();
+    if (c <= best) best = c;
+    else for (const u of undo) u();
+  }
+  return order.map((r) => (flip[r] === 1 ? all[r] : all[r].map(([h, a]) => [a, h])));
 }
 
 export function createLeague(userTeam, settings) {
   const adj = DIFFICULTY[settings.difficulty] ?? 0;
-  const frs = shuffle([...ALL_FRANCHISES]);
-  const replaced = frs.pop(); // your team takes this franchise's conference slot
+  // Your team takes your home city's place in its division (that franchise isn't in the league as an opponent).
+  const city = DIV_OF[settings.city] ? settings.city : pick(ALL_FRANCHISES);
   const teams = [userTeam];
-  userTeam.conf = FRANCHISES[replaced].conf;
+  Object.assign(userTeam, { conf: DIV_OF[city].conf, div: DIV_OF[city].div, city });
   // Opponents' decades are weighted like spins, so recent eras show up more often.
-  for (const fr of frs) teams.push(cpuTeam(teams.length, spinKey(franchiseKeys(fr)), adj));
-  // Schedule: shuffle ids so the round-robin pairings are random, pick 17 rounds.
-  const order = shuffle([...Array(32).keys()]);
-  const rr = roundRobin(32).map((g) => g.map(([a, b]) => [order[a], order[b]]));
-  const weeks = shuffle(rr).slice(0, 17);
-  // Balance user's home/away: alternate.
-  let home = Math.random() < 0.5;
-  for (const wk of weeks) {
-    for (const g of wk) {
-      if (g[0] === 0 || g[1] === 0) {
-        const opp = g[0] === 0 ? g[1] : g[0];
-        g[0] = home ? 0 : opp;
-        g[1] = home ? opp : 0;
-        home = !home;
-      }
-    }
-  }
+  for (const fr of shuffle(ALL_FRANCHISES.filter((f) => f !== city))) teams.push(cpuTeam(teams.length, spinKey(franchiseKeys(fr)), adj));
   return {
+    fmt: 'nfl',
     teams,
-    weeks,
+    weeks: nflSchedule(teams),
     results: [],
     week: 0,
     stats: {},
@@ -206,17 +312,73 @@ export function playWeek(league, userResult) {
   return null;
 }
 
-export function standings(league, conf) {
-  const rows = league.teams.map((t) => ({ id: t.id, w: 0, l: 0, t: 0, pf: league.teamStats[t.id].pf, pa: league.teamStats[t.id].pa, conf: t.conf, streak: '' }));
+const pctOf = (w, l, t) => (w + t * 0.5) / Math.max(1, w + l + t);
+
+/** Every team's record, with division / conference records and results against each opponent. */
+function tallies(league) {
+  const rows = league.teams.map((t) => ({
+    id: t.id, conf: t.conf, div: t.div, w: 0, l: 0, t: 0, pf: league.teamStats[t.id].pf, pa: league.teamStats[t.id].pa,
+    dw: 0, dl: 0, dt: 0, cw: 0, cl: 0, ct: 0, vs: {}, streak: '',
+  }));
+  const add = (r, o, k, sameDiv, sameConf) => {
+    const s = (r.vs[o.id] ||= [0, 0, 0]);
+    s[k]++;
+    r[['w', 'l', 't'][k]]++;
+    if (sameDiv) r[['dw', 'dl', 'dt'][k]]++;
+    if (sameConf) r[['cw', 'cl', 'ct'][k]]++;
+  };
   for (const wk of league.results) {
     for (const g of wk) {
       const H = rows[g.h], A = rows[g.a];
-      if (g.hs > g.as) { H.w++; A.l++; } else if (g.hs < g.as) { A.w++; H.l++; } else { H.t++; A.t++; }
+      const sameConf = H.conf === A.conf, sameDiv = sameConf && !!H.div && H.div === A.div;
+      const k = g.hs > g.as ? 0 : g.hs < g.as ? 1 : 2;
+      add(H, A, k, sameDiv, sameConf);
+      add(A, H, k === 2 ? 2 : 1 - k, sameDiv, sameConf);
     }
   }
-  for (const r of rows) r.pct = (r.w + r.t * 0.5) / Math.max(1, r.w + r.l + r.t);
-  const list = conf ? rows.filter((r) => r.conf === conf) : rows;
-  return list.sort((a, b) => b.pct - a.pct || (b.pf - b.pa) - (a.pf - a.pa) || b.pf - a.pf);
+  for (const r of rows) { r.pct = pctOf(r.w, r.l, r.t); r.dpct = pctOf(r.dw, r.dl, r.dt); r.cpct = pctOf(r.cw, r.cl, r.ct); }
+  return rows;
+}
+
+/**
+ * Order teams the way the league does: win percentage, then for teams level on that, head-to-head among
+ * them, division record (within a division), conference record, point differential, points scored.
+ */
+function rankRows(rows, inDivision) {
+  rows.sort((a, b) => b.pct - a.pct);
+  const out = [];
+  for (let i = 0; i < rows.length;) {
+    let j = i;
+    while (j < rows.length && rows[j].pct === rows[i].pct) j++;
+    const grp = rows.slice(i, j);
+    if (grp.length > 1) {
+      for (const r of grp) {
+        let w = 0, l = 0, t = 0;
+        for (const o of grp) if (r.vs[o.id]) { w += r.vs[o.id][0]; l += r.vs[o.id][1]; t += r.vs[o.id][2]; }
+        r.h2h = w + l + t ? pctOf(w, l, t) : 0.5;
+      }
+      grp.sort((a, b) => b.h2h - a.h2h || (inDivision ? b.dpct - a.dpct : 0) || b.cpct - a.cpct || (b.pf - b.pa) - (a.pf - a.pa) || b.pf - a.pf || a.id - b.id);
+    }
+    out.push(...grp);
+    i = j;
+  }
+  return out;
+}
+
+export function standings(league, conf, div) {
+  const rows = tallies(league);
+  let list = conf ? rows.filter((r) => r.conf === conf) : rows;
+  if (!league.fmt) return list.sort((a, b) => b.pct - a.pct || (b.pf - b.pa) - (a.pf - a.pa) || b.pf - a.pf);
+  if (div) list = list.filter((r) => r.div === div);
+  return rankRows(list, !!div);
+}
+
+/** A conference in seed order: the four division winners (1-4), then everyone else (5-7 are the wild cards). */
+export function seedOrder(league, conf) {
+  if (!league.fmt) return standings(league, conf).map((r) => r.id);
+  const winners = rankRows(DIV_NAMES.map((d) => standings(league, conf, d)[0]), false);
+  const won = new Set(winners.map((r) => r.id));
+  return [...winners, ...standings(league, conf).filter((r) => !won.has(r.id))].map((r) => r.id);
 }
 
 export function record(league, id = 0) {
@@ -226,7 +388,7 @@ export function record(league, id = 0) {
 
 function startPlayoffs(league) {
   const seeds = {};
-  for (const conf of ['AFC', 'NFC']) seeds[conf] = standings(league, conf).slice(0, 7).map((r) => r.id);
+  for (const conf of ['AFC', 'NFC']) seeds[conf] = seedOrder(league, conf).slice(0, 7);
   league.phase = 'playoffs';
   league.playoffs = { seeds, round: 0, games: [], pending: [], alive: { AFC: [...seeds.AFC], NFC: [...seeds.NFC] }, champion: null };
   setupRound(league);

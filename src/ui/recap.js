@@ -77,7 +77,7 @@ export function seasonHtml(s) {
       ${champ ? `<div class="trophy">${icon('trophy')}</div>` : ''}
       <div class="row" style="justify-content:center;margin-bottom:8px">${teamBadge(s.team, 'lg')}</div>
       <div class="big">${champ ? 'Champions' : esc(s.finishText)}</div>
-      <div class="sub">${esc(s.team.name)} · ${recStr}${s.seed ? ` · #${s.seed} seed` : ''}</div>
+      <div class="sub">${esc(s.team.name)} · ${recStr}${s.seed ? ` · #${s.seed} seed` : ''}${s.divWin ? ' · Division champs' : ''}</div>
       ${s.perfect ? `<div class="perfect-ribbon">PERFECT SEASON · ${allW}-0</div>` : ''}
     </div>
     <div class="ratings mt">

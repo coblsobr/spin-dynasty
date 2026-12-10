@@ -7,6 +7,7 @@ import { lineupOvr } from '../sim/ratings.js';
 import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME } from '../sim/league.js';
 import { randomTeam } from '../sim/identity.js';
 import { defaultLevel } from './levels.js';
+import { homeCity, cityInfo, chooseCity } from './city.js';
 import { scanDraft } from '../achievements.js';
 import { announce } from './achievements.js';
 import { esc, pick, uid, sleep, onColor } from '../util.js';
@@ -24,6 +25,7 @@ function newRun(level) {
     n: store.meta.runs,
     phase: 'draft',
     level,
+    city: homeCity(),
     created: Date.now(),
     draft: {
       slots: Object.fromEntries(GROUPS.map((g) => [g, null])), respins: 1, seen: [], current: null, rolls: 0,
@@ -512,7 +514,9 @@ export function startSeason(run) {
   const last = store.history.length ? store.history[store.history.length - 1].team.name : null;
   run.team = randomTeam(last);
   run.level ||= (run.teamDraft && run.teamDraft.level) || defaultLevel();
-  run.league = createLeague(makeUserTeam(run.team, run.draft.slots), { difficulty: run.level });
+  run.city ||= homeCity();
+  run.league = createLeague(makeUserTeam(run.team, run.draft.slots), { difficulty: run.level, city: run.city });
+  run.city = run.league.teams[0].city;
   store.meta.level = run.level;
   store.saveMeta();
   run.phase = 'season';
@@ -525,6 +529,8 @@ async function draftComplete() {
   const run = store.run;
   const ovr = lineupOvr(d.slots);
   const got = scanDraft(run);
+  // a draft started before home cities existed: ask now (dismissing it picks one at random)
+  if (!run.city && !homeCity()) { await sleep(400); await chooseCity({ first: true }); }
   startSeason(run);
   await sleep(250);
   sfx.win();
@@ -538,7 +544,7 @@ async function draftComplete() {
       <div class="dim" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px">Team overall · ${strengthLabel(ovr)}</div>
     </div>
     <div class="newteam"><span class="tbadge lg" style="--c1:${t.c1};--c2:${t.c2};color:${onColor(t.c1)}"><span>${esc(t.abbr)}</span></span>
-      <div class="grow"><div class="nt-k">Your team</div><div class="nt-n">${esc(t.name)}</div><div class="nt-s">Season #${run.n} · ${DIFFICULTY_NAME[run.level]}</div></div></div>
+      <div class="grow"><div class="nt-k">Your team</div><div class="nt-n">${esc(t.name)}</div><div class="nt-s">${esc(cityInfo(run.city).city)} · ${esc(cityInfo(run.city).divName)} · ${DIFFICULTY_NAME[run.level]}</div></div></div>
     <div class="mt">${GROUPS.map((g) => playerRow(d.slots[g], `<span class="pos">${g}</span>`)).join('')}</div>
     <button class="btn primary block mt shine" data-next>Kick off the season</button>`, { dismissable: false });
   m.el.querySelector('[data-next]').addEventListener('click', () => {

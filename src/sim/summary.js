@@ -34,6 +34,10 @@ export function buildSummary(run) {
     team: { ...run.team },
     ovr: me.r.ovr, off: me.r.off, def: me.r.def, st: me.r.st,
     conf: me.conf,
+    city: me.city || null,
+    div: lg.fmt ? me.div : null,
+    divWin: !!(lg.fmt && userSeed(lg) && userSeed(lg) <= 4),
+    divRec: lg.fmt ? { w: r.dw, l: r.dl, t: r.dt } : null,
     roster: GROUPS.map((g) => {
       const p = me.lineup[g];
       return { id: p.id, pid: p.pid, name: p.name, g, sub: p.sub, ovr: p.ovr, from: p.from, y0: p.y0, y1: p.y1 };

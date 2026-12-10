@@ -41,7 +41,10 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 
 ## How it plays
 
-- **Difficulty first**: every new draft starts by choosing a level (locked levels show a padlock).
+- **Home city and difficulty first**: before your first draft you pick a home city; your team takes that city's
+  place in its division (that franchise isn't an opponent, but you can still draft its players). Change it from the
+  pre-draft sheet or Settings; it applies from the next draft. Every new draft starts by choosing a level (locked
+  levels show a padlock).
 - **Draft**: tap **Spin**. The city reel lands, then the decade reel. Recent decades come up more often
   (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
   The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
@@ -55,8 +58,17 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 - **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
   (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 17% of the time on Rookie, 2.5% on Pro and
   under 1% on Legend and G.O.A.T. (a perfect draft: about 42% on Rookie, 13% on Pro, 3% on Legend, 1% on G.O.A.T.).
-- **Playoffs**: 7 seeds per conference, byes for the 1 seeds, a neutral-site championship game.
-- **Achievements**: 38 of them, from single games (21-point comeback, overtime win, tie, shutout, Mercy Rule),
+- **League format**: the real league's layout with the game's own names. Two conferences, **Liberty** and
+  **Heritage**, each with East, North, South and West divisions of four, matching today's alignment. Each team's
+  17 games follow the real formula: division rivals twice (6), every team in one other division of the conference (4)
+  and in one division of the other conference (4), the same-place finishers of the conference's other two divisions
+  (2), and one same-place finisher from the other conference (1). "Same place" uses each team's rating rank in its
+  division as last season's finish. The final week is all division games.
+- **Playoffs**: division winners are seeds 1-4, the three best other records are wild cards (5-7); the #1 seed gets
+  a bye, the bracket reseeds each round, and the Championship Game is at a neutral site. Ties go to head-to-head, then
+  division record (within a division), conference record, point differential, points scored.
+  Seasons started before the league had divisions finish under the old format.
+- **Achievements**: 40 of them, from single games (21-point comeback, overtime win, tie, shutout, Mercy Rule),
   big individual days, whole seasons (perfect season, 0-17, a title on each level, Cinderella) and drafts. Each counts
   how many times you've earned it; a banner drops in when you do. Seasons finished before achievements existed are
   credited where the saved record allows (comebacks and box-score feats can't be read back).
@@ -72,6 +84,7 @@ src/                 game source (vanilla JS modules)
   sim/ratings.js     team ratings from a lineup
   sim/summary.js     the saved record of a finished season
   sim/identity.js    random team names and colors
+  ui/city.js         home city picker
   achievements.js    achievement list, checks and counts
   ui/*.js            screens: home, levels (difficulty picker), draft, season, live, recap, achievements, history, settings
   hosting.js         web-app install, service worker registration, self-update, Android shell handshake
@@ -86,6 +99,7 @@ tools/
   build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
   curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
+  schedule_test.mjs  checks every generated schedule against the 17-game formula and the playoff seeding
   ach_test.mjs       how often each achievement is earned (node tools/ach_test.mjs 300 rookie random)
   stint_test.mjs     same lineup, one player swapped between two stints: shows how much a player's era matters
   seed_history.mjs   simulates past seasons (fills Hall of Fame / Record Book for screenshots)

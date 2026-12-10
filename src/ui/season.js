@@ -2,7 +2,7 @@
 import { go, actions, modal, sheet, toast, teamBadge, ovrBadge, rankChip, countTo, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
 import { GROUPS, GROUP_NAME, teamInfo } from '../db.js';
-import { playWeek, standings, record, userGameThisWeek, userHasBye, userAlive, userSeed, userFinish, leaders, ROUND_NAMES } from '../sim/league.js';
+import { playWeek, standings, record, userGameThisWeek, userHasBye, userAlive, userSeed, userFinish, leaders, ROUND_NAMES, seedOrder, confName, divName, DIV_NAMES } from '../sim/league.js';
 import { statLine } from '../sim/engine.js';
 import { esc, sleep, accent, ord } from '../util.js';
 import { sfx, buzz, confetti } from '../fx.js';
@@ -17,6 +17,7 @@ const L = () => store.run.league;
 const T = (id) => L().teams[id];
 
 function recStr(r) { return `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`; }
+const isDivGame = (opp) => !!(L().fmt && opp.div && opp.conf === T(0).conf && opp.div === T(0).div);
 
 function teamLine(t) {
   if (t.user) return esc(t.name);
@@ -65,6 +66,7 @@ function draw() {
   const r = record(lg, 0);
   const seed = userSeed(lg);
   const confRank = standings(lg, me.conf).findIndex((x) => x.id === 0) + 1;
+  const divRank = lg.fmt ? standings(lg, me.conf, me.div).findIndex((x) => x.id === 0) + 1 : 0;
   const phaseTxt = lg.phase === 'regular' ? `Week ${Math.min(17, lg.week + 1)} of 17` : lg.phase === 'playoffs' ? `Playoffs · ${ROUND_NAMES[lg.playoffs.round]}` : 'Season complete';
   el.innerHTML = `
     <div class="topbar">
@@ -77,7 +79,7 @@ function draw() {
         ${teamBadge(me, 'lg')}
         <div class="grow">
           <div class="rec" id="rec">${recStr(r)}</div>
-          <div class="meta">${phaseTxt} · ${seed ? `#${seed} seed` : `${ord(confRank)} in conf.`} · OVR ${me.r.ovr}</div>
+          <div class="meta">${phaseTxt} · ${seed ? `#${seed} seed` : lg.fmt ? `${ord(divRank)} in ${esc(divName(me))}` : `${ord(confRank)} in conf.`} · OVR ${me.r.ovr}</div>
         </div>
       </div>
       <div id="next"></div>
@@ -148,7 +150,7 @@ function drawNext() {
   };
   box.innerHTML = `
     <div class="nextgame" style="--oc:${opp.c1}">
-      <div class="wk">${label}${g.playoff ? '' : ` · ${home ? 'Home' : 'Away'}`}${g.neutral ? ' · Neutral site' : ''}</div>
+      <div class="wk">${label}${g.playoff ? '' : ` · ${home ? 'Home' : 'Away'}`}${isDivGame(opp) && !g.playoff ? ' · Division' : ''}${g.neutral ? ' · Neutral site' : ''}</div>
       <div class="matchup">
         ${teamBadge(opp, 'lg')}
         <div class="grow"><div class="opp">${home ? 'vs' : '@'} ${decHtml(opp.dec)} ${esc(opp.name)}</div><div class="dim small" style="font-weight:700">${recStr(oppRec)} · OVR ${opp.r.ovr}</div></div>
@@ -187,7 +189,7 @@ function scheduleHtml() {
     const e = lg.log[logI];
     rows.push(`<div class="srow ${i === lg.week && lg.phase === 'regular' ? 'next' : ''}" ${e ? `data-act="game" data-i="${logI}"` : ''}>
       <span class="wkn">${i + 1}</span>${teamBadge(opp, 'sm')}
-      <div class="oname">${home ? 'vs' : '@'} ${esc(opp.name)}<small>${opp.dec}s · OVR ${opp.r.ovr}</small></div>
+      <div class="oname">${home ? 'vs' : '@'} ${esc(opp.name)}<small>${opp.dec}s · OVR ${opp.r.ovr}${isDivGame(opp) ? ' · Division' : ''}</small></div>
       <span class="res ${e ? e.res : ''}" id="res${i}">${e ? `${e.res} ${e.us}-${e.them}${e.ot ? ' OT' : ''}` : '<span class="dim" style="font-size:14px">—</span>'}</span></div>`);
   });
   lg.log.forEach((e, i) => {
@@ -203,16 +205,33 @@ function scheduleHtml() {
 function standingsHtml() {
   const lg = L();
   const me = T(0);
-  const out = [];
-  for (const conf of [me.conf, me.conf === 'AFC' ? 'NFC' : 'AFC']) {
-    const rows = standings(lg, conf);
-    out.push(`<div class="section-title">${conf}</div><table class="st"><tr><th>#</th><th>Team</th><th class="n">W-L</th><th class="n">PF</th><th class="n">PA</th></tr>
-      ${rows.map((r, i) => {
-        const t = T(r.id);
-        return `<tr class="${r.id === 0 ? 'me' : ''} ${i === 6 ? 'cut' : ''}"><td>${i + 1}</td><td><div class="tname">${teamBadge(t, 'sm')}<span>${t.user ? esc(t.name) : `${t.dec}s ${esc(t.short)}`}</span></div></td><td class="n">${recStr(r)}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td></tr>`;
-      }).join('')}</table>`);
+  const confs = [me.conf, me.conf === 'AFC' ? 'NFC' : 'AFC'];
+  const nm = (t) => (t.user ? esc(t.name) : `${t.dec}s ${esc(t.short)}`);
+  if (!lg.fmt) {
+    // a season started before divisions existed
+    return confs.map((conf) => {
+      const rows = standings(lg, conf);
+      return `<div class="section-title">${confName(conf)}</div><table class="st"><tr><th>#</th><th>Team</th><th class="n">W-L</th><th class="n">PF</th><th class="n">PA</th></tr>
+      ${rows.map((r, i) => `<tr class="${r.id === 0 ? 'me' : ''} ${i === 6 ? 'cut' : ''}"><td>${i + 1}</td><td><div class="tname">${teamBadge(T(r.id), 'sm')}<span>${nm(T(r.id))}</span></div></td><td class="n">${recStr(r)}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td></tr>`).join('')}</table>`;
+    }).join('') + '<p class="tiny dim">Top 7 in each conference make the playoffs. #1 seed gets a bye.</p>';
   }
-  return out.join('') + '<p class="tiny dim">Top 7 in each conference make the playoffs. #1 seed gets a bye.</p>';
+  const started = lg.results.length > 0;
+  const out = [];
+  for (const conf of confs) {
+    const order = lg.playoffs ? lg.playoffs.seeds[conf] : seedOrder(lg, conf).slice(0, 7);
+    out.push(`<div class="section-title">${confName(conf)} Conference</div>`);
+    const divs = conf === me.conf ? [me.div, ...DIV_NAMES.filter((d) => d !== me.div)] : DIV_NAMES;
+    for (const d of divs) {
+      const rows = standings(lg, conf, d);
+      out.push(`<table class="st div"><tr><th>${confName(conf)} ${d}</th><th class="n">W-L</th><th class="n">DIV</th><th class="n">PF</th><th class="n">PA</th></tr>
+        ${rows.map((r) => {
+          const t = T(r.id);
+          const sd = started ? order.indexOf(r.id) + 1 : 0;
+          return `<tr class="${r.id === 0 ? 'me' : ''}"><td><div class="tname">${teamBadge(t, 'sm')}<span>${nm(t)}</span>${sd ? `<b class="sd ${sd <= 4 ? 'dw' : ''}">${sd}</b>` : ''}</div></td><td class="n">${recStr(r)}</td><td class="n">${r.dw}-${r.dl}${r.dt ? '-' + r.dt : ''}</td><td class="n">${r.pf}</td><td class="n">${r.pa}</td></tr>`;
+        }).join('')}</table>`);
+    }
+  }
+  return out.join('') + `<p class="tiny dim">${lg.playoffs ? 'Tags are playoff seeds.' : 'Tags show the playoff seed if the season ended today.'} The four division winners are seeds 1–4 (the #1 seed gets a bye); the next three best records are wild cards, 5–7. Ties go to head-to-head, then division record, conference record and point differential.</p>`;
 }
 
 function statsHtml() {
@@ -264,10 +283,17 @@ function bracketHtml() {
   for (let r = 0; r <= 3; r++) {
     const games = [...po.games.filter((g) => g.round === r), ...(po.round === r ? po.pending : [])];
     if (!games.length) continue;
-    out.push(`<div class="round-h">${ROUND_NAMES[r]}</div><div class="bracket">${games.map(gameRow).join('')}</div>`);
+    out.push(`<div class="round-h">${ROUND_NAMES[r]}</div>`);
+    if (r === 3) out.push(`<div class="bracket">${games.map(gameRow).join('')}</div>`);
+    else {
+      for (const c of [T(0).conf, T(0).conf === 'AFC' ? 'NFC' : 'AFC']) {
+        const cg = games.filter((g) => g.conf === c);
+        if (cg.length) out.push(`<div class="round-c">${confName(c)}</div><div class="bracket">${cg.map(gameRow).join('')}</div>`);
+      }
+    }
     if (r === 0) {
-      const byes = ['AFC', 'NFC'].map((c) => T(po.seeds[c][0]));
-      out.push(`<p class="tiny dim">Byes: ${byes.map((t) => (t.user ? esc(t.name) : `${t.dec}s ${esc(t.short)}`)).join(' · ')}</p>`);
+      const byes = ['AFC', 'NFC'].map((c) => [c, T(po.seeds[c][0])]);
+      out.push(`<p class="tiny dim">Byes: ${byes.map(([c, t]) => `${t.user ? esc(t.name) : `${t.dec}s ${esc(t.short)}`} (${confName(c)})`).join(' · ')}</p>`);
     }
   }
   if (po.champion !== null && po.champion !== undefined) {
@@ -417,7 +443,7 @@ function playoffPicture() {
     const m = modal(`<div class="center">
       <div class="display" style="font-size:15px;letter-spacing:.16em;color:var(--gold)">Playoff bound</div>
       <div class="display" style="font-size:64px;line-height:1;margin:6px 0">#${seed} SEED</div>
-      <div class="dim" style="font-weight:700">${recStr(r)} · ${esc(T(0).conf)}${seed === 1 ? ' · First-round bye' : ''}</div>
+      <div class="dim" style="font-weight:700">${recStr(r)} · ${lg.fmt ? (seed <= 4 ? `${esc(divName(T(0)))} champions` : `${esc(confName(T(0).conf))} wild card`) : esc(confName(T(0).conf))}${seed === 1 ? ' · First-round bye' : ''}</div>
       ${r.w === 17 ? '<div class="perfect-ribbon">17-0 · PERFECT REGULAR SEASON</div>' : ''}
     </div><button class="btn primary block mt" data-ok>Let's go</button>`);
     m.el.querySelector('[data-ok]').onclick = () => m.close();

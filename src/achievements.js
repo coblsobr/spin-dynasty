@@ -45,6 +45,8 @@ export const ACH = [
   { id: 'champ_goat', sec: 'season', icon: 'crown', name: 'G.O.A.T. Champion', desc: 'Win a title on G.O.A.T.' },
   { id: 'cinderella', sec: 'season', icon: 'star', name: 'Cinderella', desc: 'Win the title as a wild card (5, 6 or 7 seed)' },
   { id: 'underdog', sec: 'season', icon: 'star', name: 'Against All Odds', desc: 'Win the title with a team rated 87 or lower' },
+  { id: 'divchamp', sec: 'season', icon: 'shield', name: 'Division Champs', desc: 'Win your division' },
+  { id: 'divsweep', sec: 'season', icon: 'check', name: 'Division Sweep', desc: 'Win all 6 division games' },
   { id: 'topseed', sec: 'season', icon: 'check', name: 'Top Seed', desc: 'Earn the #1 seed and a bye' },
   { id: 'soclose', sec: 'season', icon: 'slump', name: 'So Close', desc: 'Lose the Championship Game', bad: true },
   { id: 'missed', sec: 'season', icon: 'calendar', name: 'Wait Till Next Year', desc: 'Miss the playoffs', bad: true },
@@ -101,6 +103,8 @@ export function seasonAch(s) {
     if (s.seed >= 5) out.push('cinderella');
     if (s.ovr <= 87) out.push('underdog');
   }
+  if (s.divWin) out.push('divchamp');
+  if (s.divRec && s.divRec.w === 6) out.push('divsweep');
   if (s.seed === 1) out.push('topseed');
   if (s.finish === 'r3') out.push('soclose');
   if (s.finish === 'missed') out.push('missed');

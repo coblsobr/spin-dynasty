@@ -2,6 +2,8 @@ import { go, actions, confirmBox, toast, icon, setSound, applyTheme } from './co
 import { store } from '../store.js';
 import { sfx } from '../fx.js';
 import { VERSION, BUILD, appVersion, source } from '../hosting.js';
+import { chooseCity, homeCity, cityInfo, cityBadge } from './city.js';
+import { esc } from '../util.js';
 
 const SPEED = [[45, 'Slow'], [30, 'Normal'], [15, 'Fast']];
 
@@ -17,6 +19,8 @@ export function render(el) {
       <div class="set-row"><div class="sl"><b>Dark mode</b><span>Dark backgrounds, easier on the eyes at night</span></div>${tog('dark')}</div>
       <div class="set-row"><div class="sl"><b>Live game speed</b><span>Slow 45s · Normal 30s · Fast 15s</span></div>
         <div class="seg">${SPEED.map(([v, l]) => `<button data-act="speed" data-v="${v}" class="${s.speed === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="section-title">Your team</div>
+      ${(() => { const c = cityInfo(homeCity()); return `<button class="set-row set-link" data-act="city"><div class="sl"><b>Home city</b><span>${c ? `${esc(c.city)} · ${esc(c.divName)}` : 'Not chosen yet'}</span></div>${c ? cityBadge(c) : ''}</button>`; })()}
       <div class="section-title">Data</div>
       <button class="btn danger block sm" data-act="reset">Erase all history</button>
       <p class="tiny dim" style="margin-top:22px;line-height:1.5">Spin Dynasty is an unofficial fan game, not affiliated with or endorsed by the NFL or any team. Rosters are built from the open nflverse roster data (1970–2025); player ratings are the game's own estimates. All progress is stored only on this device.</p>
@@ -24,6 +28,15 @@ export function render(el) {
     </div>`;
   actions(el, {
     back: () => go('home'),
+    city: async () => {
+      sfx.tap();
+      const before = homeCity();
+      const fr = await chooseCity();
+      if (!fr) return;
+      go('settings');
+      const run = store.run;
+      if (fr !== before && run && run.league && run.phase !== 'recap') toast(`${cityInfo(fr).city} from your next draft`);
+    },
     tog: (b) => {
       const k = b.dataset.k;
       if (k === 'sound') {
