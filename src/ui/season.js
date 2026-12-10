@@ -6,6 +6,8 @@ import { playWeek, standings, record, userGameThisWeek, userHasBye, userAlive, u
 import { statLine } from '../sim/engine.js';
 import { esc, sleep, accent, ord } from '../util.js';
 import { sfx, buzz, confetti } from '../fx.js';
+import { scanGames, scanDraft } from '../achievements.js';
+import { announce } from './achievements.js';
 
 let el = null;
 let tab = 'schedule';
@@ -41,6 +43,9 @@ export function render(root, params = {}) {
     game: (b) => gameSheet(+b.dataset.i),
   });
   draw();
+  // Credit anything not yet counted (e.g. a season started before achievements existed).
+  const got = [...scanDraft(run), ...scanGames(L())];
+  if (got.length) { store.saveRun(); announce(got); }
   if (params.after) afterGame(params.after);
 }
 
@@ -49,7 +54,10 @@ export function onBack() {
   go('home');
   return true;
 }
-export function destroy() { el = null; simming = true; }
+export function destroy() { el = null; simming = true; lockScroll(false); }
+
+/** While simming to the playoffs the page can't be scrolled by hand. */
+function lockScroll(on) { document.documentElement.classList.toggle('noscroll', on); }
 
 function draw() {
   const lg = L();
@@ -270,7 +278,11 @@ function bracketHtml() {
 }
 
 // ---------------------------------------------------------------- actions
-function save() { store.saveRun(); }
+function save() {
+  const got = scanGames(L());
+  store.saveRun();
+  announce(got);
+}
 
 function simOne() {
   if (simming) return;
@@ -295,40 +307,84 @@ function afterPhaseCheck(wasRegular) {
   else if (lg.phase === 'done') { /* recap button shown */ }
 }
 
+// Sim to playoffs: the screen becomes just your 17 games, filling in week by week (no buttons, no scrolling).
+function simRows() {
+  const lg = L();
+  return lg.weeks.map((wk, i) => {
+    const g = wk.find((x) => x[0] === 0 || x[1] === 0);
+    const home = g[0] === 0;
+    const opp = T(home ? g[1] : g[0]);
+    const e = lg.log.find((x) => x.wk === i + 1);
+    return `<div class="srow ${i === lg.week ? 'next' : ''}" id="srow${i}"><span class="wkn">${i + 1}</span>${teamBadge(opp, 'sm')}
+      <div class="oname">${home ? 'vs' : '@'} ${opp.dec}s ${esc(opp.short)}</div>
+      <span class="res ${e ? e.res : ''}" id="sres${i}">${e ? `${e.res} ${e.us}-${e.them}${e.ot ? ' OT' : ''}` : ''}</span></div>`;
+  }).join('');
+}
+
+function drawSimView() {
+  const lg = L();
+  const me = T(0);
+  el.innerHTML = `
+    <div class="topbar"><div class="grow"><div class="title">${esc(me.name)}</div></div></div>
+    <div class="simview">
+      <div class="hero">
+        ${teamBadge(me, 'lg')}
+        <div class="grow"><div class="rec" id="rec">${recStr(record(lg, 0))}</div><div class="meta" id="simmeta">Simulating to the playoffs</div></div>
+      </div>
+      <div class="simbar"><i id="simprog" style="width:${(lg.week / lg.weeks.length) * 100}%"></i></div>
+      <div class="sched simlist" id="simlist">${simRows()}</div>
+    </div>`;
+  fitSim();
+}
+
+/** Size the rows so all 17 weeks fit on screen. */
+function fitSim() {
+  const list = $('#simlist', el);
+  if (!list) return;
+  const n = L().weeks.length;
+  const room = window.innerHeight - list.getBoundingClientRect().top - 12;
+  const rh = Math.max(22, Math.min(46, Math.floor(room / n)));
+  list.style.setProperty('--rh', rh + 'px');
+}
+
 async function simToPlayoffs() {
   if (simming) return;
-  const lg = L();
-  if (lg.phase !== 'regular') return;
+  if (L().phase !== 'regular') return;
   simming = true;
-  tab = 'schedule';
-  drawTab();
-  $('#next', el).querySelectorAll('button').forEach((b) => (b.disabled = true));
-  const btn = $('#simall', el);
+  window.scrollTo(0, 0);
+  lockScroll(true);
+  drawSimView();
+  const total = L().weeks.length;
   while (L().phase === 'regular' && el) {
     const i = L().week;
+    $('#simmeta', el).textContent = `Simulating week ${i + 1} of ${total}`;
     const entry = playWeek(L());
     save();
-    const cell = $('#res' + i, el);
+    const cell = $('#sres' + i, el);
     if (cell && entry) {
       cell.className = `res ${entry.res} flip`;
       cell.textContent = `${entry.res} ${entry.us}-${entry.them}${entry.ot ? ' OT' : ''}`;
-      const row = cell.closest('.srow');
-      row.dataset.act = 'game';
-      row.dataset.i = L().log.length - 1;
-      $$('.srow.next', el).forEach((x) => x.classList.remove('next'));
-      const nx = $('#res' + (i + 1), el);
-      if (nx) nx.closest('.srow').classList.add('next');
-      if (row.scrollIntoView) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      $('#srow' + i, el).classList.remove('next');
+      const nx = $('#srow' + (i + 1), el);
+      if (nx) {
+        nx.classList.add('next');
+        // only matters on very short screens, where the rows can't all fit
+        const r = nx.getBoundingClientRect();
+        if (r.bottom > window.innerHeight) window.scrollBy(0, r.bottom - window.innerHeight + 8);
+      }
       entry.res === 'W' ? sfx.score() : sfx.bad();
       buzz(6);
-      const r = record(L(), 0);
-      $('#rec', el).textContent = recStr(r);
-      if (btn) btn.textContent = `Simulating… week ${i + 1}`;
+      $('#rec', el).textContent = recStr(record(L(), 0));
+      $('#simprog', el).style.width = `${((i + 1) / total) * 100}%`;
     }
-    await sleep(260);
+    await sleep(280);
   }
-  simming = false;
   if (!el) return;
+  $('#simmeta', el).textContent = 'Regular season complete';
+  await sleep(650);
+  if (!el) return;
+  simming = false;
+  lockScroll(false);
   draw();
   playoffPicture();
 }

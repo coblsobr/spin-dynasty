@@ -158,6 +158,9 @@ function recordUserGame(league, game, res, extra) {
     them,
     ot: res.ot,
     res: us > them ? 'W' : us < them ? 'L' : 'T',
+    // biggest lead you held / biggest deficit you faced
+    up: res.maxLead ? res.maxLead[uHome ? 0 : 1] : undefined,
+    down: res.maxLead ? res.maxLead[uHome ? 1 : 0] : undefined,
     pog,
     box: Object.fromEntries(GROUPS.filter((g) => game.home.id === 0 ? game.home.lineup[g] : game.away.lineup[g]).map((g) => {
       const p = (uHome ? game.home : game.away).lineup[g];

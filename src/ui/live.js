@@ -3,6 +3,8 @@ import { go, actions, modal, teamBadge, stamp, $, $$, icon, decHtml } from './co
 import { store } from '../store.js';
 import { GROUPS } from '../db.js';
 import { userGameThisWeek, playWeek, ROUND_NAMES } from '../sim/league.js';
+import { scanGames } from '../achievements.js';
+import { announce } from './achievements.js';
 import { simulateGame, statLine } from '../sim/engine.js';
 import { esc, accent, onColor } from '../util.js';
 import { sfx, buzz, confetti, keepAwake } from '../fx.js';
@@ -208,8 +210,10 @@ function finish(skipped) {
   // apply the result to the league
   const lg = L();
   const entry = playWeek(lg, st.res);
+  const got = scanGames(lg);
   delete store.run.pending;
   store.saveRun();
+  if (got.length) setTimeout(() => announce(got), skipped ? 1500 : 2100);
   st.entry = entry;
   const r = entry ? entry.res : 'T';
   setTimeout(() => {

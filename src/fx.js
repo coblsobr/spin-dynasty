@@ -70,6 +70,7 @@ export const sfx = {
   },
   score() { [659, 880].forEach((f, i) => tone({ f, type: 'triangle', dur: 0.14, vol: 0.08, delay: i * 0.07 })); },
   bad() { [330, 247].forEach((f, i) => tone({ f, type: 'sawtooth', dur: 0.16, vol: 0.05, delay: i * 0.1 })); },
+  ach() { [1047, 1319, 1568].forEach((f, i) => tone({ f, type: 'triangle', dur: 0.12, vol: 0.07, delay: i * 0.06 })); },
   whistle() { tone({ f: 2400, f2: 2300, type: 'sine', dur: 0.35, vol: 0.05 }); },
   win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone({ f, type: 'triangle', dur: 0.22, vol: 0.1, delay: i * 0.09 })); },
   lose() { [392, 349, 311, 262].forEach((f, i) => tone({ f, type: 'triangle', dur: 0.25, vol: 0.08, delay: i * 0.14 })); },
@@ -79,7 +80,7 @@ export function buzz(ms = 12) {
   if (!store.settings.haptics) return;
   try {
     if (window.AndroidBridge && window.AndroidBridge.vibrate) window.AndroidBridge.vibrate(ms);
-    else if (navigator.vibrate) navigator.vibrate(ms);
+    else if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ms);
   } catch (e) { /* ignore */ }
 }
 

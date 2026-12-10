@@ -4,7 +4,11 @@ import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { GROUPS, GROUP_NAME, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade } from '../db.js';
 import { lineupOvr } from '../sim/ratings.js';
-import { strengthLabel } from '../sim/league.js';
+import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME } from '../sim/league.js';
+import { randomTeam } from '../sim/identity.js';
+import { defaultLevel } from './levels.js';
+import { scanDraft } from '../achievements.js';
+import { announce } from './achievements.js';
 import { esc, pick, uid, sleep, onColor } from '../util.js';
 
 const ITEM = 64;
@@ -12,13 +16,14 @@ let el = null;
 let busy = false;
 let selected = null;
 
-function newRun() {
+function newRun(level) {
   store.meta.runs = (store.meta.runs || 0) + 1;
   store.saveMeta();
   store.run = {
     id: uid(),
     n: store.meta.runs,
     phase: 'draft',
+    level,
     created: Date.now(),
     draft: {
       slots: Object.fromEntries(GROUPS.map((g) => [g, null])), respins: 1, seen: [], current: null, rolls: 0,
@@ -68,13 +73,14 @@ export function render(root, params = {}) {
   el = root;
   busy = false;
   selected = null;
-  if (params.fresh || !store.run || store.run.phase !== 'draft') newRun();
+  if (params.fresh || !store.run || store.run.phase !== 'draft') newRun(params.level || defaultLevel());
+  if (!store.run.level) { store.run.level = defaultLevel(); store.saveRun(); }
   const d = D();
   const filled = GROUPS.length - openGroups().length;
   el.innerHTML = `
     <div class="topbar">
       <button class="iconbtn" data-act="home" aria-label="Home">${icon('back')}</button>
-      <div class="grow"><div class="title">The Draft</div></div>
+      <div class="grow"><div class="title">The Draft <span class="lvl-tag">${DIFFICULTY_NAME[store.run.level]}</span></div></div>
       <div class="sub" id="pickno">Pick ${Math.min(GROUPS.length, filled + 1)} / ${GROUPS.length}</div>
     </div>
     <div class="tracker" id="tracker" data-act="roster">
@@ -501,25 +507,44 @@ function rosterSheet() {
   sheet(`<h3 class="m-title">Your roster</h3><div class="mt">${rows}</div>`);
 }
 
+/** Your team gets a random name and colours, and the season is set up right away. */
+export function startSeason(run) {
+  const last = store.history.length ? store.history[store.history.length - 1].team.name : null;
+  run.team = randomTeam(last);
+  run.level ||= (run.teamDraft && run.teamDraft.level) || defaultLevel();
+  run.league = createLeague(makeUserTeam(run.team, run.draft.slots), { difficulty: run.level });
+  store.meta.level = run.level;
+  store.saveMeta();
+  run.phase = 'season';
+  delete run.teamDraft;
+  store.saveRun();
+}
+
 async function draftComplete() {
   const d = D();
+  const run = store.run;
   const ovr = lineupOvr(d.slots);
-  store.run.phase = 'name';
-  store.saveRun();
+  const got = scanDraft(run);
+  startSeason(run);
   await sleep(250);
   sfx.win();
   buzz(40);
   confetti();
+  const t = run.team;
   const m = modal(`
     <div class="center">
       <div class="display" style="font-size:16px;letter-spacing:.16em;color:var(--gold)">Draft complete</div>
       <div class="display" style="font-size:84px;line-height:1;margin:8px 0 2px">${ovr}</div>
       <div class="dim" style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px">Team overall · ${strengthLabel(ovr)}</div>
     </div>
+    <div class="newteam"><span class="tbadge lg" style="--c1:${t.c1};--c2:${t.c2};color:${onColor(t.c1)}"><span>${esc(t.abbr)}</span></span>
+      <div class="grow"><div class="nt-k">Your team</div><div class="nt-n">${esc(t.name)}</div><div class="nt-s">Season #${run.n} · ${DIFFICULTY_NAME[run.level]}</div></div></div>
     <div class="mt">${GROUPS.map((g) => playerRow(d.slots[g], `<span class="pos">${g}</span>`)).join('')}</div>
-    <button class="btn primary block mt" data-next>Name your team</button>`, { dismissable: false });
+    <button class="btn primary block mt shine" data-next>Kick off the season</button>`, { dismissable: false });
   m.el.querySelector('[data-next]').addEventListener('click', () => {
     m.close(true);
-    go('teamname');
+    sfx.whistle();
+    go('season');
   });
+  setTimeout(() => announce(got), 900);
 }

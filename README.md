@@ -41,18 +41,25 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 
 ## How it plays
 
+- **Difficulty first**: every new draft starts by choosing a level (locked levels show a padlock).
 - **Draft**: tap **Spin**. The city reel lands, then the decade reel. Recent decades come up more often
   (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
   The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
   in shuffled order, sized to fit the screen (special teams lists kickers only). Ratings are hidden: tap a player
   and use one of your three **scouts** to reveal his rating and all-time rank at his position (e.g. "#24 of 519
   QBs"), or draft on instinct. Every player you draft is revealed with his rank. You get one re-spin per draft.
-- **Name your team**, pick colors and a difficulty, start the season.
+- **Your team** gets a new random name and colors every season, shown on the draft-complete card; kick off from there.
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
+  **Sim to playoffs** turns the screen into just your 17 games, sized to fit, filling in week by week (no buttons,
+  no scrolling) until the playoff picture appears.
 - **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
   (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 17% of the time on Rookie, 2.5% on Pro and
   under 1% on Legend and G.O.A.T. (a perfect draft: about 42% on Rookie, 13% on Pro, 3% on Legend, 1% on G.O.A.T.).
 - **Playoffs**: 7 seeds per conference, byes for the 1 seeds, a neutral-site championship game.
+- **Achievements**: 38 of them, from single games (21-point comeback, overtime win, tie, shutout, Mercy Rule),
+  big individual days, whole seasons (perfect season, 0-17, a title on each level, Cinderella) and drafts. Each counts
+  how many times you've earned it; a banner drops in when you do. Seasons finished before achievements existed are
+  credited where the saved record allows (comebacks and box-score feats can't be read back).
 - **Recap**: MVP, Offensive/Defensive Player of the Year, title-game MVP, All-Pro team. Champions go into the
   **Hall of Fame**; every season is in **History**; **Records** tracks all-time bests.
 
@@ -63,7 +70,10 @@ src/                 game source (vanilla JS modules)
   sim/engine.js      play-by-play game simulation + box scores
   sim/league.js      schedule, standings, playoffs, awards, leaders
   sim/ratings.js     team ratings from a lineup
-  ui/*.js            screens: home, draft, teamname, season, live, recap, history, settings
+  sim/summary.js     the saved record of a finished season
+  sim/identity.js    random team names and colors
+  achievements.js    achievement list, checks and counts
+  ui/*.js            screens: home, levels (difficulty picker), draft, season, live, recap, achievements, history, settings
   hosting.js         web-app install, service worker registration, self-update, Android shell handshake
 web/                 what ships (index.html, css/, js/app.js bundle, js/data.js player database, manifest, icons, sw.js)
 android/             Android project (MainActivity loads the live site in a WebView, falls back to bundled web/)
@@ -76,6 +86,7 @@ tools/
   build_data.py      builds web/js/data.js from nflverse rosters/draft data + tools/curated ratings
   curated/           hand-set player ratings per franchise (FR|DECADE|GROUP|Name|RATING|SUB)
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
+  ach_test.mjs       how often each achievement is earned (node tools/ach_test.mjs 300 rookie random)
   stint_test.mjs     same lineup, one player swapped between two stints: shows how much a player's era matters
   seed_history.mjs   simulates past seasons (fills Hall of Fame / Record Book for screenshots)
   icon/              icon source (icon.svg) and renderer (Android launcher + web/icons)

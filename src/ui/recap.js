@@ -2,64 +2,21 @@
 import { go, actions, teamBadge, ovrBadge, rankChip, $, icon } from './core.js';
 import { store } from '../store.js';
 import { GROUPS, teamInfo, yearsLabel } from '../db.js';
-import { record, userFinish, userSeed, computeAwards, ROUND_NAMES, DIFFICULTY_NAME } from '../sim/league.js';
+import { ROUND_NAMES, DIFFICULTY_NAME } from '../sim/league.js';
+import { buildSummary } from '../sim/summary.js';
+export { buildSummary };
 import { statLine } from '../sim/engine.js';
 import { esc, accent } from '../util.js';
 import { sfx, buzz, confetti } from '../fx.js';
-
-function pack(a, lg) {
-  if (!a) return null;
-  const t = lg.teams[a.team];
-  return {
-    id: a.id, name: a.name, g: a.g, mine: a.team === 0, line: statLine(a, a.s),
-    team: t.user ? t.name : `${t.dec}s ${t.name}`, abbr: t.abbr, c1: t.c1, c2: t.c2,
-  };
-}
-
-/** Build the permanent record of a finished season. */
-export function buildSummary(run) {
-  const lg = run.league;
-  const me = lg.teams[0];
-  const r = record(lg, 0);
-  const f = userFinish(lg);
-  const aw = computeAwards(lg);
-  const games = lg.log.map((e) => {
-    const o = lg.teams[e.opp];
-    return { wk: e.wk, round: e.round, opp: { name: o.name, dec: o.dec, abbr: o.abbr, c1: o.c1, c2: o.c2 }, home: e.home, us: e.us, them: e.them, ot: e.ot, res: e.res, pog: e.pog ? { name: e.pog.name, mine: e.pog.team === 0 } : null };
-  });
-  const playoffWins = lg.log.filter((e) => e.round !== undefined && e.res === 'W').length;
-  const perfect = f.code === 'champion' && r.l === 0 && r.t === 0;
-  const champT = lg.playoffs && lg.teams[lg.playoffs.champion];
-  return {
-    id: run.id,
-    n: run.n,
-    date: Date.now(),
-    difficulty: lg.difficulty,
-    team: { ...run.team },
-    ovr: me.r.ovr, off: me.r.off, def: me.r.def, st: me.r.st,
-    conf: me.conf,
-    roster: GROUPS.map((g) => {
-      const p = me.lineup[g];
-      return { id: p.id, pid: p.pid, name: p.name, g, sub: p.sub, ovr: p.ovr, from: p.from, y0: p.y0, y1: p.y1 };
-    }),
-    rec: { w: r.w, l: r.l, t: r.t },
-    pf: r.pf, pa: r.pa,
-    seed: userSeed(lg),
-    finish: f.code, finishText: f.text,
-    playoffWins,
-    perfect,
-    games,
-    stats: Object.fromEntries(GROUPS.map((g) => [me.lineup[g].id, lg.stats[me.lineup[g].id] || null])),
-    pstats: Object.fromEntries(GROUPS.map((g) => [me.lineup[g].id, (lg.pstats && lg.pstats[me.lineup[g].id]) || null])),
-    awards: { mvp: pack(aw.mvp, lg), opoy: pack(aw.opoy, lg), dpoy: pack(aw.dpoy, lg), finalMvp: pack(aw.finalMvp, lg) },
-    allPro: GROUPS.filter((g) => aw.allPro[g] && aw.allPro[g].team === 0),
-    champion: champT ? { name: champT.user ? champT.name : `${champT.dec}s ${champT.name}`, mine: champT.user } : null,
-  };
-}
+import { chooseLevel } from './levels.js';
+import { seasonAch, scanGames, grant } from '../achievements.js';
+import { announce } from './achievements.js';
 
 function commit(run) {
-  if (run.saved) return store.history.find((s) => s.id === run.id);
+  if (run.saved) return { s: store.history.find((x) => x.id === run.id), got: [] };
+  const got = scanGames(run.league);
   const s = buildSummary(run);
+  got.push(...grant(seasonAch(s)));
   store.history.push(s);
   store.saveHistory();
   const m = store.meta;
@@ -73,21 +30,26 @@ function commit(run) {
   run.saved = true;
   run.phase = 'recap';
   store.saveRun();
-  return s;
+  return { s, got };
 }
 
 export function render(el) {
   const run = store.run;
   if (!run || !run.league || run.league.phase !== 'done') return go(run ? 'season' : 'home');
   const first = !run.saved;
-  const s = commit(run);
+  const { s, got } = commit(run);
   el.innerHTML = `
     <div class="topbar"><button class="iconbtn" data-act="home">${icon('back')}</button><div class="title">Season #${s.n} recap</div></div>
     <div class="content">${seasonHtml(s)}</div>
     <div class="dock show"><button class="btn primary shine" data-act="again">Draft again</button></div>`;
   actions(el, {
     home: () => go('home'),
-    again: () => { store.clearRun(); go('draft', { fresh: true }); },
+    again: async () => {
+      const level = await chooseLevel();
+      if (!level) return;
+      store.clearRun();
+      go('draft', { fresh: true, level });
+    },
     hof: () => go('hof'),
   });
   if (first) {
@@ -97,6 +59,7 @@ export function render(el) {
       confetti(undefined, 5000);
       setTimeout(() => confetti(['#f2b530', '#fbf6ea', '#17150f', s.team.c1]), 1400);
     } else sfx.whistle();
+    setTimeout(() => announce(got), 1200);
   }
 }
 

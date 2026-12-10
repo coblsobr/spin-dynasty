@@ -38,6 +38,7 @@ export function simulateGame(home, away, opts = {}) {
 
   const events = [];
   const score = [0, 0];
+  const maxLead = [0, 0]; // biggest lead each side held (for comebacks and collapses)
   const qScore = [[0, 0, 0, 0], [0, 0, 0, 0]];
   const ps = {};
   const ts = [{}, {}];
@@ -90,6 +91,7 @@ export function simulateGame(home, away, opts = {}) {
 
   function addScore(ti, pts) {
     score[ti] += pts;
+    maxLead[ti] = Math.max(maxLead[ti], score[ti] - score[1 - ti]);
     const qi = Math.min(q, 4) - 1;
     qScore[ti][qi] += pts;
   }
@@ -588,6 +590,7 @@ export function simulateGame(home, away, opts = {}) {
   return {
     score: [score[0], score[1]],
     qScore,
+    maxLead,
     ot,
     events,
     box: { players: ps, teams: ts },
