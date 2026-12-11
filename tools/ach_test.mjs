@@ -25,7 +25,7 @@ function draft() {
 const c = {}; let games = 0;
 for (let i = 0; i < N; i++) {
   const lineup = draft();
-  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0)) c[id] = (c[id] || 0) + 1;
+  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0, 3)) c[id] = (c[id] || 0) + 1;
   const run = { id: 'x' + i, n: i, team: { name: 'Test', abbr: 'TST', c1: '#ff0', c2: '#000' } };
   const lg = createLeague(makeUserTeam(run.team, lineup), { difficulty: diff });
   run.league = lg;

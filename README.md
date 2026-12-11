@@ -55,8 +55,9 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   (2020s, 2010s, 2000s 20% each; 1990s, 1980s 15%; 1970s 10%); the league's other teams are drawn the same way.
   The reels shrink to a bar and a single table lists the top three players for every position you haven't filled,
   in shuffled order, sized to fit the screen (the kicker spot is shown as K). Ratings are hidden: tap a player
-  and use one of your three **scouts** to reveal his rating and all-time rank at his position (e.g. "#24 of 519
-  QBs"), or draft on instinct. Every player you draft is revealed with his rank. You get one re-spin per draft.
+  and use a **scout** to reveal his rating and all-time rank at his position (e.g. "#24 of 519
+  QBs"), or draft on instinct. Every player you draft is revealed with his rank. Scouts and **re-spins** depend on
+  the level: 3 of each on Rookie, 2 on Pro, 1 on Legend, none on G.O.A.T.
   A card's rank counts every player rated above that card, the player's own better years included, and the best
   player at every position is a 99, so only a 99 reads #1.
 - **Your team** plays as your home city, in its colors, shown on the draft-complete card; kick off from there.
@@ -67,8 +68,11 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   **Sim to playoffs** turns the screen into just your 17 games, sized to fit, filling in week by week (no buttons,
   no scrolling) until the playoff picture appears.
 - **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
-  (**Pro**, **Legend**, **G.O.A.T.**). A typical draft wins the title about 15% of the time on Rookie, 3% on Pro and
-  under 1% on Legend and G.O.A.T. (a perfect draft: about 50% on Rookie, 17% on Pro, 6% on Legend, under 1% on G.O.A.T.).
+  (**Pro**, **Legend**, **G.O.A.T.**). Rookie opponents play 2 points below their ratings, Pro opponents at their
+  ratings, Legend +2.5, G.O.A.T. +4.5, and each level up takes away a scout and a re-spin. A typical draft (a team
+  rated about 90) makes the playoffs 87% of the time on Rookie, 68% on Pro, 40% on Legend, 19% on G.O.A.T., and wins
+  the title about 17%, 5%, 1% and under 1% of the time. A perfect draft (every rating known) wins about 54%, 35%, 11%
+  and 2.5%.
 - **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
   by about the same amount, defensive or not (10 rating points at a defensive spot are worth 2 to 3 points a game, as
   at RB, WR or OL; the tight end and kicker a little less). The team overall weighs the spots the same way.

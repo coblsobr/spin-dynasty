@@ -2,7 +2,7 @@
 // Every build gets its own cache holding the whole game, so the game always runs from one consistent
 // build and works offline. When a new build is deployed the browser finds this file changed, installs
 // the new build in the background, and the page reloads into it at the next calm moment (see src/hosting.js).
-const BUILD = 'd39c98a77b';
+const BUILD = 'c2e9d6a2bb';
 const CACHE = 'sd-' + BUILD;
 const FILES = [
   './',

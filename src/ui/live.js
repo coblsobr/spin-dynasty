@@ -2,7 +2,7 @@
 import { go, actions, modal, teamBadge, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
 import { posLabel, rosterOf } from '../db.js';
-import { userGameThisWeek, playWeek, ROUND_NAMES } from '../sim/league.js';
+import { userGameThisWeek, playWeek, syncDifficulty, ROUND_NAMES } from '../sim/league.js';
 import { scanGames } from '../achievements.js';
 import { announce } from './achievements.js';
 import { simulateGame, statLine } from '../sim/engine.js';
@@ -23,6 +23,7 @@ export function render(root) {
   el = root;
   const run = store.run;
   const lg = run && run.league;
+  if (lg && syncDifficulty(lg)) store.saveRun();
   const g = lg && userGameThisWeek(lg);
   if (!g) return go('season');
   keepAwake(true);

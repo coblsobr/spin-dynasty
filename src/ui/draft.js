@@ -4,7 +4,7 @@ import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { GROUPS, GROUP_NAME, SLOTS, slotGroup, splitGroup, TEAM_KEYS, teamInfo, playersFor, yearsLabel, rankOf, spinKey, spinDecade, posLabel } from '../db.js';
 import { lineupOvr } from '../sim/ratings.js';
-import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME, DIV_OF } from '../sim/league.js';
+import { strengthLabel, createLeague, makeUserTeam, DIFFICULTY_NAME, DIV_OF, LEVEL_AIDS } from '../sim/league.js';
 import { defaultLevel } from './levels.js';
 import { homeCity, cityInfo, chooseCity } from './city.js';
 import { scanDraft } from '../achievements.js';
@@ -17,6 +17,7 @@ let busy = false;
 let selected = null;
 
 function newRun(level) {
+  const aids = LEVEL_AIDS[level] ?? 1;
   store.meta.runs = (store.meta.runs || 0) + 1;
   store.saveMeta();
   store.run = {
@@ -27,9 +28,10 @@ function newRun(level) {
     city: homeCity(),
     created: Date.now(),
     draft: {
-      slots: Object.fromEntries(SLOTS.map((s) => [s, null])), respins: 1, seen: [], current: null, rolls: 0,
-      // Ratings stay hidden until a player is scouted or drafted. Three scouts and one re-spin per draft.
-      scouts: 3, scouted: [],
+      slots: Object.fromEntries(SLOTS.map((s) => [s, null])), respins: aids, seen: [], current: null, rolls: 0,
+      // Ratings stay hidden until a player is scouted or drafted. Scouts and re-spins depend on the level:
+      // 3 of each on Rookie, one fewer per level up, none on G.O.A.T.
+      scouts: aids, scoutsMax: aids, scouted: [],
     },
   };
   store.saveRun();
@@ -375,7 +377,7 @@ function revealIn(b, p) {
 function updateScouts() {
   const e = $('#scouts', el);
   if (!e) return;
-  e.innerHTML = isOpen() ? '' : `${icon('scout')} <b>${D().scouts}</b> scout${D().scouts === 1 ? '' : 's'}`;
+  e.innerHTML = isOpen() ? '' : D().scoutsMax === 0 ? `${icon('scout')} No scouts` : `${icon('scout')} <b>${D().scouts}</b> scout${D().scouts === 1 ? '' : 's'}`;
 }
 
 function updateDock() {
@@ -383,7 +385,7 @@ function updateDock() {
   const { p } = selected;
   const sb = $('#scoutbtn', el);
   const canScout = !revealed(p);
-  sb.classList.toggle('hidden', !canScout);
+  sb.classList.toggle('hidden', !canScout || D().scoutsMax === 0);
   sb.disabled = D().scouts <= 0;
   sb.innerHTML = `${icon('scout')} Scout <small>${D().scouts} left</small>`;
   $('#draftbtn', el).innerHTML = `Draft ${esc(p.name)} <small>${posLabel(p.g)}${revealed(p) ? ` · ${p.ovr}` : ''}</small>`;

@@ -2,7 +2,7 @@
 import { go, actions, modal, sheet, toast, teamBadge, ovrBadge, rankChip, countTo, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
 import { GROUPS, GROUP_NAME, teamInfo, posLabel, rosterOf } from '../db.js';
-import { playWeek, standings, record, userGameThisWeek, userHasBye, userAlive, userSeed, userFinish, leaders, ROUND_NAMES, seedOrder, confName, divName, DIV_NAMES } from '../sim/league.js';
+import { playWeek, syncDifficulty, standings, record, userGameThisWeek, userHasBye, userAlive, userSeed, userFinish, leaders, ROUND_NAMES, seedOrder, confName, divName, DIV_NAMES } from '../sim/league.js';
 import { statLine } from '../sim/engine.js';
 import { esc, sleep, accent, ord } from '../util.js';
 import { sfx, buzz, confetti } from '../fx.js';
@@ -30,6 +30,7 @@ export function render(root, params = {}) {
   const run = store.run;
   if (!run || !run.league) return go('home');
   if (run.phase === 'recap') return go('recap');
+  if (syncDifficulty(L())) store.saveRun();
   if (L().phase === 'playoffs' && tab === 'schedule' && params.intro !== true) tab = 'bracket';
   actions(el, {
     home: () => !simming && go('home'),

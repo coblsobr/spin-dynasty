@@ -2,7 +2,7 @@
 // otherwise changed from Settings.
 import { sheet, toast, icon } from './core.js';
 import { store } from '../store.js';
-import { DIFFICULTY_NAME, LEVELS, unlockedLevels } from '../sim/league.js';
+import { DIFFICULTY_NAME, LEVELS, LEVEL_AIDS, unlockedLevels } from '../sim/league.js';
 import { sfx, buzz } from '../fx.js';
 import { chooseCity, homeCity, cityInfo, cityBadge } from './city.js';
 import { esc } from '../util.js';
@@ -13,6 +13,8 @@ export const LEVEL_NOTE = {
   legend: 'Opponents boosted',
   goat: 'Opponents at their all-time peak',
 };
+/** "3 scouts · 3 re-spins" for a level. */
+export const aidsNote = (v) => { const n = LEVEL_AIDS[v]; return n ? `${n} scout${n === 1 ? '' : 's'} · ${n} re-spin${n === 1 ? '' : 's'}` : 'No scouts or re-spins'; };
 
 /** The level to use when none was chosen (old saves): the last one played, if it's still open. */
 export function defaultLevel() {
@@ -61,7 +63,7 @@ function levelSheet({ fresh = null, city = true } = {}) {
         const ok = open.includes(v);
         return `<button class="lvrow ${ok ? '' : 'locked'} ${v === last ? 'last' : ''}" data-v="${v}">
           <span class="lv-ic lv-${v}">${icon(ok ? (v === 'goat' ? 'crown' : 'trophy') : 'lock')}</span>
-          <div class="grow"><b>${DIFFICULTY_NAME[v]}</b><span>${ok ? LEVEL_NOTE[v] : `Win a title on ${DIFFICULTY_NAME[LEVELS[i - 1]]} to unlock`}</span></div>
+          <div class="grow"><b>${DIFFICULTY_NAME[v]}</b><span>${ok ? LEVEL_NOTE[v] : `Win a title on ${DIFFICULTY_NAME[LEVELS[i - 1]]} to unlock`}</span><span class="lv-aids">${aidsNote(v)}</span></div>
           ${v === fresh ? '<span class="pill gold">New</span>' : v === last && ok ? `<span class="pill">${store.meta.levelSeen ? 'Current' : 'Last played'}</span>` : ''}
         </button>`;
       }).join('')}</div>`, { onClose: () => { if (!done) { done = true; resolve(null); } } });

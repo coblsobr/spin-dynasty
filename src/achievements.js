@@ -121,8 +121,11 @@ export function seasonAch(s) {
   return out;
 }
 
-/** Achievements from a completed draft: `slots` is the roster by spot, `scoutsLeft` how many scouts went unused. */
-export function draftAch(slots, scoutsLeft) {
+/**
+ * Achievements from a completed draft: `slots` is the roster by spot, `scoutsLeft` how many scouts went unused out of
+ * the `scoutsGiven` the level gave (a level with none can't earn Blind Faith).
+ */
+export function draftAch(slots, scoutsLeft, scoutsGiven = 3) {
   const out = [];
   const ps = Object.values(slots).filter(Boolean);
   if (SLOTS.some((s) => !slots[s])) return out;
@@ -133,7 +136,7 @@ export function draftAch(slots, scoutsLeft) {
   const fr = {};
   for (const p of ps) { const f = String(p.from).slice(0, -4); fr[f] = (fr[f] || 0) + 1; }
   if (Object.values(fr).some((n) => n >= 3)) out.push('hometown');
-  if (scoutsLeft !== undefined && scoutsLeft >= 3) out.push('blind');
+  if (scoutsLeft !== undefined && scoutsGiven > 0 && scoutsLeft >= scoutsGiven) out.push('blind');
   return out;
 }
 
@@ -184,7 +187,7 @@ export function scanDraft(run) {
   if (!run || run.achDraft || !run.draft) return [];
   run.achDraft = true;
   const d = run.draft;
-  return grant(draftAch(d.slots, d.scouts));
+  return grant(draftAch(d.slots, d.scouts, d.scoutsMax ?? 3));
 }
 
 /** One-time credit for seasons finished before achievements existed. */

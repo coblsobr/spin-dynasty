@@ -4,10 +4,12 @@ import { teamRatings } from './ratings.js';
 import { simulateGame, blankStats, STAT_FIELDS, impact } from './engine.js';
 import { shuffle, pick, clamp } from '../util.js';
 
-// Boost to every computer team's ratings. Rookie is the way in (a sensible draft wins a title ~15% of the time);
-// each title unlocks the next level, and they get steep: on G.O.A.T. even a perfect draft wins ~1% of the time.
-export const DIFFICULTY = { rookie: -2, pro: 1.8, legend: 3.8, goat: 6.3 };
+// Boost to every computer team's ratings. Rookie is the way in; Pro is the league as it is (opponents at full
+// strength); each title unlocks the next level. Each level up also takes away one scout and one re-spin.
+export const DIFFICULTY = { rookie: -2, pro: 0, legend: 2.5, goat: 4.5 };
 export const LEVELS = ['rookie', 'pro', 'legend', 'goat'];
+/** Scouts and re-spins per draft (the same number of each): 3 on Rookie down to none on G.O.A.T. */
+export const LEVEL_AIDS = { rookie: 3, pro: 2, legend: 1, goat: 0 };
 
 /** Levels you may play: Rookie, plus one more for each level you've won a title on (old saves count as Pro). */
 export function unlockedLevels(history) {
@@ -215,7 +217,20 @@ export function createLeague(userTeam, settings) {
     phase: 'regular',
     playoffs: null,
     difficulty: settings.difficulty,
+    adj,
   };
+}
+
+/**
+ * A season started before its level's strength changed plays its remaining games at the level's current strength
+ * (opponents' ratings are worked out once, when the season starts). True if anything changed.
+ */
+export function syncDifficulty(league) {
+  const adj = DIFFICULTY[league.difficulty] ?? 0;
+  if (league.adj === adj) return false;
+  for (const t of league.teams) if (!t.user) t.r = teamRatings(t.lineup, adj);
+  league.adj = adj;
+  return true;
 }
 
 function addStats(league, box, playoff) {
