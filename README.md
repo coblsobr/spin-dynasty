@@ -5,7 +5,7 @@ top three real players at an open position from that team-era, and fill eleven s
 offensive line), five on defense (DE, DT, LB, CB, S) and a kicker. Every player is rated for his years with that team, so a star's late-career
 stop rates far below his prime (Aaron Rodgers: 98 on the 2010s Packers, 80 on the 2025 Steelers). Teams are shown by city and their era colors only (1990s New York in blue and red vs 1990s New York in green
 and white). Your team then plays a 17-game season against 31 historic team-decades, followed by a 14-team playoff. Watch any game
-live as a ~30-second highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
+live as a one-minute highlight feed, or simulate it. Stats, awards, Hall of Fame teams and a record book are kept on
 the device.
 
 ## Install on a phone

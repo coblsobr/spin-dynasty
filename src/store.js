@@ -44,9 +44,17 @@ syncWithApp();
 const DEFAULT_SETTINGS = {
   sound: true,
   haptics: true,
-  speed: 30, // seconds per live game
+  speed: 60, // seconds per live game
   dark: false,
 };
+
+// Live games used to run 15/30/45 seconds. They now run twice as long, so a
+// speed saved by an older version is doubled once (speedV marks it as done).
+function loadSettings() {
+  const s = load(K.settings, {});
+  if (s.speed && !s.speedV) s.speed *= 2;
+  return { ...DEFAULT_SETTINGS, ...s, speedV: 2 };
+}
 
 function load(key, fallback) {
   try {
@@ -75,7 +83,7 @@ function save(key, v) {
 }
 
 export const store = {
-  settings: { ...DEFAULT_SETTINGS, ...load(K.settings, {}) },
+  settings: loadSettings(),
   run: load(K.run, null),
   history: load(K.history, []),
   meta: load(K.meta, { runs: 0, drafted: {}, rings: {}, names: {} }),

@@ -403,11 +403,11 @@ async function simToPlayoffs() {
       $('#rec', el).textContent = recStr(record(L(), 0));
       $('#simprog', el).style.width = `${((i + 1) / total) * 100}%`;
     }
-    await sleep(280);
+    await sleep(350);
   }
   if (!el) return;
   $('#simmeta', el).textContent = 'Regular season complete';
-  await sleep(650);
+  await sleep(810);
   if (!el) return;
   simming = false;
   lockScroll(false);

@@ -7,7 +7,7 @@ import { DIFFICULTY_NAME } from '../sim/league.js';
 import { defaultLevel, changeLevel, LEVEL_NOTE, aidsNote } from './levels.js';
 import { esc } from '../util.js';
 
-const SPEED = [[45, 'Slow'], [30, 'Normal'], [15, 'Fast']];
+const SPEED = [[90, 'Slow'], [60, 'Normal'], [30, 'Fast']];
 
 export function render(el) {
   const s = store.settings;
@@ -19,7 +19,7 @@ export function render(el) {
       <div class="set-row"><div class="sl"><b>Sound effects</b><span>Reel ticks, touchdowns, crowd moments</span></div>${tog('sound')}</div>
       <div class="set-row"><div class="sl"><b>Haptics</b><span>Vibrate when the reels lock</span></div>${tog('haptics')}</div>
       <div class="set-row"><div class="sl"><b>Dark mode</b><span>Dark backgrounds, easier on the eyes at night</span></div>${tog('dark')}</div>
-      <div class="set-row"><div class="sl"><b>Live game speed</b><span>Slow 45s · Normal 30s · Fast 15s</span></div>
+      <div class="set-row"><div class="sl"><b>Live game speed</b><span>Slow 90s · Normal 60s · Fast 30s</span></div>
         <div class="seg">${SPEED.map(([v, l]) => `<button data-act="speed" data-v="${v}" class="${s.speed === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="section-title">Your team</div>
       ${(() => { const c = cityInfo(homeCity()); return `<button class="set-row set-link" data-act="city"><div class="sl"><b>Home city</b><span>${c ? `${esc(c.city)} · ${esc(c.divName)}` : 'Not chosen yet'}</span></div>${c ? cityBadge(c) : ''}</button>`; })()}

@@ -1,4 +1,4 @@
-// Live game: the whole game is simulated up front, then played back as highlights in ~30 seconds.
+// Live game: the whole game is simulated up front, then played back as highlights in about a minute.
 import { go, actions, modal, teamBadge, stamp, $, $$, icon, decHtml } from './core.js';
 import { store } from '../store.js';
 import { posLabel, rosterOf } from '../db.js';
@@ -69,7 +69,7 @@ export function render(root) {
     res, g, H, A, userSide, lg,
     i: 0, gameT: 0, mul: 1, last: performance.now(), done: false, applied: false,
     total: Math.max(res.length, 3600),
-    perSec: 3600 / (store.settings.speed || 30), // game seconds per real second
+    perSec: 3600 / (store.settings.speed || 60), // game seconds per real second
     prevEv: res.events[0], score: [0, 0],
   };
   actions(el, {
