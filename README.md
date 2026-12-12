@@ -80,8 +80,10 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   | Knows nearly every rating (92-93) | 100 / 79%| 100 / 69%| 100 / 51%| 96 / 29% |
   | Perfect draft (93, dev mode)      | 100 / 82%| 100 / 70%| 100 / 56%| 98 / 37% |
 
-- **Dev mode** (Settings, Developer) is for testing: every player's rating and rank show in the draft without
-  scouting, and every difficulty can be picked without unlocking it. A draft made with it on can't earn Blind Faith.
+- **Dev mode** is for testing and hidden: in Settings, tap Haptics 4 times and then Sound 4 times. That turns it on
+  and shows its switch under Developer; the same taps again turn it off and hide it. With it on, every player's rating
+  and rank show in the draft without scouting, and every difficulty can be picked without unlocking it. A draft made
+  with it on can't earn Blind Faith.
 - **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
   by about the same amount, defensive or not (10 rating points at a defensive spot are worth 2 to 3 points a game, as
   at RB, WR or OL; the tight end and kicker a little less). The team overall weighs the spots the same way.
