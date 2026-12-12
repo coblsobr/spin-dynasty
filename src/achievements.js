@@ -187,7 +187,8 @@ export function scanDraft(run) {
   if (!run || run.achDraft || !run.draft) return [];
   run.achDraft = true;
   const d = run.draft;
-  return grant(draftAch(d.slots, d.scouts, d.scoutsMax ?? 3));
+  // a dev-mode draft saw every rating, so it doesn't count as drafting blind
+  return grant(draftAch(d.slots, d.dev ? undefined : d.scouts, d.scoutsMax ?? 3));
 }
 
 /** One-time credit for seasons finished before achievements existed. */

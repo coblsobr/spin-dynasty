@@ -16,9 +16,12 @@ export const LEVEL_NOTE = {
 /** "3 scouts · 3 re-spins" for a level. */
 export const aidsNote = (v) => { const n = LEVEL_AIDS[v]; return n ? `${n} scout${n === 1 ? '' : 's'} · ${n} re-spin${n === 1 ? '' : 's'}` : 'No scouts or re-spins'; };
 
+/** Levels you can pick: the ones your titles have unlocked, or all of them in dev mode. */
+const openLevels = () => (store.settings.dev ? LEVELS : unlockedLevels(store.history));
+
 /** The level to use when none was chosen (old saves): the last one played, if it's still open. */
 export function defaultLevel() {
-  const open = unlockedLevels(store.history);
+  const open = openLevels();
   return open.includes(store.meta.level) ? store.meta.level : open[open.length - 1] || 'rookie';
 }
 
@@ -33,7 +36,7 @@ const topLevel = () => { const open = unlockedLevels(store.history); return open
 export async function chooseLevel() {
   if (!homeCity() && !(await chooseCity({ first: true }))) return null;
   const top = topLevel();
-  const chosen = !!store.meta.level && unlockedLevels(store.history).includes(store.meta.level);
+  const chosen = !!store.meta.level && openLevels().includes(store.meta.level);
   // Saves from before this rule have already chosen many times: start counting from today's top level.
   if (chosen && !store.meta.levelSeen) { store.meta.levelSeen = top; store.saveMeta(); }
   const fresh = LEVELS.indexOf(top) > LEVELS.indexOf(store.meta.levelSeen || 'rookie') ? top : null;
@@ -51,7 +54,7 @@ export const changeLevel = () => levelSheet({ city: false });
 
 function levelSheet({ fresh = null, city = true } = {}) {
   const c = cityInfo(homeCity());
-  const open = unlockedLevels(store.history);
+  const open = openLevels();
   const last = defaultLevel();
   return new Promise((resolve) => {
     let done = false;

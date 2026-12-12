@@ -46,6 +46,7 @@ const DEFAULT_SETTINGS = {
   haptics: true,
   speed: 60, // seconds per live game
   dark: false,
+  dev: false, // dev mode: every rating shown in the draft, every difficulty open
 };
 
 // Live games used to run 15/30/45 seconds. They now run twice as long, so a

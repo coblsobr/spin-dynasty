@@ -73,6 +73,8 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   rated about 90) makes the playoffs 87% of the time on Rookie, 68% on Pro, 40% on Legend, 19% on G.O.A.T., and wins
   the title about 17%, 5%, 1% and under 1% of the time. A perfect draft (every rating known) wins about 54%, 35%, 11%
   and 2.5%.
+- **Dev mode** (Settings, Developer) is for testing: every player's rating and rank show in the draft without
+  scouting, and every difficulty can be picked without unlocking it. A draft made with it on can't earn Blind Faith.
 - **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
   by about the same amount, defensive or not (10 rating points at a defensive spot are worth 2 to 3 points a game, as
   at RB, WR or OL; the tight end and kicker a little less). The team overall weighs the spots the same way.

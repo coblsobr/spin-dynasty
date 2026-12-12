@@ -24,6 +24,8 @@ export function render(el) {
       <div class="section-title">Your team</div>
       ${(() => { const c = cityInfo(homeCity()); return `<button class="set-row set-link" data-act="city"><div class="sl"><b>Home city</b><span>${c ? `${esc(c.city)} · ${esc(c.divName)}` : 'Not chosen yet'}</span></div>${c ? cityBadge(c) : ''}</button>`; })()}
       ${(() => { const v = defaultLevel(); return `<button class="set-row set-link" data-act="level"><div class="sl"><b>Difficulty</b><span>${esc(LEVEL_NOTE[v])} · ${aidsNote(v)}</span></div><span class="pill">${DIFFICULTY_NAME[v]}</span></button>`; })()}
+      <div class="section-title">Developer</div>
+      <div class="set-row"><div class="sl"><b>Dev mode</b><span>See every player's rating and rank in the draft, and play any difficulty without unlocking it</span></div>${tog('dev')}</div>
       <div class="section-title">Data</div>
       <button class="btn danger block sm" data-act="reset">Erase all history</button>
       <p class="tiny dim" style="margin-top:22px;line-height:1.5">Spin Dynasty is an unofficial fan game, not affiliated with or endorsed by the NFL or any team. Rosters are built from the open nflverse roster data (1970–2025); player ratings are the game's own estimates. All progress is stored only on this device.</p>
@@ -61,6 +63,10 @@ export function render(el) {
       store.saveSettings();
       if (k === 'dark') applyTheme();
       sfx.tap();
+      if (k === 'dev') {
+        toast(s.dev ? 'Dev mode on: all ratings shown, every level open' : 'Dev mode off');
+        go('settings'); // the difficulty row can change
+      }
     },
     speed: (b) => {
       s.speed = +b.dataset.v;

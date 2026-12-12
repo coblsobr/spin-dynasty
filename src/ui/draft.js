@@ -58,7 +58,7 @@ const filledCount = () => SLOTS.length - openSlots().length;
 const openLabel = () => openGroups().map((g) => { const n = openSlots().filter((s) => slotGroup(s) === g).length; return posLabel(g) + (n > 1 ? ` ×${n}` : ''); }).join(' · ');
 const usedPids = () => new Set(Object.values(D().slots).filter(Boolean).map((p) => p.pid));
 const isOpen = () => D().scouts === undefined || D().scouts < 0;
-const revealed = (p) => isOpen() || (D().scouted || []).includes(p.id);
+const revealed = (p) => isOpen() || store.settings.dev || (D().scouted || []).includes(p.id);
 
 // Cards are shown in a fixed shuffled order (not best first), so the layout doesn't give away hidden ratings.
 function mix(s) {
@@ -96,6 +96,7 @@ export function render(root, params = {}) {
   if (params.fresh || !store.run || store.run.phase !== 'draft') newRun(params.level || defaultLevel());
   if (!store.run.level) { store.run.level = defaultLevel(); store.saveRun(); }
   const d = D();
+  if (store.settings.dev && !d.dev) { d.dev = true; store.saveRun(); }
   const filled = filledCount();
   el.innerHTML = `
     <div class="topbar">
@@ -378,6 +379,7 @@ function updateScouts() {
   const e = $('#scouts', el);
   if (!e) return;
   e.innerHTML = isOpen() ? '' : D().scoutsMax === 0 ? `${icon('scout')} No scouts` : `${icon('scout')} <b>${D().scouts}</b> scout${D().scouts === 1 ? '' : 's'}`;
+  if (store.settings.dev) e.insertAdjacentHTML('beforeend', '<span class="lvl-tag dev">Dev</span>');
 }
 
 function updateDock() {
