@@ -8,10 +8,10 @@ import { chooseCity, homeCity, cityInfo, cityBadge } from './city.js';
 import { esc } from '../util.js';
 
 export const LEVEL_NOTE = {
-  rookie: 'Opponents play below their best',
-  pro: 'Opponents at full strength',
-  legend: 'Opponents boosted',
-  goat: 'Opponents at their all-time peak',
+  rookie: 'Opponents well below their best',
+  pro: 'Opponents below their best',
+  legend: 'Opponents a step below their best',
+  goat: 'Opponents at full strength',
 };
 /** "3 scouts · 3 re-spins" for a level. */
 export const aidsNote = (v) => { const n = LEVEL_AIDS[v]; return n ? `${n} scout${n === 1 ? '' : 's'} · ${n} re-spin${n === 1 ? '' : 's'}` : 'No scouts or re-spins'; };
