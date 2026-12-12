@@ -6,7 +6,7 @@ import { shuffle, pick, clamp } from '../util.js';
 
 // Boost to every computer team's ratings. Rookie is the way in; Pro is the league as it is (opponents at full
 // strength); each title unlocks the next level. Each level up also takes away one scout and one re-spin.
-export const DIFFICULTY = { rookie: -2, pro: 0, legend: 2.5, goat: 4.5 };
+export const DIFFICULTY = { rookie: -2, pro: 0, legend: 1.5, goat: 3 };
 export const LEVELS = ['rookie', 'pro', 'legend', 'goat'];
 /** Scouts and re-spins per draft (the same number of each): 3 on Rookie down to none on G.O.A.T. */
 export const LEVEL_AIDS = { rookie: 3, pro: 2, legend: 1, goat: 0 };
