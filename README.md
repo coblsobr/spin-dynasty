@@ -69,10 +69,11 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   no scrolling) until the playoff picture appears.
 - **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
   (**Pro**, **Legend**, **G.O.A.T.**). Rookie opponents play 2 points below their ratings, Pro opponents at their
-  ratings, Legend +2.5, G.O.A.T. +4.5, and each level up takes away a scout and a re-spin. A typical draft (a team
-  rated about 90) makes the playoffs 87% of the time on Rookie, 68% on Pro, 40% on Legend, 19% on G.O.A.T., and wins
-  the title about 17%, 5%, 1% and under 1% of the time. A perfect draft (every rating known) wins about 54%, 35%, 11%
-  and 2.5%.
+  ratings, Legend +1.5, G.O.A.T. +3, and each level up takes away a scout and a re-spin. Each level up costs a great
+  team about one win. A typical draft (a team rated about 90) makes the playoffs 87% of the time on Rookie, 68% on Pro,
+  57% on Legend, 39% on G.O.A.T., and wins the title about 17%, 5%, 3% and under 1% of the time. A perfect draft
+  (every rating known, as in dev mode) wins about 54%, 35%, 18% and 9%; one rated 94 or better makes the playoffs
+  almost every time (96% even on G.O.A.T.) and wins about 72%, 48%, 32% and 19%.
 - **Dev mode** (Settings, Developer) is for testing: every player's rating and rank show in the draft without
   scouting, and every difficulty can be picked without unlocking it. A draft made with it on can't earn Blind Faith.
 - **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
