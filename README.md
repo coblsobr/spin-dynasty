@@ -67,13 +67,19 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
   **Sim to playoffs** turns the screen into just your 17 games, sized to fit, filling in week by week (no buttons,
   no scrolling) until the playoff picture appears.
-- **Difficulty**: it is meant to be hard. You start on **Rookie**; winning a title unlocks the next level
-  (**Pro**, **Legend**, **G.O.A.T.**). Rookie opponents play 2 points below their ratings, Pro opponents at their
-  ratings, Legend +1.5, G.O.A.T. +3, and each level up takes away a scout and a re-spin. Each level up costs a great
-  team about one win. A typical draft (a team rated about 90) makes the playoffs 87% of the time on Rookie, 68% on Pro,
-  57% on Legend, 39% on G.O.A.T., and wins the title about 17%, 5%, 3% and under 1% of the time. A perfect draft
-  (every rating known, as in dev mode) wins about 54%, 35%, 18% and 9%; one rated 94 or better makes the playoffs
-  almost every time (96% even on G.O.A.T.) and wins about 72%, 48%, 32% and 19%.
+- **Difficulty** is set for an average fan, who knows the stars but guesses at everyone else (that drafts a team
+  rated about 89), not for a perfect draft. You start on **Rookie**; winning a title unlocks the next level (**Pro**,
+  **Legend**, **G.O.A.T.**). Opponents play 6 points below their ratings on Rookie, 4 on Pro, 2.5 on Legend and at full
+  strength on G.O.A.T., and each level up takes away a scout and a re-spin; each level up costs about one win. In
+  simulated seasons with drafters who misjudge ratings by different amounts:
+
+  | Drafter (typical team rating)     | Rookie   | Pro      | Legend   | G.O.A.T. |
+  |-----------------------------------|----------|----------|----------|----------|
+  | Casual fan (86): playoffs / title | 89 / 19% | 71 / 7%  | 58 / 3%  | 24 / 1%  |
+  | Average fan (89)                  | 99 / 52% | 94 / 33% | 88 / 19% | 70 / 7%  |
+  | Knows nearly every rating (92-93) | 100 / 79%| 100 / 69%| 100 / 51%| 96 / 29% |
+  | Perfect draft (93, dev mode)      | 100 / 82%| 100 / 70%| 100 / 56%| 98 / 37% |
+
 - **Dev mode** (Settings, Developer) is for testing: every player's rating and rank show in the draft without
   scouting, and every difficulty can be picked without unlocking it. A draft made with it on can't earn Blind Faith.
 - **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
