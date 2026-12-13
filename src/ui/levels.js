@@ -10,8 +10,8 @@ import { esc } from '../util.js';
 export const LEVEL_NOTE = {
   rookie: 'Opponents well below their best',
   pro: 'Opponents below their best',
-  legend: 'Opponents a step below their best',
-  goat: 'Opponents at full strength',
+  legend: 'Opponents close to their best',
+  goat: 'Opponents boosted above their best',
 };
 /** "3 scouts · 3 re-spins" for a level. */
 export const aidsNote = (v) => { const n = LEVEL_AIDS[v]; return n ? `${n} scout${n === 1 ? '' : 's'} · ${n} re-spin${n === 1 ? '' : 's'}` : 'No scouts or re-spins'; };

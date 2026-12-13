@@ -67,18 +67,22 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 - **Season**: watch live (1×/2×/4×, skip) or sim; standings, schedule, league leaders and your stats update each week.
   **Sim to playoffs** turns the screen into just your 17 games, sized to fit, filling in week by week (no buttons,
   no scrolling) until the playoff picture appears.
-- **Difficulty** is set for an average fan, who knows the stars but guesses at everyone else (that drafts a team
-  rated about 89), not for a perfect draft. You start on **Rookie**; winning a title unlocks the next level (**Pro**,
-  **Legend**, **G.O.A.T.**). Opponents play 6 points below their ratings on Rookie, 4 on Pro, 2.5 on Legend and at full
-  strength on G.O.A.T., and each level up takes away a scout and a re-spin; each level up costs about one win. In
-  simulated seasons with drafters who misjudge ratings by different amounts:
+- **Difficulty**: you start on **Rookie**; winning a title unlocks the next level (**Pro**, **Legend**,
+  **G.O.A.T.**). Opponents play 6 points below their ratings on Rookie and 4 on Pro, so an average fan (who knows the
+  stars but guesses at everyone else, and drafts a team rated about 89) can climb; Legend opponents play 1 below and
+  G.O.A.T. opponents 1.5 above, so a good drafter struggles on Legend and everyone struggles on G.O.A.T. Each level up
+  also takes away a scout and a re-spin. Title odds (playoff odds) by team rating, from simulated seasons:
 
-  | Drafter (typical team rating)     | Rookie   | Pro      | Legend   | G.O.A.T. |
-  |-----------------------------------|----------|----------|----------|----------|
-  | Casual fan (86): playoffs / title | 89 / 19% | 71 / 7%  | 58 / 3%  | 24 / 1%  |
-  | Average fan (89)                  | 99 / 52% | 94 / 33% | 88 / 19% | 70 / 7%  |
-  | Knows nearly every rating (92-93) | 100 / 79%| 100 / 69%| 100 / 51%| 96 / 29% |
-  | Perfect draft (93, dev mode)      | 100 / 82%| 100 / 70%| 100 / 56%| 98 / 37% |
+  | Team rating | Rookie     | Pro        | Legend     | G.O.A.T.   |
+  |-------------|------------|------------|------------|------------|
+  | 87          | 25% (99%)  | 7% (85%)   | 1% (49%)   | 0% (13%)   |
+  | 89          | 45% (99%)  | 29% (97%)  | 8% (85%)   | 1% (45%)   |
+  | 90          | 64% (99%)  | 42% (100%) | 9% (86%)   | 3% (58%)   |
+  | 91          | 68% (100%) | 55% (100%) | 23% (97%)  | 4% (70%)   |
+  | 92          | 80% (100%) | 57% (100%) | 24% (97%)  | 11% (86%)  |
+  | 93          | 85% (100%) | 70% (100%) | 44% (100%) | 20% (93%)  |
+  | 94          | 88% (100%) | 73% (100%) | 57% (100%) | 27% (98%)  |
+  | 95          | 96% (100%) | 85% (100%) | 68% (100%) | 47% (99%)  |
 
 - **Dev mode** is for testing and hidden: in Settings, tap Haptics 4 times and then Sound 4 times. That turns it on
   and shows its switch under Developer; the same taps again turn it off and hide it. With it on, every player's rating

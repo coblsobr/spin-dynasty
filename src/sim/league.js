@@ -4,10 +4,11 @@ import { teamRatings } from './ratings.js';
 import { simulateGame, blankStats, STAT_FIELDS, impact } from './engine.js';
 import { shuffle, pick, clamp } from '../util.js';
 
-// Change to every computer team's ratings, set so an average fan (who knows the stars but not every player) can
-// climb: Rookie opponents play 6 points below their ratings, Pro 4, Legend 2.5, and G.O.A.T. faces every team at
-// full strength. Each title unlocks the next level, and each level up also takes away one scout and one re-spin.
-export const DIFFICULTY = { rookie: -6, pro: -4, legend: -2.5, goat: 0 };
+// Change to every computer team's ratings. Rookie opponents play 6 points below their ratings and Pro 4, so an
+// average fan (who knows the stars but not every player) can climb; Legend (1 below) makes a good drafter struggle
+// and G.O.A.T. (1.5 above) is hard for anyone. Each title unlocks the next level, and each level up also takes away
+// one scout and one re-spin.
+export const DIFFICULTY = { rookie: -6, pro: -4, legend: -1, goat: 1.5 };
 export const LEVELS = ['rookie', 'pro', 'legend', 'goat'];
 /** Scouts and re-spins per draft (the same number of each): 3 on Rookie down to none on G.O.A.T. */
 export const LEVEL_AIDS = { rookie: 3, pro: 2, legend: 1, goat: 0 };
