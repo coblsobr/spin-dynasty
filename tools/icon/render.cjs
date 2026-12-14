@@ -38,6 +38,8 @@ const page_ = (inner, size, shape) => `<html><body style="margin:0;background:tr
   await shot(page_(cropped, 512, 'border-radius:22%'), 512, `${WEB}/icon-512.png`);
   await shot(page_(sized(svg), 512, ''), 512, `${WEB}/maskable-512.png`);
   await shot(page_(cropped, 180, ''), 180, `${WEB}/apple-touch-icon.png`);
+  // iPhone app icon: one opaque 1024 square (iOS rounds the corners itself)
+  await shot(page_(cropped, 1024, ''), 1024, path.join(__dirname, '../../ios/SpinDynasty/Assets.xcassets/AppIcon.appiconset/icon-1024.png'));
   await b.close();
   // recompress losslessly (needs Python + Pillow; skipped if missing). Palette quantizing was tried and bands the
   // icon's smooth gradients, so the icons stay full colour; opaque ones drop their unused alpha channel.

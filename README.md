@@ -16,6 +16,10 @@ The game is published at **https://coblsobr.github.io/spin-dynasty/** (install p
   open it, allow installs from your browser/Files if asked, tap **Install**. Android 7.0+.
 - **From the browser** (any phone): open the site, then *Add to home screen* (Chrome) or Share → *Add to Home Screen*
   (Safari).
+- **iPhone app**: `ios/` holds an Xcode project for the same app shell (live site, bundled offline copy, mirrored
+  saves, haptics). GitHub builds it on every change (`.github/workflows/ios.yml`) and attaches an unsigned `.ipa` and
+  Simulator screenshots to the `ios-latest` release. See `ios/README.md` for installing it on your own iPhone (Xcode
+  or a sideloading tool) and for the App Store.
 
 Either way the game **updates itself**: the app's icon opens the live site, and each new build is installed in the
 background and applied at the next calm moment (on the home screen), usually a few seconds after opening. Once loaded
