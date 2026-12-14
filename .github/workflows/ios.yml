@@ -57,13 +57,16 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=build/sim/Build/Products/Debug-iphonesimulator/SpinDynasty.app
           xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" com.spindynasty.app
+          xcrun simctl launch "$UDID" com.spindynasty.app -selftest
           sleep 30
           xcrun simctl io "$UDID" screenshot out/simulator-live.png
           xcrun simctl terminate "$UDID" com.spindynasty.app
-          xcrun simctl launch "$UDID" com.spindynasty.app -offline
-          sleep 12
+          xcrun simctl launch "$UDID" com.spindynasty.app -offline -selftest
+          sleep 15
           xcrun simctl io "$UDID" screenshot out/simulator-offline.png
+          xcrun simctl spawn "$UDID" log show --last 5m --style compact \
+            --predicate 'eventMessage CONTAINS "SpinDynasty:"' > out/simulator-log.txt || true
+          cat out/simulator-log.txt
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -82,4 +85,4 @@ jobs:
           else
             gh release create ios-latest --prerelease --target "$GITHUB_SHA" --title "iPhone app (latest build)" --notes "$NOTES"
           fi
-          gh release upload ios-latest out/SpinDynasty-unsigned.ipa out/simulator-live.png out/simulator-offline.png --clobber
+          gh release upload ios-latest out/SpinDynasty-unsigned.ipa out/simulator-live.png out/simulator-offline.png out/simulator-log.txt --clobber

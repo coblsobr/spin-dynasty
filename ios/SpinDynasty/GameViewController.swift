@@ -96,6 +96,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     // MARK: - Live site and bundled copy
 
     private func loadLive(_ url: URL) {
+        log("loading \(url.absoluteString)")
         booted = false
         onBundled = false
         startTimer(liveTimeout)
@@ -108,6 +109,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         if onBundled || booted { return }
         guard let index = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "web") else { return }
         onBundled = true
+        log("playing the bundled copy")
         web.stopLoading()
         web.loadFileURL(index, allowingReadAccessTo: index.deletingLastPathComponent())
     }
@@ -214,6 +216,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             // The game finished starting; cancels the fallback timer.
             booted = true
             timer?.invalidate()
+            log("game started from \(web.url?.scheme ?? "?") (\(onBundled ? "bundled copy" : "live site"))")
+            if ProcessInfo.processInfo.arguments.contains("-selftest") { selfTest() }
         case "migrated":
             loadLive(needsReset ? Self.resetURL : Self.liveURL)
         case "resetDone":
@@ -222,7 +226,10 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             // The bundled copy found the site reachable: switch to it (the page shows "Updated").
             loadLive(Self.resetURL)
         case "storePut":
-            if let key = m["k"] as? String { saves.put(key, m["v"] as? String, ts: m["ts"] as? String) }
+            if let key = m["k"] as? String {
+                saves.put(key, m["v"] as? String, ts: m["ts"] as? String)
+                log("saved \(key)")
+            }
         case "vibrate":
             haptics.buzz(ms: (m["ms"] as? NSNumber)?.doubleValue ?? 10)
         case "keepAwake":
@@ -232,11 +239,42 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         }
     }
 
+    // MARK: - Checks (Debug builds log to the console; CI launches with -selftest and reads the log)
+
+    private func log(_ text: String) {
+        #if DEBUG
+        NSLog("SpinDynasty: %@", text)
+        #endif
+    }
+
+    /// Round trip through the bridge: the page writes a key, then reads the app's mirror back.
+    private func selfTest() {
+        let js = """
+        (function () {
+          var b = window.AndroidBridge;
+          b.storePut('sd.selftest', 'ok-' + location.protocol, String(Date.now()));
+          return [b.platform, b.appVersion(), b.isBundled(), document.title].join(' | ');
+        })()
+        """
+        web.evaluateJavaScript(js) { [weak self] result, error in
+            self?.log("selftest bridge: \(result.map { "\($0)" } ?? "error \(error.map { "\($0)" } ?? "")")")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self?.web.evaluateJavaScript("JSON.parse(AndroidBridge.storeDump())['sd.selftest']") { r, e in
+                    self?.log("selftest mirror: \(r.map { "\($0)" } ?? "error \(e.map { "\($0)" } ?? "")")")
+                }
+            }
+        }
+    }
+
     // MARK: - WKUIDelegate (prompt answers the bridge; alerts and confirms show natively)
 
     func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
-        if prompt == "sd-bridge:storeDump" { return completionHandler(saves.dump()) }
+        if prompt == "sd-bridge:storeDump" {
+            let dump = saves.dump()
+            log("sent saves to the page (\(dump.count) bytes)")
+            return completionHandler(dump)
+        }
         let alert = UIAlertController(title: nil, message: prompt, preferredStyle: .alert)
         alert.addTextField { $0.text = defaultText }
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) })
