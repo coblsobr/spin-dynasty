@@ -46,6 +46,8 @@ help, but it's a risk worth knowing about, as is the use of real player names.
 ## Testing
 
 The workflow also runs the app in the iPhone Simulator and saves two screenshots to the release: one from the live
-site and one with the launch argument `-offline`, which plays the bundled copy straight away. In Xcode you can add
+site and one with the launch argument `-offline`, which plays the bundled copy straight away. Both runs also use
+`-selftest`, which writes a save from the page and reads it back from the app's mirror; `simulator-log.txt` on the
+release shows which copy started and the result (Debug builds only, so it never runs in a shipped app). In Xcode you can add
 `-offline` under Product, Scheme, Edit Scheme, Run, Arguments to try the offline copy. Debug builds can be inspected
 from Safari's Develop menu on the Mac.
