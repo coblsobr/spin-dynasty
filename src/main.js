@@ -3,6 +3,7 @@ import { register, mount, go, handleBack, setBeforeGo, screenName, overlayOpen, 
 import * as home from './ui/home.js';
 import * as draft from './ui/draft.js';
 import * as achievements from './ui/achievements.js';
+import * as card from './ui/card.js';
 import { startSeason } from './ui/draft.js';
 import { migrate } from './achievements.js';
 import * as season from './ui/season.js';
@@ -17,6 +18,7 @@ import { initHosting, on, updateReady, applyUpdate, justUpdated, resumed } from 
 register('home', home);
 register('draft', draft);
 register('achievements', achievements);
+register('card', card);
 // Old saves can be parked on the retired name-your-team screen: finish the setup and go to the season.
 register('teamname', { render: () => { if (store.run && store.run.phase === 'name') startSeason(store.run); go(store.run ? 'season' : 'home'); } });
 register('season', season);
@@ -35,7 +37,7 @@ document.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // A newer build downloaded in the background is applied by reloading between screens, never mid-game.
-const CALM = ['home', 'settings', 'hof', 'history', 'records', 'season-detail', 'achievements'];
+const CALM = ['home', 'settings', 'hof', 'history', 'records', 'season-detail', 'achievements', 'card'];
 setBeforeGo((name) => {
   if (name === 'home' && updateReady()) {
     applyUpdate();

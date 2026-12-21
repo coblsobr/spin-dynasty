@@ -6,7 +6,7 @@ globalThis.window = globalThis;
 (0, eval)(src);
 const db = await import('../src/db.js');
 const { createLeague, makeUserTeam, playWeek } = await import('../src/sim/league.js');
-const { ACH, gameAch, seasonAch, draftAch } = await import('../src/achievements.js');
+const { ACH, gameAch, seasonAch, draftAch, careerAch, isOnce } = await import('../src/achievements.js');
 const { buildSummary } = await import('../src/sim/summary.js');
 
 const N = +(process.argv[2] || 300);
@@ -23,19 +23,29 @@ function draft() {
   return lineup;
 }
 const c = {}; let games = 0;
+const history = [], meta = { drafted: {}, rings: {} }, first = {}; // one long career, for the milestones
+const cities = Object.keys(db.FRANCHISES);
 for (let i = 0; i < N; i++) {
   const lineup = draft();
-  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0, 3)) c[id] = (c[id] || 0) + 1;
+  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0, 3, cities[i % 32])) c[id] = (c[id] || 0) + 1;
   const run = { id: 'x' + i, n: i, team: { name: 'Test', abbr: 'TST', c1: '#ff0', c2: '#000' } };
-  const lg = createLeague(makeUserTeam(run.team, lineup), { difficulty: diff });
+  const lg = createLeague(makeUserTeam(run.team, lineup), { difficulty: diff, city: cities[i % 32] });
   run.league = lg;
   while (lg.phase !== 'done') playWeek(lg);
   for (const e of lg.log) { games++; for (const id of gameAch(e, lg.teams[0], lg.teams[e.opp])) c[id] = (c[id] || 0) + 1; }
-  if (buildSummary) for (const id of seasonAch(buildSummary(run))) c[id] = (c[id] || 0) + 1;
+  const s = buildSummary(run);
+  for (const id of seasonAch(s)) c[id] = (c[id] || 0) + 1;
+  if (i < 250) {
+    history.push(s);
+    for (const p of s.roster) { meta.drafted[p.pid] = (meta.drafted[p.pid] || 0) + 1; if (s.finish === 'champion') meta.rings[p.pid] = (meta.rings[p.pid] || 0) + 1; }
+    for (const id of careerAch(history, meta)) first[id] ??= i + 1;
+  }
 }
 console.log(`N=${N} seasons (${games} games) diff=${diff} strat=${strat}`);
 for (const a of ACH) {
+  if (a.sec === 'days' || a.sec === 'collect') continue; // the clock, and how many others you have
   const n = c[a.id] || 0;
-  const per = a.sec === 'game' || ['airraid', 'ground', 'deep', 'housecall'].includes(a.id) ? `${(n / games * 100).toFixed(2)}% of games` : `${(n / N * 100).toFixed(1)}% of seasons`;
-  console.log(`${a.id.padEnd(13)} ${String(n).padStart(5)}  ${per}`);
+  const per = isOnce(a.id) ? (first[a.id] ? `by season ${first[a.id]}` : 'not in 250 seasons')
+    : ['game', 'score', 'player'].includes(a.sec) ? `${(n / games * 100).toFixed(2)}% of games` : `${(n / N * 100).toFixed(1)}% of seasons`;
+  console.log(`${a.id.padEnd(13)} ${String(isOnce(a.id) ? '' : n).padStart(5)}  ${per}`);
 }

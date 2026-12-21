@@ -1,7 +1,7 @@
 {
   "name": "spin-dynasty",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "scripts": {
     "build": "node tools/build_web.mjs",
     "data": "python3 tools/build_data.py build",

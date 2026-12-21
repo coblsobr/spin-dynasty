@@ -38,6 +38,7 @@ export function render(el) {
       <div class="section-title">Your team</div>
       ${(() => { const c = cityInfo(homeCity()); return `<button class="set-row set-link" data-act="city"><div class="sl"><b>Home city</b><span>${c ? `${esc(c.city)} · ${esc(c.divName)}` : 'Not chosen yet'}</span></div>${c ? cityBadge(c) : ''}</button>`; })()}
       ${(() => { const v = defaultLevel(); return `<button class="set-row set-link" data-act="level"><div class="sl"><b>Difficulty</b><span>${esc(LEVEL_NOTE[v])} · ${aidsNote(v)}</span></div><span class="pill">${DIFFICULTY_NAME[v]}</span></button>`; })()}
+      <button class="set-row set-link" data-act="card"><div class="sl"><b>Player card</b><span>Your name, title, emblem and background</span></div></button>
       ${s.devShown || s.dev ? `<div class="section-title">Developer</div>
       <div class="set-row"><div class="sl"><b>Dev mode</b><span>See every player's rating and rank in the draft, and play any difficulty without unlocking it</span></div>${tog('dev')}</div>` : ''}
       <div class="section-title">Data</div>
@@ -47,6 +48,7 @@ export function render(el) {
     </div>`;
   actions(el, {
     back: () => go('home'),
+    card: () => { sfx.tap(); go('card', { from: 'settings' }); },
     city: async () => {
       sfx.tap();
       const before = homeCity();

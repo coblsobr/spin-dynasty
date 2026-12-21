@@ -109,10 +109,13 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   a bye, the bracket reseeds each round, and the Championship Game is at a neutral site. Ties go to head-to-head, then
   division record (within a division), conference record, point differential, points scored.
   Seasons started before the league had divisions finish under the old format.
-- **Achievements**: 40 of them, from single games (21-point comeback, overtime win, tie, shutout, Mercy Rule),
-  big individual days, whole seasons (perfect season, 0-17, a title on each level, Cinderella) and drafts. Each counts
-  how many times you've earned it; a banner drops in when you do. Seasons finished before achievements existed are
-  credited where the saved record allows (comebacks and box-score feats can't be read back).
+- **Achievements**: 178 of them, from single games (21-point comeback, overtime win, tie, shutout), odd scores, big
+  individual days and seasons, championships, drafts, whole careers and playing on certain days. Most count how many
+  times you've earned them; milestones count once. A banner drops in for each new one, and a single one sums up the
+  repeats. Seasons finished before an achievement existed are credited where the saved record allows (comebacks and
+  box-score feats can't be read back).
+- **Player card**: a title, an emblem and a background, shown on the home screen and the recap. Every achievement
+  unlocks a title, and many add an emblem or a background too. Tap the card to change it and to put your name on it.
 - **Recap**: MVP, Offensive/Defensive Player of the Year, title-game MVP, All-Pro team. Champions go into the
   **Hall of Fame**; every season is in **History**; **Records** tracks all-time bests.
 
@@ -126,6 +129,8 @@ src/                 game source (vanilla JS modules)
   sim/summary.js     the saved record of a finished season
   ui/city.js         home city picker
   achievements.js    achievement list, checks and counts
+  cards/*.js         the emblems and backgrounds for player cards, drawn as SVG and CSS
+  ui/card.js         the player card and the screen for changing it
   ui/*.js            screens: home, levels (difficulty picker), draft, season, live, recap, achievements, history, settings
   hosting.js         web-app install, service worker registration, self-update, Android shell handshake
 web/                 what ships (index.html, css/, js/app.js bundle, js/data.js player database, manifest, icons, sw.js)

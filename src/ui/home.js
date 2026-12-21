@@ -8,15 +8,9 @@ import { chooseLevel } from './levels.js';
 import { progress } from '../achievements.js';
 import { startSeason } from './draft.js';
 import { homeCity, chooseCity } from './city.js';
+import { cardHtml } from './card.js';
 
 let cityAsked = false; // asked once per launch, until a city is picked
-
-function lifetime() {
-  const H = store.history;
-  const titles = H.filter((s) => s.finish === 'champion').length;
-  const perfect = H.filter((s) => s.perfect).length;
-  return { seasons: H.length, titles, perfect };
-}
 
 function runSummary(run) {
   if (!run) return '';
@@ -37,7 +31,7 @@ function runSummary(run) {
 }
 
 export function render(el) {
-  const L = lifetime();
+  const newCards = (store.meta.cardNew || []).length;
   const A = { ...progress(), fresh: (store.meta.achNew || []).length };
   const run = store.run;
   el.classList.add('home');
@@ -50,11 +44,7 @@ export function render(el) {
       <div class="logo-reel"><span>'7</span><span>'8</span><span>'9</span><span>'0</span></div>
       <div class="tag">Spin an era · Draft a legend · Run the table</div>
     </div>
-    <div class="home-stats">
-      <div class="hstat"><b>${L.seasons}</b><span>Seasons</span></div>
-      <div class="hstat"><b style="color:var(--gold)">${L.titles}</b><span>Titles</span></div>
-      <div class="hstat"><b style="color:var(--green)">${L.perfect}</b><span>Perfect</span></div>
-    </div>
+    <button class="pcard-btn home-card" data-act="card" aria-label="Your player card">${cardHtml({ stats: true })}${newCards ? `<em class="card-new">${newCards} new</em>` : ''}</button>
     <div class="home-menu">
       ${run ? `<button class="continue-card" data-act="continue"><span class="cc-ic">${icon('play')}</span><div class="grow"><b>Continue</b><span>${runSummary(run)}</span></div></button>` : ''}
       <button class="btn primary block shine" data-act="new" style="min-height:62px;font-size:26px">${run ? 'New Draft' : 'Start Draft'}</button>
@@ -80,6 +70,7 @@ export function render(el) {
     },
     hof: () => go('hof'),
     ach: () => go('achievements'),
+    card: () => { sfx.tap(); go('card'); },
     records: () => go('records'),
     history: () => go('history'),
     settings: () => go('settings'),
@@ -129,7 +120,7 @@ export function howTo() {
       <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top 3 players at any position you still need. A player is rated for those years with that team: Aaron Rodgers on the 2010s Packers is far better than on the 2025 Steelers. Ratings are hidden: a <b>scout</b> shows a player's rating and all-time rank, and a <b>re-spin</b> replaces a bad roll. Rookie gives you 3 of each, every level up takes one away, and G.O.A.T. has none.</p></div></div>
       <div class="step"><div class="n">3</div><div><b>Fill 11 spots</b><p>Five on offense (QB, RB, WR, TE, offensive line), five on defense (DE, DT, LB, CB, S) and a kicker (K). Your team rating is built from your picks, and your team plays as your home city, in its colors.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Play the season</b><p>17 games against legendary team-decades, scheduled like the real league: you play in your home city's division and face your 3 rivals twice. Division winners take seeds 1–4, three wild cards per conference also get in. Each level up is a little tougher. Watch any game live (about a minute) or sim ahead, then chase the title in the playoffs.</p></div></div>
-      <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Earn <b>achievements</b> for comebacks, overtime wins, perfect seasons and more; each one counts how many times you've done it.</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Earn <b>achievements</b> for comebacks, overtime wins, perfect seasons and more; each one unlocks a title for your <b>player card</b>, and many add an emblem or a background. Tap the card on the home screen to change it.</p></div></div>
     </div>
     <button class="btn primary block" data-close>Let's go</button>`).el.querySelector('[data-close]').addEventListener('click', (e) => {
     e.target.closest('.overlay').querySelector('.scrim').click();

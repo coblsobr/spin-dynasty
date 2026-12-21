@@ -11,8 +11,8 @@ KS_PASS="${KS_PASS:-spindynasty}"
 APP="$ROOT/android/app/src/main"
 OUT="$ROOT/build/apk"
 DIST="$ROOT/dist"
-VERSION_CODE="${VERSION_CODE:-6}"
-VERSION_NAME="${VERSION_NAME:-1.3.0}"
+VERSION_CODE="${VERSION_CODE:-7}"
+VERSION_NAME="${VERSION_NAME:-1.4.0}"
 
 rm -rf "$OUT" && mkdir -p "$OUT/res" "$OUT/classes" "$OUT/assets" "$DIST"
 

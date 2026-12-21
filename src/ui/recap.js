@@ -9,8 +9,9 @@ import { statLine } from '../sim/engine.js';
 import { esc, accent } from '../util.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { chooseLevel } from './levels.js';
-import { seasonAch, scanGames, grant } from '../achievements.js';
+import { seasonAch, scanGames, grant, grantCareer } from '../achievements.js';
 import { announce } from './achievements.js';
+import { cardHtml } from './card.js';
 
 function commit(run) {
   if (run.saved) return { s: store.history.find((x) => x.id === run.id), got: [] };
@@ -27,6 +28,7 @@ function commit(run) {
     if (s.finish === 'champion') m.rings[p.pid] = (m.rings[p.pid] || 0) + 1;
   }
   store.saveMeta();
+  got.push(...grantCareer());
   run.saved = true;
   run.phase = 'recap';
   store.saveRun();
@@ -40,7 +42,7 @@ export function render(el) {
   const { s, got } = commit(run);
   el.innerHTML = `
     <div class="topbar"><button class="iconbtn" data-act="home">${icon('back')}</button><div class="title">Season #${s.n} recap</div></div>
-    <div class="content">${seasonHtml(s)}</div>
+    <div class="content">${seasonHtml(s, `<button class="pcard-btn mt" data-act="card" aria-label="Your player card">${cardHtml()}</button>`)}</div>
     <div class="dock show"><button class="btn primary shine" data-act="again">Draft again</button></div>`;
   actions(el, {
     home: () => go('home'),
@@ -51,6 +53,7 @@ export function render(el) {
       go('draft', { fresh: true, level });
     },
     hof: () => go('hof'),
+    card: () => go('card', { from: 'recap' }),
   });
   if (first) {
     if (s.finish === 'champion') {
@@ -65,8 +68,8 @@ export function render(el) {
 
 export function onBack() { go('home'); return true; }
 
-/** Shared by the recap and the history detail page. */
-export function seasonHtml(s) {
+/** Shared by the recap and the history detail page. `card` goes right under the result (your player card). */
+export function seasonHtml(s, card = '') {
   const champ = s.finish === 'champion';
   const allW = s.rec.w + s.playoffWins;
   const recStr = `${s.rec.w}-${s.rec.l}${s.rec.t ? '-' + s.rec.t : ''}`;
@@ -80,6 +83,7 @@ export function seasonHtml(s) {
       <div class="sub">${esc(s.team.name)} · ${recStr}${s.seed ? ` · #${s.seed} seed` : ''}${s.divWin ? ' · Division champs' : ''}</div>
       ${s.perfect ? `<div class="perfect-ribbon">PERFECT SEASON · ${allW}-0</div>` : ''}
     </div>
+    ${card}
     <div class="ratings mt">
       <div class="rbox"><b>${recStr}</b><span>RECORD</span></div>
       <div class="rbox"><b>${s.pf}</b><span>POINTS</span></div>

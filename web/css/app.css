@@ -168,11 +168,6 @@ b, strong { font-weight: 700; }
 .logo-reel span { width: 38px; height: 46px; border-radius: 7px; background: linear-gradient(#5a5242, #2e2a21 45%, #1d1a13 55%, #3d382d); border: 1px solid #0d0c08; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 0 rgba(255, 255, 255, .6); display: grid; place-items: center; font-family: var(--cond); font-weight: 700; font-size: 22px; color: #fff; text-shadow: 0 0 8px rgba(255, 210, 80, .6); animation: bob 2.4s var(--ease) infinite; }
 .logo-reel span:nth-child(2) { animation-delay: .15s; color: #ffd34d; } .logo-reel span:nth-child(3) { animation-delay: .3s; } .logo-reel span:nth-child(4) { animation-delay: .45s; color: #ff8a7d; }
 @keyframes bob { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-6px); } }
-.home-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 0 16px; background: var(--cell); border: 1px solid var(--edge); border-radius: 10px; box-shadow: var(--cell-shadow); overflow: hidden; }
-.hstat { padding: 10px 6px 8px; text-align: center; border-left: 1px solid var(--line); }
-.hstat:first-child { border-left: 0; }
-.hstat b { display: block; font-family: var(--cond); font-weight: 700; font-size: 30px; line-height: 1; color: var(--ink); }
-.hstat span { font-size: 11.5px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
 .home-menu { display: grid; gap: 12px; }
 .home-grid { display: block; background: var(--card); border: 1px solid var(--edge); border-radius: 10px; box-shadow: var(--cell-shadow); overflow: hidden; }
 .tile { --tc: var(--orange); width: 100%; display: grid; grid-template-columns: 40px 1fr 12px; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 9px 14px 9px 10px; background: var(--cell); border-top: 1px solid var(--line); text-align: left; }
@@ -780,3 +775,91 @@ html.dark table.st .sd:not(.dw) { color: var(--ink); background: linear-gradient
 .set-link .sl span { display: block; }
 .set-link:active { background: var(--hilite); }
 html.dark .city-btn.on { background: linear-gradient(rgba(242, 181, 48, .22), rgba(242, 181, 48, .12)); border-color: #6b5208; }
+
+/* ---------- player card ----------
+   An emblem, a title and a background picked from what your achievements unlock. It looks the same in light and dark. */
+.pcard { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 11px; text-align: left; color: #fff; background-color: #1b2a57; box-shadow: 0 0 0 1px #0d0c08, 0 2px 6px rgba(0, 0, 0, .4); isolation: isolate; }
+.pcard-btn { display: block; width: 100%; position: relative; }
+.pcard-btn:active .pcard { filter: brightness(.88); }
+.home-card { margin: 20px 0 14px; }
+.pcard-bg { position: absolute; inset: 0; z-index: -1; }
+.pcard-main { display: flex; align-items: center; gap: 13px; height: 90px; padding: 0 12px; }
+.pcard-emblem { flex: none; width: 66px; height: 66px; padding: 5px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(rgba(96, 90, 78, .82), rgba(52, 48, 40, .82)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85); }
+.pcard-art, .pcard-art svg { display: block; width: 100%; height: 100%; }
+.pcard-letter { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 6px; font: 900 40px/1 var(--cond); }
+.pcard-text { flex: 1; min-width: 0; }
+/* white letters with a dark edge, so they read on any background */
+.pcard-title, .pcard-name { color: #fff; paint-order: stroke fill; -webkit-text-stroke: 5px #14120d; stroke-linejoin: round; }
+.pcard-title { font: italic 900 27px/1 var(--cond); text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.pcard-title.long { font-size: 21px; }
+.pcard-name { margin: 5px 0 0 -3px; padding-left: 3px; font: 700 14px/1.25 var(--body); -webkit-text-stroke-width: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcard-name small { font-size: 12px; opacity: .9; }
+.pcard-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 8px 6px 7px; background: rgba(20, 18, 13, .92); }
+.pcard-stats span { display: flex; flex-direction: column; align-items: center; font-size: 11.5px; line-height: 1.25; color: #d9ceb6; }
+.pcard-stats b { font: 700 22px/1.05 var(--cond); color: #fff; }
+.card-new { position: absolute; top: -8px; right: -5px; padding: 3px 9px; border-radius: 11px; font-style: normal; font-weight: 700; font-size: 12.5px; color: #fff; background: linear-gradient(#ff8f82, #d23a2c); border: 1px solid #8a1d12; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+
+/* moving backgrounds: each keyframe lists where that background's layers go */
+.pcard-bg[data-move='shine'] { animation: pcard-shine 5s ease-in-out infinite; }
+.pcard-bg[data-move='holo'] { animation: pcard-holo 6s ease-in-out infinite alternate; }
+.pcard-bg[data-move='lava'] { animation: pcard-holo 14s ease-in-out infinite alternate; }
+.pcard-bg[data-move='aurora'] { animation: pcard-aurora 14s ease-in-out infinite alternate; }
+.pcard-bg[data-move='drift'] { animation: pcard-drift 9s linear infinite; }
+.pcard-bg[data-move='chase'] { animation: pcard-chase 1.2s steps(2) infinite; }
+@keyframes pcard-shine { 0%, 35% { background-position: 100% 0, 0 0, 0 0; } 75%, 100% { background-position: 0 0, 0 0, 0 0; } }
+@keyframes pcard-holo { to { background-position: 0 0, 100% 0; } }
+@keyframes pcard-aurora { to { background-position: center, 0 0, 100% 0; } }
+@keyframes pcard-drift { to { background-position: 0 92px, 0 0; } }
+@keyframes pcard-chase { to { background-position: 20px 0, 0 0, 0 0; } }
+/* only the card being shown off moves; lists of them stay still */
+.pcard-bg.still, .still .pcard-bg { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pcard-bg { animation: none !important; } }
+
+/* the editor: the card, the line about a locked piece and the tabs stay put while the choices scroll */
+.card-top { position: sticky; top: 50px; z-index: 10; margin-top: -8px; padding: 10px 10px 9px; background: linear-gradient(#3d382d, #221f18); border-bottom: 1px solid #000; box-shadow: 0 3px 8px rgba(0, 0, 0, .35); color: #fff; }
+.card-hint { display: flex; align-items: center; justify-content: center; gap: 7px; height: 42px; padding: 0 4px; font-size: 13.5px; line-height: 1.3; color: #f4eddc; }
+.card-hint .i { width: 14px; height: 14px; }
+.part-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.part-tabs button { position: relative; padding: 9px 4px; border-radius: 7px; font-weight: 700; font-size: 14.5px; color: #fff; background: linear-gradient(#5f5746, #453f33); border: 1px solid #0d0c08; }
+.part-tabs button[aria-selected='true'] { color: #17150f; background: var(--hilite); }
+.part-tabs .dot { position: absolute; top: -3px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: #ff5a48; box-shadow: 0 0 0 1.5px #221f18; }
+.card-name { display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin-bottom: 14px; border-radius: 10px; background: var(--cell); border: 1px solid var(--edge); box-shadow: var(--cell-shadow); font-weight: 700; font-size: 14.5px; }
+.card-name span { flex: none; }
+.card-name input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--line2); background: var(--card); font-size: 16px; -webkit-user-select: text; user-select: text; }
+.card-name input:focus { outline: 2px solid var(--mustard); outline-offset: 0; }
+.picks { display: grid; gap: 9px; }
+.picks-title { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.picks-emblem { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
+.picks-style { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.picks button { position: relative; }
+.pick-title { min-height: 46px; padding: 6px 28px 6px 11px; display: flex; align-items: center; text-align: left; border-radius: 8px; color: #fff; background: linear-gradient(#4a4335, #2a261d); border: 1px solid #0d0c08; font: italic 900 15.5px/1.05 var(--cond); text-transform: uppercase; }
+.pick-title span { min-width: 0; overflow-wrap: break-word; }
+.pick-title > .i { position: absolute; right: 8px; top: 50%; margin-top: -8px; width: 16px; height: 16px; }
+.pick-emblem { aspect-ratio: 1; padding: 8px; border-radius: 10px; background: linear-gradient(#857b66, #5f5746); border: 1px solid #0d0c08; }
+.pick-emblem .pcard-letter { font-size: 28px; }
+.pick-style { text-align: left; font-weight: 700; font-size: 13px; }
+.pick-swatch { position: relative; display: block; height: 52px; margin-bottom: 4px; border-radius: 9px; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px #0d0c08; }
+.picks .on.pick-title, .picks .on.pick-emblem, .picks .on .pick-swatch { box-shadow: 0 0 0 3px var(--mustard), 0 0 0 4px #17150f; }
+.picks .asked.pick-title, .picks .asked.pick-emblem, .picks .asked .pick-swatch { box-shadow: 0 0 0 3px #fffdf7, 0 0 0 4px #17150f; }
+.picks .locked.pick-title { color: #b3a88e; background: linear-gradient(#5b5446, #474133); }
+.picks .locked.pick-emblem .pcard-art, .picks .locked .pick-swatch .pcard-bg { opacity: .42; filter: grayscale(.55); }
+.picks .locked .pick-swatch { background: #2a261d; }
+.pick-lock { position: absolute; right: 5px; top: 5px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: rgba(13, 12, 8, .72); }
+.pick-title .pick-lock { top: 50%; margin-top: -10px; }
+.pick-lock .i { width: 11px; height: 11px; }
+.pick-new { position: absolute; right: -4px; top: -6px; padding: 1px 6px; border-radius: 8px; font: normal 700 10.5px/1.4 var(--body); text-transform: none; color: #fff; background: #d23a2c; border: 1px solid #8a1d12; }
+
+/* what an achievement adds to your card, in the list and on the banner */
+.unlocks { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.u-title { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 5px; color: #fff; background: #2a261d; font: italic 900 13.5px/1.1 var(--cond); text-transform: uppercase; }
+.u-emblem { width: 28px; height: 28px; padding: 2px; border-radius: 5px; background: #7a705c; }
+.u-style { position: relative; width: 54px; height: 24px; border-radius: 5px; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+.achrow { align-items: flex-start; }
+.achrow .ac { align-self: center; }
+.achrow .ac .i { width: 26px; height: 26px; color: var(--green); }
+.ach-banner .ach-emblem { flex: none; width: 48px; height: 48px; padding: 4px; border-radius: 9px; background: linear-gradient(#857b66, #5f5746); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
+.ach-banner .ach-t { margin-top: 3px; font-size: 12.5px; color: #fff; }
+.ach-banner .ach-t b { font: italic 900 14.5px/1 var(--cond); text-transform: uppercase; color: var(--mustard); }
+html.dark .achrow .ac .i { color: #6fcf97; }
+html.dark .u-title { background: #57503f; }
+@media (max-width: 359px) { .pick-title { padding-right: 24px; font-size: 14px; } .pcard-main { gap: 11px; padding: 0 10px; } }
