@@ -1,4 +1,4 @@
-/* Spin Dynasty: early-2010s phone app look in the original newsprint palette.
+/* Fourth & Forever: early-2010s phone app look in the original newsprint palette.
    Cream pinstripe background, glossy ink-black navigation bar with an arrow Back button, glossy gel
    buttons (mustard, green, red), grouped cream table cells with › chevrons, ON/OFF switches, segmented
    controls, metallic rating badges and glossy team orbs. Set in Roboto and Roboto Condensed. */
@@ -157,7 +157,10 @@ b, strong { font-weight: 700; }
 .home { padding: 0 14px 40px; justify-content: flex-start; }
 .logo { margin: 5vh auto 4px; text-align: center; position: relative; }
 .logo .l0 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6f6754; text-shadow: var(--emboss); margin-bottom: 4px; }
-.logo .l1 { font-family: var(--cond); font-weight: 900; font-style: italic; font-size: 100px; line-height: .92; letter-spacing: -.01em; padding: 0 12px; background: linear-gradient(#fffbe0 0%, #ffe066 30%, #f2b400 50%, #c98600 52%, #f7c948 85%, #fff0a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 2px #5a3a00; filter: drop-shadow(0 2px 0 #5a3a00) drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); }
+.logo .l1 { font-family: var(--cond); font-weight: 900; font-style: italic; font-size: min(100px, 26vw); line-height: .92; letter-spacing: -.01em; position: relative; filter: drop-shadow(0 2px 0 #5a3a00) drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); }
+.logo .l1 span { display: inline-block; padding: 0 12px; background: linear-gradient(#fffbe0 0%, #ffe066 30%, #f2b400 50%, #c98600 52%, #f7c948 85%, #fff0a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the outline is a copy behind the letters: stroking the letters themselves draws lines where their strokes overlap */
+.logo .l1::before { content: attr(data-t); position: absolute; inset: 0; z-index: -1; -webkit-text-stroke: 3px #5a3a00; color: #5a3a00; }
 .logo .l2 { margin-top: 6px; }
 .logo .l2 span { display: inline-block; font-family: var(--cond); font-weight: 900; font-style: italic; font-size: 30px; letter-spacing: .14em; color: #fff; text-shadow: 0 -1px 0 rgba(0, 0, 0, .5); padding: 6px 24px 5px; border-radius: 8px; border: 1px solid #7a1a10; background: #d23a2c var(--gloss); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 2px 4px rgba(0, 0, 0, .35); }
 .logo .tag { margin-top: 12px; font-size: 13px; font-weight: 500; color: #5e5644; text-shadow: var(--emboss); }

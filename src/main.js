@@ -1,4 +1,4 @@
-// Spin Dynasty entry point.
+// Fourth & Forever entry point.
 import { register, mount, go, handleBack, setBeforeGo, screenName, overlayOpen, toast, applyTheme } from './ui/core.js';
 import * as home from './ui/home.js';
 import * as draft from './ui/draft.js';

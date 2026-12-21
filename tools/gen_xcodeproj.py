@@ -9,7 +9,7 @@ import hashlib, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ios')
 NAME = 'SpinDynasty'
 BUNDLE_ID = 'com.spindynasty.app'
-VERSION, BUILD = '1.2.2', '1'
+VERSION, BUILD = '1.3.0', '1'
 SOURCES = ['AppDelegate.swift', 'GameViewController.swift']
 
 def oid(*parts):  # stable 24-hex object ids

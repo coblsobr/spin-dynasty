@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Spin Dynasty player database.
+"""Build the Fourth & Forever player database.
 
 Sources (open data from the nflverse project, https://github.com/nflverse):
   * rosters/roster_YYYY.csv   - every team's roster, 1960-2025

@@ -42,7 +42,7 @@ export function render(el) {
       <div class="set-row"><div class="sl"><b>Dev mode</b><span>See every player's rating and rank in the draft, and play any difficulty without unlocking it</span></div>${tog('dev')}</div>` : ''}
       <div class="section-title">Data</div>
       <button class="btn danger block sm" data-act="reset">Erase all history</button>
-      <p class="tiny dim" style="margin-top:22px;line-height:1.5">Spin Dynasty is an unofficial fan game, not affiliated with or endorsed by the NFL or any team. Rosters are built from the open nflverse roster data (1970–2025); player ratings are the game's own estimates. All progress is stored only on this device.</p>
+      <p class="tiny dim" style="margin-top:22px;line-height:1.5">Fourth &amp; Forever is an unofficial fan game, not affiliated with or endorsed by the NFL or any team. Rosters are built from the open nflverse roster data (1970–2025); player ratings are the game's own estimates. All progress is stored only on this device.</p>
       <p class="tiny dim build-line">v${VERSION} · ${BUILD}${shell ? ` · app ${shell}` : ''}${source() === 'bundled' ? ' · offline copy' : ''}</p>
     </div>`;
   actions(el, {

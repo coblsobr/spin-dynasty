@@ -1,8 +1,8 @@
-// Spin Dynasty service worker (template: tools/build_web.mjs fills in BUILD and writes web/sw.js).
+// Fourth & Forever service worker (template: tools/build_web.mjs fills in BUILD and writes web/sw.js).
 // Every build gets its own cache holding the whole game, so the game always runs from one consistent
 // build and works offline. When a new build is deployed the browser finds this file changed, installs
 // the new build in the background, and the page reloads into it at the next calm moment (see src/hosting.js).
-const BUILD = 'aed9914fdd';
+const BUILD = '721c53594d';
 const CACHE = 'sd-' + BUILD;
 const FILES = [
   './',

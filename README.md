@@ -1,4 +1,8 @@
-# Spin Dynasty
+# Fourth & Forever
+
+*Called Spin Dynasty until version 1.3. The repo, the site address, the APK file name, the app id
+(`com.spindynasty.app`) and the signing key keep the old name so installed copies keep updating. The home screen
+label is "4th & Forever", because phones cut off the full name.*
 
 An ad-free football draft-and-dynasty game for Android. Spin a city and a decade (1970s to 2020s), draft one of the
 top three real players at an open position from that team-era, and fill eleven spots: five on offense (QB, RB, WR, TE,
@@ -180,6 +184,6 @@ offline). Screens are in `screenshots/` (`00-overview.png` is in git; run the to
 
 ## Notes
 
-- Spin Dynasty is an unofficial fan game. It is not affiliated with or endorsed by the NFL, the NFLPA or any team.
+- Fourth & Forever is an unofficial fan game. It is not affiliated with or endorsed by the NFL, the NFLPA or any team.
   It uses city names and colors only (no team nicknames or logos) plus real player names.
 - Rosters come from the open nflverse data. Player ratings are the game's own estimates.

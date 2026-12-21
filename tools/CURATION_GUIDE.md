@@ -1,6 +1,6 @@
 # Rating curation guide
 
-Spin Dynasty is a football draft game: the player rolls a franchise + decade (e.g. "1990s Dallas Cowboys")
+Fourth & Forever is a football draft game: the player rolls a franchise + decade (e.g. "1990s Dallas Cowboys")
 and drafts one player from that team-decade at an open position. Each team-decade shows its top 4 players per
 position group, sorted by rating. Ratings must therefore make the *right* stars show up, rated sensibly.
 

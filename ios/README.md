@@ -1,4 +1,4 @@
-# Spin Dynasty for iPhone
+# Fourth & Forever for iPhone
 
 The iPhone app is a small Swift shell around the same game as the Android app. It loads the live site
 (https://coblsobr.github.io/spin-dynasty/), so every game update reaches it the next time it opens, and it carries a
