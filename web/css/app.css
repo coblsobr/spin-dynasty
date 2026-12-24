@@ -804,12 +804,10 @@ html.dark .city-btn.on { background: linear-gradient(rgba(242, 181, 48, .22), rg
 .pcard-bg[data-move='holo'] { animation: pcard-holo 6s ease-in-out infinite alternate; }
 .pcard-bg[data-move='lava'] { animation: pcard-holo 14s ease-in-out infinite alternate; }
 .pcard-bg[data-move='aurora'] { animation: pcard-aurora 14s ease-in-out infinite alternate; }
-.pcard-bg[data-move='drift'] { animation: pcard-drift 9s linear infinite; }
 .pcard-bg[data-move='chase'] { animation: pcard-chase 1.2s steps(2) infinite; }
 @keyframes pcard-shine { 0%, 35% { background-position: 100% 0, 0 0, 0 0; } 75%, 100% { background-position: 0 0, 0 0, 0 0; } }
 @keyframes pcard-holo { to { background-position: 0 0, 100% 0; } }
 @keyframes pcard-aurora { to { background-position: center, 0 0, 100% 0; } }
-@keyframes pcard-drift { to { background-position: 0 92px, 0 0; } }
 @keyframes pcard-chase { to { background-position: 20px 0, 0 0, 0 0; } }
 /* only the card being shown off moves; lists of them stay still */
 .pcard-bg.still, .still .pcard-bg { animation: none; }

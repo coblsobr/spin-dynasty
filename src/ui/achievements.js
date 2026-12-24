@@ -2,7 +2,7 @@
 import { go, actions, h, icon } from './core.js';
 import { store } from '../store.js';
 import { ACH, SECTIONS, BY_ID, timesEarned, progress, isOnce, themeProgress } from '../achievements.js';
-import { cardHtml, unlocksHtml, unlockedEmblem } from './card.js';
+import { cardHtml, unlocksHtml, unlockedEmblem, unlockedText } from './card.js';
 import { esc } from '../util.js';
 import { sfx, buzz } from '../fx.js';
 import { THEME } from '../themes.js';
@@ -13,7 +13,7 @@ const queue = []; // { id } for a first time, { again: [ids] }, or { more: count
 let showing = false;
 const FULL = 4; // first times shown one by one before the rest are summed up
 // the biggest go first
-const RANK = ['theme', 'title', 'career', 'season', 'stats', 'draft', 'player', 'game', 'score', 'days', 'collect'];
+const RANK = ['theme', 'title', 'career', 'collect', 'season', 'stats', 'draft', 'player', 'game', 'days'];
 const rank = (id) => RANK.indexOf(BY_ID[id].sec);
 
 /**
@@ -45,7 +45,7 @@ function bannerHtml(x) {
     return `<div class="ach-banner ${a.bad ? 'bad' : ''}" role="status">
       ${em ? `<span class="ach-emblem">${em}</span>` : `<span class="ach-medal">${icon(a.icon)}</span>`}
       <div class="grow"><div class="ach-k">Achievement unlocked</div><div class="ach-n">${esc(a.name)}</div><div class="ach-d">${esc(a.desc)}</div>
-        <div class="ach-t">New title: <b>${esc(a.title)}</b></div></div>
+        <div class="ach-t">${unlockedText(a)}</div></div>
     </div>`;
   }
   const names = (x.again || []).map((id) => BY_ID[id].name);
@@ -96,7 +96,7 @@ export function render(el) {
   el.innerHTML = `<div class="topbar"><button class="iconbtn" data-act="back">${icon('back')}</button><div class="title">Achievements</div></div>
     <div class="content">
       <button class="pcard-btn" data-act="card" aria-label="Edit your player card">${cardHtml()}</button>
-      <p class="dim small center" style="margin:8px 0 12px">Each one unlocks a title for your card. Some add an emblem, a background or a whole theme.</p>
+      <p class="dim small center" style="margin:8px 0 12px">Each one unlocks something: a title, an emblem or a background for your card, or a whole theme.</p>
       <div class="ach-sum">
         <div><b>${p.earned}</b><span>of ${p.of} earned</span></div>
         <div><b>${p.total}</b><span>times earned</span></div>

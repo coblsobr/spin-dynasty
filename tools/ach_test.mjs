@@ -27,7 +27,7 @@ const history = [], meta = { drafted: {}, rings: {} }, first = {}; // one long c
 const cities = Object.keys(db.FRANCHISES);
 for (let i = 0; i < N; i++) {
   const lineup = draft();
-  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0, 3, cities[i % 32])) c[id] = (c[id] || 0) + 1;
+  for (const id of draftAch(lineup, Math.random() < 0.1 ? 3 : 0)) c[id] = (c[id] || 0) + 1;
   const run = { id: 'x' + i, n: i, team: { name: 'Test', abbr: 'TST', c1: '#ff0', c2: '#000' } };
   const lg = createLeague(makeUserTeam(run.team, lineup), { difficulty: diff, city: cities[i % 32] });
   run.league = lg;
@@ -46,6 +46,6 @@ for (const a of ACH) {
   if (['theme', 'days', 'collect'].includes(a.sec)) continue; // see theme_test.mjs; the clock; how many others you have
   const n = c[a.id] || 0;
   const per = isOnce(a.id) ? (first[a.id] ? `by season ${first[a.id]}` : 'not in 250 seasons')
-    : ['game', 'score', 'player'].includes(a.sec) ? `${(n / games * 100).toFixed(2)}% of games` : `${(n / N * 100).toFixed(1)}% of seasons`;
+    : ['game', 'player'].includes(a.sec) ? `${(n / games * 100).toFixed(2)}% of games` : `${(n / N * 100).toFixed(1)}% of seasons`;
   console.log(`${a.id.padEnd(13)} ${String(isOnce(a.id) ? '' : n).padStart(5)}  ${per}`);
 }

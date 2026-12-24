@@ -109,13 +109,16 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   a bye, the bracket reseeds each round, and the Championship Game is at a neutral site. Ties go to head-to-head, then
   division record (within a division), conference record, point differential, points scored.
   Seasons started before the league had divisions finish under the old format.
-- **Achievements**: 193 of them, from single games (21-point comeback, overtime win, tie, shutout), odd scores, big
-  individual days and seasons, championships, drafts, whole careers and playing on certain days. Most count how many
-  times you've earned them; milestones count once. A banner drops in for each new one, and a single one sums up the
-  repeats. Seasons finished before an achievement existed are credited where the saved record allows (comebacks and
-  box-score feats can't be read back).
-- **Player card**: a title, an emblem and a background, shown on the home screen and the recap. Every achievement
-  unlocks a title, and many add an emblem or a background too. Tap the card to change it and to put your name on it.
+- **Achievements**: 85 of them, one per idea and mostly the hard or the funny version of it: single games (21-point
+  comeback, overtime win, 50-point rout), big individual days and seasons, championships, drafts, whole careers and
+  playing on certain days. Most count how many times you've earned them; milestones count once. A banner drops in for
+  each new one, and a single one sums up the repeats. Seasons finished before an achievement existed are credited where
+  the saved record allows (comebacks and box-score feats can't be read back). There were 193 until 1.6; what you had
+  earned of the ones that stayed still counts.
+- **Player card**: a title, an emblem and a background, shown on the home screen and the recap. There are
+  35 titles, 35 emblems and 38 backgrounds; every achievement outside the themes unlocks at least one of them. Tap the
+  card to change it and to put your name on it. If you were wearing something that was cut, the card shows the best
+  thing you've earned instead.
 - **Themes**: 16 looks ([all of them](screenshots/themes.png)). Everyone starts with the original; each of the other 15
   is unlocked by one hard task, listed first under Achievements. The picker (Themes on the home screen, or Settings)
   stays put at the bottom while the page above restyles, and says what each locked one needs and how far along you are.
@@ -215,7 +218,7 @@ mustard, red and green): a cream pinstripe background, a glossy black title bar 
 gel buttons with a hard gloss line across the middle, grouped cream table rows with chevrons, ON/OFF slide
 switches, segmented controls, metallic rating badges and an enamel slot machine. The app icon is the original
 spin-arrow football, made glossy. Text is Roboto with Roboto Condensed headlines (Apache License 2.0, bundled
-offline). Screens are in `screenshots/` (`00-overview.png` is in git; run the tour to regenerate the rest).
+offline). Screens are in `screenshots/` (`00-overview.png` and `themes.png` are in git; run the tour to regenerate the rest).
 
 ## Notes
 

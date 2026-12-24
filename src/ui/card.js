@@ -17,25 +17,33 @@ const FREE = {
 };
 const NAME_MAX = 16;
 
-const TITLES = Object.fromEntries([...FREE.title, ...ACH.map((a) => [a.id, a.title])]);
+const TITLES = Object.fromEntries([...FREE.title, ...ACH.filter((a) => a.title).map((a) => [a.id, a.title])]);
 const styleName = (id) => (id === 'city' ? 'Home colors' : STYLES[id].name);
 
 /** Everything there is of one part of the card: { id, by: the achievement that unlocks it (none if free), open }. */
 function wardrobe(part) {
   const free = FREE[part].map((x) => ({ id: Array.isArray(x) ? x[0] : x, open: true }));
-  const earned = ACH.filter((a) => part === 'title' || a[part])
+  const earned = ACH.filter((a) => a[part])
     .map((a) => ({ id: part === 'title' ? a.id : a[part], by: a, open: timesEarned(a.id) > 0 }));
   return [...free, ...earned];
 }
+
+// Worn in place of a piece that has been cut from the game: the first of these you've earned.
+const PROUD = ['champ_goat', 'perfect', 'titles10', 'champ_legend', 'threepeat', 'unbeaten', 'cinderella', 'underdog', 'champ_pro', 'champ_rookie'];
+const instead = (part, plain) => {
+  const a = PROUD.map((id) => ACH.find((x) => x.id === id)).find((x) => x[part] && timesEarned(x.id));
+  return a ? (part === 'title' ? a.id : a[part]) : plain;
+};
+const worn = (part, id, known, plain) => (known ? id : id ? instead(part, plain) : plain);
 
 /** Your card as saved, with the defaults filled in. */
 export function myCard() {
   const c = store.meta.card || {};
   return {
     name: c.name || 'Coach',
-    title: TITLES[c.title] ? c.title : 'rookie',
-    emblem: c.emblem === 'letter' || EMBLEMS[c.emblem] ? c.emblem : 'football',
-    style: c.style === 'city' || STYLES[c.style] ? c.style : 'city',
+    title: worn('title', c.title, TITLES[c.title], 'rookie'),
+    emblem: worn('emblem', c.emblem, c.emblem === 'letter' || EMBLEMS[c.emblem], 'football'),
+    style: worn('style', c.style, c.style === 'city' || STYLES[c.style], 'city'),
   };
 }
 
@@ -77,13 +85,18 @@ export function cardHtml({ stats = false, card = myCard() } = {}) {
   </div>`;
 }
 
-/** What an achievement adds to your card: its title, and its emblem and background if it has them. */
+/** What an achievement adds to your card: a title, an emblem, a background or a mix of them. */
 export function unlocksHtml(a) {
-  return `<div class="unlocks"><span class="u-title">${esc(a.title)}</span>${a.emblem ? `<span class="u-emblem">${emblemHtml(a.emblem)}</span>` : ''}${a.style ? `<span class="u-style">${backHtml(a.style, true)}</span>` : ''}</div>`;
+  return `<div class="unlocks">${a.title ? `<span class="u-title">${esc(a.title)}</span>` : ''}${a.emblem ? `<span class="u-emblem">${emblemHtml(a.emblem)}</span>` : ''}${a.style ? `<span class="u-style">${backHtml(a.style, true)}</span>` : ''}</div>`;
 }
 
-/** The emblem a new achievement unlocked, for its banner (or nothing). */
+/** What a new achievement unlocked, for its banner: the emblem's picture (or nothing), and a line of text. */
 export const unlockedEmblem = (a) => (a.emblem ? emblemHtml(a.emblem) : '');
+export function unlockedText(a) {
+  if (a.title) return `New title: <b>${esc(a.title)}</b>`;
+  if (a.style) return `New background: <b>${esc(styleName(a.style))}</b>`;
+  return a.emblem ? 'New emblem for your card' : '';
+}
 
 // ------------------------------------------------------------------ screen
 const PARTS = [['title', 'Title'], ['emblem', 'Emblem'], ['style', 'Background']];
@@ -117,7 +130,7 @@ export function render(el, params = {}) {
     const isNew = i.open && i.by && fresh.has(i.by.id);
     const lock = i.open ? '' : `<span class="pick-lock">${icon('lock')}</span>`;
     const tag = isNew ? '<em class="pick-new">New</em>' : '';
-    const label = part === 'emblem' ? `aria-label="${esc(i.by ? i.by.title : i.id)}"` : '';
+    const label = part === 'emblem' ? `aria-label="${esc(i.by ? i.by.name : i.id)}"` : '';
     const body = part === 'title' ? `<span>${esc(TITLES[i.id])}</span>${on ? icon('check') : ''}`
       : part === 'emblem' ? emblemHtml(i.id)
         : `<span class="pick-swatch">${backHtml(i.id, true)}</span><span>${esc(styleName(i.id))}</span>`;
