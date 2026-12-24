@@ -3,7 +3,7 @@ import { go, actions, modal, teamBadge, stamp, $, $$, icon, decHtml } from './co
 import { store } from '../store.js';
 import { posLabel, rosterOf } from '../db.js';
 import { userGameThisWeek, playWeek, syncDifficulty, ROUND_NAMES } from '../sim/league.js';
-import { scanGames } from '../achievements.js';
+import { scanGames, watchedLive } from '../achievements.js';
 import { announce } from './achievements.js';
 import { simulateGame, statLine } from '../sim/engine.js';
 import { esc, accent, onColor } from '../util.js';
@@ -212,6 +212,7 @@ function finish(skipped) {
   const lg = L();
   const entry = playWeek(lg, st.res);
   const got = scanGames(lg);
+  if (!skipped) got.push(...watchedLive());
   delete store.run.pending;
   store.saveRun();
   if (got.length) setTimeout(() => announce(got), skipped ? 1500 : 2100);

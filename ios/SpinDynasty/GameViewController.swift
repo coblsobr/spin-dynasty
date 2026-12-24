@@ -35,12 +35,12 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     /// First launch of a new app version: start from a fresh copy of the site, in case an old one is stuck.
     private var needsReset: Bool { UserDefaults.standard.string(forKey: "resetFor") != buildId }
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
+    /// Light status bar text, for dark themes (the page says: AndroidBridge.setBars).
+    private var lightBar = false
+    override var preferredStatusBarStyle: UIStatusBarStyle { lightBar ? .lightContent : .darkContent }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = Self.paper
-
         let content = WKUserContentController()
         content.add(WeakMessageHandler(self), name: "sd")
         content.addUserScript(WKUserScript(source: Self.bridgeScript(version: appVersion),
@@ -53,8 +53,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
 
         web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
-        web.backgroundColor = Self.paper
-        web.scrollView.backgroundColor = Self.paper
+        // start in the colours of the theme that was on last time
+        paintBars(UserDefaults.standard.string(forKey: "barColor") ?? "", light: UserDefaults.standard.bool(forKey: "barLight"))
         web.scrollView.bounces = false
         web.scrollView.showsVerticalScrollIndicator = false
         web.scrollView.showsHorizontalScrollIndicator = false
@@ -91,6 +91,20 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     deinit {
         timer?.invalidate()
         NotificationCenter.default.removeObserver(self)
+    }
+
+    /// Paint what shows around the page (behind the status bar) in the theme's page colour, "#rrggbb".
+    private func paintBars(_ hex: String, light: Bool) {
+        var color = Self.paper
+        if hex.count == 7, hex.hasPrefix("#"), let v = UInt32(hex.dropFirst(), radix: 16) {
+            color = UIColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255,
+                            blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        }
+        view.backgroundColor = color
+        web.backgroundColor = color
+        web.scrollView.backgroundColor = color
+        lightBar = light
+        setNeedsStatusBarAppearanceUpdate()
     }
 
     // MARK: - Live site and bundled copy
@@ -203,7 +217,8 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
               post({ fn: 'storePut', k: String(k), v: v == null ? null : String(v), ts: ts == null ? null : String(ts) });
             },
             vibrate: function (ms) { post({ fn: 'vibrate', ms: Number(ms) || 10 }); },
-            keepAwake: function (on) { post({ fn: 'keepAwake', on: !!on }); }
+            keepAwake: function (on) { post({ fn: 'keepAwake', on: !!on }); },
+            setBars: function (color, light) { post({ fn: 'setBars', color: String(color), light: !!light }); }
           };
         })();
         """
@@ -232,6 +247,12 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
             }
         case "vibrate":
             haptics.buzz(ms: (m["ms"] as? NSNumber)?.doubleValue ?? 10)
+        case "setBars":
+            let color = m["color"] as? String ?? "", light = (m["light"] as? Bool) ?? false
+            UserDefaults.standard.set(color, forKey: "barColor")
+            UserDefaults.standard.set(light, forKey: "barLight")
+            paintBars(color, light: light)
+            log("bars \(color) \(light ? "light" : "dark") text")
         case "keepAwake":
             UIApplication.shared.isIdleTimerDisabled = (m["on"] as? Bool) ?? false
         default:

@@ -46,6 +46,7 @@ const DEFAULT_SETTINGS = {
   haptics: true,
   speed: 60, // seconds per live game
   dark: false,
+  theme: 'original',
   dev: false, // dev mode: every rating shown in the draft, every difficulty open
 };
 
@@ -54,6 +55,8 @@ const DEFAULT_SETTINGS = {
 function loadSettings() {
   const s = load(K.settings, {});
   if (s.speed && !s.speedV) s.speed *= 2;
+  // Before 1.5, erasing the history lost that mark, so the speed doubled again: put it back on the scale.
+  if (s.speed && ![30, 60, 90].includes(s.speed)) s.speed = s.speed > 90 ? s.speed / 2 : 60;
   return { ...DEFAULT_SETTINGS, ...s, speedV: 2 };
 }
 
@@ -102,7 +105,7 @@ export const store = {
   clearRun() { this.run = null; save(K.run, null); },
   resetAll() {
     for (const k of [K.settings, K.run, K.history, K.meta]) save(k, null);
-    this.settings = { ...DEFAULT_SETTINGS };
+    this.settings = { ...DEFAULT_SETTINGS, speedV: 2 };
     this.run = null;
     this.history = [];
     this.meta = { runs: 0, drafted: {}, rings: {}, names: {} };

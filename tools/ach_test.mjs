@@ -43,7 +43,7 @@ for (let i = 0; i < N; i++) {
 }
 console.log(`N=${N} seasons (${games} games) diff=${diff} strat=${strat}`);
 for (const a of ACH) {
-  if (a.sec === 'days' || a.sec === 'collect') continue; // the clock, and how many others you have
+  if (['theme', 'days', 'collect'].includes(a.sec)) continue; // see theme_test.mjs; the clock; how many others you have
   const n = c[a.id] || 0;
   const per = isOnce(a.id) ? (first[a.id] ? `by season ${first[a.id]}` : 'not in 250 seasons')
     : ['game', 'score', 'player'].includes(a.sec) ? `${(n / games * 100).toFixed(2)}% of games` : `${(n / N * 100).toFixed(1)}% of seasons`;

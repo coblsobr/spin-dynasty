@@ -22,6 +22,7 @@ const P = {
   down: '<path d="M6 9.5l6 6 6-6"/>',
   sound: '<path d="M3.5 9.5h3.7L12 5.5v13l-4.8-4H3.5z" fill="currentColor" stroke-width="1.8"/><path d="M15.5 9.2a4.2 4.2 0 0 1 0 5.6M18.3 6.6a8 8 0 0 1 0 10.8"/>',
   mute: '<path d="M3.5 9.5h3.7L12 5.5v13l-4.8-4H3.5z" fill="currentColor" stroke-width="1.8"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.3-1 2.1-2.2-.3-1.6.6-2.6 2.2-2.6H18a3 3 0 0 0 3-3C21 7 17 3 12 3z" stroke-width="2"/><g fill="currentColor" stroke="none"><circle cx="7.8" cy="12" r="1.5"/><circle cx="10" cy="7.8" r="1.5"/><circle cx="14.6" cy="7.6" r="1.5"/></g>',
   medal: '<path d="M7.5 2.5L12 9.5l4.5-7" stroke-width="3"/><path d="M12 9a6.2 6.2 0 1 1 0 12.4A6.2 6.2 0 0 1 12 9zm0 3.4a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z" fill="currentColor" fill-rule="evenodd" stroke="none"/>',
   help: '<path d="M9.2 9.2a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.9v.8"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.3" stroke-width="2"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',

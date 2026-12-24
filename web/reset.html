@@ -32,7 +32,7 @@
       } catch (e) {}
       // Refresh the browser's own cache too (the site allows it to keep files for 10 minutes).
       try {
-        var files = ['./', 'index.html', 'js/app.js', 'js/data.js', 'css/app.css', 'css/fonts.css', 'sw.js', 'version.json'];
+        var files = ['./', 'index.html', 'js/app.js', 'js/data.js', 'css/app.css', 'css/themes.css', 'css/theme-fonts.css', 'css/fonts.css', 'sw.js', 'version.json'];
         await Promise.all(files.map(function (f) { return fetch(f, { cache: 'reload' }).catch(function () {}); }));
       } catch (e) {}
       try { if (window.AndroidBridge && AndroidBridge.resetDone) AndroidBridge.resetDone(); } catch (e) {}

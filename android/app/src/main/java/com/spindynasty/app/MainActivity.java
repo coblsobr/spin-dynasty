@@ -35,6 +35,7 @@ import java.util.Map;
  * (its service worker keeps an offline copy). If the site can't be reached and nothing is cached yet,
  * the copy bundled in the APK (assets/index.html) is used instead; that copy keeps checking for the site
  * and switches back to it (reloadLive) as soon as it answers. Every fresh start tries the site first.
+ * The page also says which colour its theme needs around it (setBars).
  * Saves are mirrored to SharedPreferences so the live and bundled copies share one career.
  * Written without lambdas/AndroidX so it also builds with the plain SDK toolchain (tools/build_apk.sh).
  */
@@ -51,6 +52,7 @@ public class MainActivity extends Activity {
     private static final long LIVE_SLOW_TIMEOUT_MS = 30000; // the site answered; give the game time to load
 
     private WebView web;
+    private FrameLayout root;
     private SharedPreferences saves;   // mirror of the game's localStorage (sd.* keys)
     private SharedPreferences prefs;   // shell state
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -67,17 +69,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setBackgroundDrawable(new ColorDrawable(BG));
-        // Dark status/navigation icons on the light paper background.
-        int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-        if (Build.VERSION.SDK_INT >= 26) {
-            flags |= 0x10; // View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26)
-            getWindow().setNavigationBarColor(BG);
-        }
-        getWindow().getDecorView().setSystemUiVisibility(flags);
+        saves = getSharedPreferences("saves", MODE_PRIVATE);
+        prefs = getSharedPreferences("shell", MODE_PRIVATE);
 
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(BG);
+        root = new FrameLayout(this);
+        web = new WebView(this);
+        // Start in the colours of the theme that was on last time (the page sends them: Bridge.setBars).
+        paintBars(prefs.getInt("barColor", BG), prefs.getBoolean("barLightIcons", false));
         // Keep content clear of the status/navigation bars (Android 15+ draws edge-to-edge).
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
@@ -88,8 +86,6 @@ public class MainActivity extends Activity {
             }
         });
 
-        web = new WebView(this);
-        web.setBackgroundColor(BG);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -104,9 +100,6 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);                     // layout is designed for 100%
         s.setSupportZoom(false);
         s.setAllowContentAccess(false);
-
-        saves = getSharedPreferences("saves", MODE_PRIVATE);
-        prefs = getSharedPreferences("shell", MODE_PRIVATE);
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
         web.setWebViewClient(new WebViewClient() {
@@ -143,6 +136,21 @@ public class MainActivity extends Activity {
         // First launch of a new app version: start from a fresh copy of the site, in case an old one is stuck.
         if (!prefs.getBoolean("migrated", false)) web.loadUrl(MIGRATE_URL);
         else loadLive(needsReset() ? RESET_URL : LIVE_URL);
+    }
+
+    /** Paint what shows around the page (behind the status and navigation bars) and pick readable icons for it. */
+    @SuppressWarnings("deprecation")
+    private void paintBars(int color, boolean lightIcons) {
+        getWindow().setBackgroundDrawable(new ColorDrawable(color));
+        root.setBackgroundColor(color);
+        web.setBackgroundColor(color);
+        int flags = lightIcons ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        getWindow().setStatusBarColor(color);
+        if (Build.VERSION.SDK_INT >= 26) {
+            if (!lightIcons) flags |= 0x10; // View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26)
+            getWindow().setNavigationBarColor(color);
+        }
+        getWindow().getDecorView().setSystemUiVisibility(flags);
     }
 
     @SuppressWarnings("deprecation")
@@ -264,6 +272,24 @@ public class MainActivity extends Activity {
                 @Override
                 public void run() {
                     if (web != null) loadLive(RESET_URL);
+                }
+            });
+        }
+
+        /** The theme's page colour (#rrggbb), for the strips behind the phone's own bars. */
+        @JavascriptInterface
+        public void setBars(String color, final boolean lightIcons) {
+            final int c;
+            try {
+                c = android.graphics.Color.parseColor(color);
+            } catch (Exception e) {
+                return;
+            }
+            prefs.edit().putInt("barColor", c).putBoolean("barLightIcons", lightIcons).apply();
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (web != null) paintBars(c, lightIcons);
                 }
             });
         }

@@ -94,8 +94,8 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
 
 - **Dev mode** is for testing and hidden: in Settings, tap Haptics 4 times and then Sound 4 times. That turns it on
   and shows its switch under Developer; the same taps again turn it off and hide it. With it on, every player's rating
-  and rank show in the draft without scouting, and every difficulty can be picked without unlocking it. A draft made
-  with it on can't earn Blind Faith.
+  and rank show in the draft without scouting, and every difficulty and theme can be used without unlocking it. A
+  draft made with it on can't earn Blind Faith or count toward Chalk Talk.
 - **Offense and defense count the same**: the quarterback is the most valuable pick, and every other spot moves results
   by about the same amount, defensive or not (10 rating points at a defensive spot are worth 2 to 3 points a game, as
   at RB, WR or OL; the tight end and kicker a little less). The team overall weighs the spots the same way.
@@ -109,13 +109,39 @@ bundled inside the APK. No ads, no tracking, no account; progress stays on the d
   a bye, the bracket reseeds each round, and the Championship Game is at a neutral site. Ties go to head-to-head, then
   division record (within a division), conference record, point differential, points scored.
   Seasons started before the league had divisions finish under the old format.
-- **Achievements**: 178 of them, from single games (21-point comeback, overtime win, tie, shutout), odd scores, big
+- **Achievements**: 193 of them, from single games (21-point comeback, overtime win, tie, shutout), odd scores, big
   individual days and seasons, championships, drafts, whole careers and playing on certain days. Most count how many
   times you've earned them; milestones count once. A banner drops in for each new one, and a single one sums up the
   repeats. Seasons finished before an achievement existed are credited where the saved record allows (comebacks and
   box-score feats can't be read back).
 - **Player card**: a title, an emblem and a background, shown on the home screen and the recap. Every achievement
   unlocks a title, and many add an emblem or a background too. Tap the card to change it and to put your name on it.
+- **Themes**: 16 looks ([all of them](screenshots/themes.png)). Everyone starts with the original; each of the other 15
+  is unlocked by one hard task, listed first under Achievements. The picker (Themes on the home screen, or Settings)
+  stays put at the bottom while the page above restyles, and says what each locked one needs and how far along you are.
+  Themes change colours, fonts and shapes only. Dark mode belongs to the original.
+
+  | Theme | How to unlock it |
+  |---|---|
+  | Snow Game | Win a playoff game where neither team scores more than 17 |
+  | Groovy | Win a title with 3 or more players from the 1970s |
+  | Tailgate | Win a game on 6 different Sundays |
+  | Comic Book | Your RB, WR and TE each break a play of 50+ yards in one game |
+  | Wax Pack | Draft 50 different players from the all-time top 10 at their position |
+  | Handheld | Watch 30 games live from kickoff to the final whistle |
+  | Retro PC | Go 5 games in a row without a turnover in one season |
+  | Varsity | Win 3 titles with a player from your home city's team |
+  | Leatherhead | Win 10 games without throwing a touchdown pass |
+  | Chalk Talk | Win 3 titles on Legend without using a scout or a re-spin |
+  | Synthwave | Win a title on Pro or harder without ever trailing in the playoffs |
+  | Haunted | Win a title after losing 2 games in a row that season |
+  | Arcade | Score 50 or more points in 25 different games |
+  | Jumbotron | Win by 250 different final scores |
+  | Hall of Fame | Win 3 titles on G.O.A.T. |
+
+  In simulated careers a good drafter has about 2 after 10 seasons, 7 after 25 and 10 after 50, and no season ever
+  unlocked more than 3 (`tools/theme_test.mjs`). Seasons already played count where the saved record allows: turnovers,
+  touchdown passes, trailing in the playoffs and unused scouts weren't saved before 1.5, so those start from zero.
 - **Recap**: MVP, Offensive/Defensive Player of the Year, title-game MVP, All-Pro team. Champions go into the
   **Hall of Fame**; every season is in **History**; **Records** tracks all-time bests.
 
@@ -128,12 +154,13 @@ src/                 game source (vanilla JS modules)
   sim/ratings.js     team ratings from a lineup
   sim/summary.js     the saved record of a finished season
   ui/city.js         home city picker
-  achievements.js    achievement list, checks and counts
+  achievements.js    achievement list, checks and counts, and the themes' tasks (themeCounts)
+  themes.js          the list of themes and which one is on; ui/themes.js is the picker
   cards/*.js         the emblems and backgrounds for player cards, drawn as SVG and CSS
   ui/card.js         the player card and the screen for changing it
   ui/*.js            screens: home, levels (difficulty picker), draft, season, live, recap, achievements, history, settings
   hosting.js         web-app install, service worker registration, self-update, Android shell handshake
-web/                 what ships (index.html, css/, js/app.js bundle, js/data.js player database, manifest, icons, sw.js)
+web/                 what ships (index.html, css/ with themes.css for every look but the original, js/app.js bundle, js/data.js player database, manifest, icons, sw.js)
 android/             Android project (MainActivity loads the live site in a WebView, falls back to bundled web/)
 tools/
   build_web.mjs      bundles src/ -> web/js/app.js, inlines the fonts, writes web/sw.js + web/version.json
@@ -151,6 +178,9 @@ tools/
   sim_test.mjs, tune.mjs, leaders.mjs   balance checks for the simulator
   schedule_test.mjs  checks every generated schedule against the 17-game formula and the playoff seeding
   ach_test.mjs       how often each achievement is earned (node tools/ach_test.mjs 300 rookie random)
+  theme_test.mjs     plays whole careers to see how long each theme takes to unlock
+  theme_contrast.cjs checks that text is readable in every theme
+  fonts/             the themes' title fonts, trimmed (SIL Open Font License, see LICENSES.txt)
   stint_test.mjs     same lineup, one player swapped between two stints: shows how much a player's era matters
   seed_history.mjs   simulates past seasons (fills Hall of Fame / Record Book for screenshots)
   icon/              icon source (icon.svg) and renderer (Android launcher + web/icons)

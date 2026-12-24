@@ -26,12 +26,24 @@ for (const [family, pkg, weights, styles] of FONTS) {
 }
 fs.writeFileSync('web/css/fonts.css', css);
 
+// Title fonts for the themes (tools/fonts: trimmed copies, SIL Open Font License). Each is scaled to about the width
+// of Roboto Condensed Bold and centred on the same line, so changing the theme doesn't move anything.
+const LINE = 1.171; // Roboto's ascent + descent
+let theme = '/* Fonts for the themes: SIL Open Font License 1.1, see licenses.txt */\n';
+for (const { family, file, scale, cap } of JSON.parse(fs.readFileSync('tools/fonts/fonts.json', 'utf8'))) {
+  const pct = (v) => `${(v * 100).toFixed(1)}%`;
+  const up = (LINE + cap * scale) / 2 / scale, down = (LINE - cap * scale) / 2 / scale;
+  theme += `@font-face{font-family:'${family}';font-weight:100 900;font-style:normal;font-display:block;size-adjust:${pct(scale)};ascent-override:${pct(up)};descent-override:${pct(down)};line-gap-override:0%;src:url(data:font/woff2;base64,${fs.readFileSync(`tools/fonts/${file}`).toString('base64')}) format('woff2')}\n`;
+}
+fs.writeFileSync('web/css/theme-fonts.css', theme);
+fs.copyFileSync('tools/fonts/LICENSES.txt', 'web/licenses.txt');
+
 const files = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((d) => (d.isDirectory() ? files(path.join(dir, d.name)) : [path.join(dir, d.name)]))
   .sort();
 const hash = crypto.createHash('sha256').update(VERSION);
 for (const f of [...files('src'), 'tools/sw.js', 'tools/build_web.mjs', 'web/index.html', 'web/manifest.webmanifest',
-  'web/css/app.css', 'web/css/fonts.css', 'web/js/data.js', ...files('web/icons')]) {
+  'web/css/app.css', 'web/css/themes.css', 'web/css/fonts.css', 'web/css/theme-fonts.css', 'web/licenses.txt', 'web/js/data.js', ...files('web/icons')]) {
   hash.update(f).update(fs.readFileSync(f));
 }
 const BUILD = hash.digest('hex').slice(0, 10);

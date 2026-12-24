@@ -12,6 +12,13 @@ function pack(a, lg) {
   };
 }
 
+/** One of your games as the themes' tasks see it: `np` = you threw no touchdown passes, `nt` = no turnovers. */
+export const gameMarks = (e) => ({
+  round: e.round, us: e.us, them: e.them, res: e.res,
+  ...(e.box && !Object.values(e.box).some((s) => s && s.pTD > 0) && { np: true }),
+  ...(e.ts && !e.ts.to && { nt: true }),
+});
+
 /** Build the permanent record of a finished season. */
 export function buildSummary(run) {
   const lg = run.league;
@@ -21,8 +28,13 @@ export function buildSummary(run) {
   const aw = computeAwards(lg);
   const games = lg.log.map((e) => {
     const o = lg.teams[e.opp];
-    return { wk: e.wk, round: e.round, opp: { name: o.name, dec: o.dec, abbr: o.abbr, c1: o.c1, c2: o.c2 }, home: e.home, us: e.us, them: e.them, ot: e.ot, res: e.res, pog: e.pog ? { name: e.pog.name, mine: e.pog.team === 0 } : null };
+    return { ...gameMarks(e), wk: e.wk, opp: { name: o.name, dec: o.dec, abbr: o.abbr, c1: o.c1, c2: o.c2 }, home: e.home, ot: e.ot, pog: e.pog ? { name: e.pog.name, mine: e.pog.team === 0 } : null };
   });
+  // for the themes: never behind in the playoffs; a draft with no scouts or re-spins used
+  const po = lg.log.filter((e) => e.round !== undefined && e.round !== null);
+  const ahead = po.length > 0 && po.every((e) => e.down === 0);
+  const d = run.draft;
+  const unaided = !!d && !d.dev && d.scoutsMax !== undefined && d.scouts >= d.scoutsMax && d.respins >= d.scoutsMax;
   const playoffWins = lg.log.filter((e) => e.round !== undefined && e.res === 'W').length;
   const perfect = f.code === 'champion' && r.l === 0 && r.t === 0;
   const champT = lg.playoffs && lg.teams[lg.playoffs.champion];
@@ -49,6 +61,7 @@ export function buildSummary(run) {
     finish: f.code, finishText: f.text,
     playoffWins,
     perfect,
+    ...(ahead && { ahead }), ...(unaided && { unaided }),
     games,
     stats: Object.fromEntries(mine.map((p) => [p.id, lg.stats[p.id] || null])),
     pstats: Object.fromEntries(mine.map((p) => [p.id, (lg.pstats && lg.pstats[p.id]) || null])),

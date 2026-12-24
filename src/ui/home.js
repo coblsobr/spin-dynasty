@@ -9,6 +9,8 @@ import { progress } from '../achievements.js';
 import { startSeason } from './draft.js';
 import { homeCity, chooseCity } from './city.js';
 import { cardHtml } from './card.js';
+import { themeSheet, themeCount } from './themes.js';
+import { currentTheme } from '../themes.js';
 
 let cityAsked = false; // asked once per launch, until a city is picked
 
@@ -29,6 +31,8 @@ function runSummary(run) {
   }
   return '';
 }
+
+const themeLine = () => { const n = themeCount(); return `${esc(currentTheme().name)} · ${n.have} of ${n.of} unlocked`; };
 
 export function render(el) {
   const newCards = (store.meta.cardNew || []).length;
@@ -53,7 +57,8 @@ export function render(el) {
         <button class="tile" data-act="ach" style="--tc:var(--purple)"><span class="ti">${icon('medal')}</span><b>Achievements</b><span>${A.earned} of ${A.of} earned</span>${A.fresh ? `<em class="tile-new">${A.fresh}</em>` : ''}</button>
         <button class="tile" data-act="records"><span class="ti">${icon('ledger')}</span><b>Record Book</b><span>Bests & legends</span></button>
         <button class="tile" data-act="history"><span class="ti">${icon('calendar')}</span><b>History</b><span>Every season</span></button>
-        <button class="tile" data-act="settings"><span class="ti">${icon('sliders')}</span><b>Settings</b><span>Sound, speed, dark mode</span></button>
+        <button class="tile" data-act="themes" style="--tc:var(--gold)"><span class="ti">${icon('palette')}</span><b>Themes</b><span data-slot="themes">${themeLine()}</span>${(store.meta.themeNew || []).length ? `<em class="tile-new">${store.meta.themeNew.length}</em>` : ''}</button>
+        <button class="tile" data-act="settings"><span class="ti">${icon('sliders')}</span><b>Settings</b><span>Sound, speed, home city</span></button>
       </div>
       <div data-slot="install"></div>
     </div>`;
@@ -74,6 +79,12 @@ export function render(el) {
     records: () => go('records'),
     history: () => go('history'),
     settings: () => go('settings'),
+    themes: (b) => {
+      sfx.tap();
+      const mark = b.querySelector('.tile-new');
+      if (mark) mark.remove();
+      themeSheet({ onClose: () => { const s = el.querySelector('[data-slot="themes"]'); if (s) s.innerHTML = themeLine(); } });
+    },
     how: () => howTo(),
   });
   if (canInstall()) showInstall();
@@ -120,7 +131,7 @@ export function howTo() {
       <div class="step"><div class="n">2</div><div><b>Draft one player</b><p>Pick one of the top 3 players at any position you still need. A player is rated for those years with that team: Aaron Rodgers on the 2010s Packers is far better than on the 2025 Steelers. Ratings are hidden: a <b>scout</b> shows a player's rating and all-time rank, and a <b>re-spin</b> replaces a bad roll. Rookie gives you 3 of each, every level up takes one away, and G.O.A.T. has none.</p></div></div>
       <div class="step"><div class="n">3</div><div><b>Fill 11 spots</b><p>Five on offense (QB, RB, WR, TE, offensive line), five on defense (DE, DT, LB, CB, S) and a kicker (K). Your team rating is built from your picks, and your team plays as your home city, in its colors.</p></div></div>
       <div class="step"><div class="n">4</div><div><b>Play the season</b><p>17 games against legendary team-decades, scheduled like the real league: you play in your home city's division and face your 3 rivals twice. Division winners take seeds 1–4, three wild cards per conference also get in. Each level up is a little tougher. Watch any game live (about a minute) or sim ahead, then chase the title in the playoffs.</p></div></div>
-      <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Earn <b>achievements</b> for comebacks, overtime wins, perfect seasons and more; each one unlocks a title for your <b>player card</b>, and many add an emblem or a background. Tap the card on the home screen to change it.</p></div></div>
+      <div class="step"><div class="n">5</div><div><b>Build your legacy</b><p>Champions go to your Hall of Fame. Every title unlocks a harder level: Rookie, Pro, Legend, G.O.A.T. Earn <b>achievements</b> for comebacks, overtime wins, perfect seasons and more; each one unlocks a title for your <b>player card</b>, and many add an emblem or a background. The hardest ones unlock <b>themes</b> that change the whole look of the game.</p></div></div>
     </div>
     <button class="btn primary block" data-close>Let's go</button>`).el.querySelector('[data-close]').addEventListener('click', (e) => {
     e.target.closest('.overlay').querySelector('.scrim').click();

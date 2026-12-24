@@ -1,0 +1,104 @@
+[
+ {
+  "family": "Theme Snow",
+  "file": "theme-snow.woff2",
+  "scale": 1.16,
+  "cap": 0.688
+ },
+ {
+  "family": "Theme Groovy",
+  "file": "theme-groovy.woff2",
+  "scale": 0.78,
+  "cap": 0.666
+ },
+ {
+  "family": "Theme Tailgate",
+  "file": "theme-tailgate.woff2",
+  "scale": 0.99,
+  "cap": 0.75
+ },
+ {
+  "family": "Theme Comic",
+  "file": "theme-comic.woff2",
+  "scale": 1.08,
+  "cap": 0.74
+ },
+ {
+  "family": "Theme Waxpack",
+  "file": "theme-waxpack.woff2",
+  "scale": 0.88,
+  "cap": 0.635
+ },
+ {
+  "family": "Theme Pocket",
+  "file": "theme-pocket.woff2",
+  "scale": 0.94,
+  "cap": 0.625
+ },
+ {
+  "family": "Theme Pixel",
+  "file": "theme-pixel.woff2",
+  "scale": 1.26,
+  "cap": 0.536
+ },
+ {
+  "family": "Theme Varsity",
+  "file": "theme-varsity.woff2",
+  "scale": 0.76,
+  "cap": 0.75
+ },
+ {
+  "family": "Theme Leather",
+  "file": "theme-leather.woff2",
+  "scale": 0.74,
+  "cap": 0.778
+ },
+ {
+  "family": "Theme Chalk",
+  "file": "theme-chalk.woff2",
+  "scale": 0.93,
+  "cap": 0.635
+ },
+ {
+  "family": "Theme Chalk Hand",
+  "file": "theme-chalk-hand.woff2",
+  "scale": 1.15,
+  "cap": 0.662
+ },
+ {
+  "family": "Theme Synthwave",
+  "file": "theme-synthwave.woff2",
+  "scale": 0.74,
+  "cap": 0.7
+ },
+ {
+  "family": "Theme Haunted",
+  "file": "theme-haunted.woff2",
+  "scale": 1.07,
+  "cap": 0.745
+ },
+ {
+  "family": "Theme Arcade",
+  "file": "theme-arcade.woff2",
+  "scale": 0.52,
+  "cap": 1.0
+ },
+ {
+  "family": "Theme Jumbotron",
+  "file": "theme-jumbotron.woff2",
+  "scale": 0.84,
+  "cap": 0.695
+ },
+ {
+  "family": "Theme Bulbs",
+  "file": "theme-bulbs.woff2",
+  "scale": 1.26,
+  "cap": 0.56
+ },
+ {
+  "family": "Theme Gold",
+  "file": "theme-gold.woff2",
+  "scale": 0.76,
+  "cap": 0.7
+ }
+]

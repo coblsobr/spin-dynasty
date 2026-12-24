@@ -5,8 +5,10 @@
 import { store } from './store.js';
 import { SLOTS, DEF_GROUPS, FRANCHISES, rankOf } from './db.js';
 import { lineupOvr, teamRatings } from './sim/ratings.js';
+import { gameMarks } from './sim/summary.js';
 
 export const SECTIONS = [
+  ['theme', 'Themes'],
   ['game', 'Games'],
   ['score', 'Funny scores'],
   ['player', 'Big days'],
@@ -20,11 +22,32 @@ export const SECTIONS = [
 ];
 
 // Each achievement unlocks a title for your player card; many add an emblem or a background too
-// (drawn in src/cards). `bad` ones are for things that go wrong.
+// (drawn in src/cards). `bad` ones are for things that go wrong. The Themes section unlocks the game's other looks
+// (src/themes.js): `need` is how many times the thing has to be done, shown as a progress bar.
 const list = [];
 let section = '';
 const A = (id, icon, name, desc, title, { e, s, bad } = {}) =>
   list.push({ id, sec: section, icon, name, desc, title, ...(e && { emblem: e }), ...(s && { style: s }), ...(bad && { bad }) });
+const T = (theme, icon, name, need, desc, title) =>
+  list.push({ id: 't_' + theme, sec: 'theme', icon, name, desc, title, theme, need });
+
+// Each asks for something different, so no single game or season unlocks a pile of them (tools/theme_test.mjs plays
+// careers to check). Half reward years of play, half are one hard feat.
+T('snow', 'shield', 'Frozen Solid', 1, 'Win a playoff game where neither team scores more than 17', 'Frozen Solid');
+T('groovy', 'respin', 'Far Out', 1, 'Win a title with 3 or more players from the 1970s', 'Far Out');
+T('tailgate', 'calendar', 'Season Tickets', 6, 'Win a game on 6 different Sundays', 'Parking Lot Legend');
+T('comic', 'flame', 'Ka-Boom!', 1, 'Your RB, WR and TE each break a play of 50+ yards in one game', 'Super Team-Up');
+T('waxpack', 'roster', 'Complete the Set', 50, 'Draft 50 different players from the all-time top 10 at their position', 'Card Collector');
+T('pocket', 'play', 'Glued to the Screen', 30, 'Watch 30 games live from kickoff to the final whistle', 'Glued to the Screen');
+T('retropc', 'check', 'No Error Messages', 5, 'Go 5 games in a row without a turnover in one season', 'Bug Free');
+T('varsity', 'roster', 'Hometown Heroes', 3, "Win 3 titles with a player from your home city's team", 'Big Man on Campus');
+T('leather', 'ball', 'Cloud of Dust', 10, 'Win 10 games without throwing a touchdown pass', 'Three Yards and a Cloud of Dust');
+T('chalk', 'scout', 'By the Book', 3, 'Win 3 titles on Legend without using a scout or a re-spin', 'Wrote the Playbook');
+T('synthwave', 'bolt', 'Never Look Back', 1, 'Win a title on Pro or harder without ever trailing in the playoffs', 'Never Looked Back');
+T('haunted', 'star', 'Back from the Dead', 1, 'Win a title after losing 2 games in a row that season', 'Back from the Dead');
+T('arcade', 'flame', 'High Score', 25, 'Score 50 or more points in 25 different games', 'High Score');
+T('jumbotron', 'ledger', 'Every Which Way', 250, 'Win by 250 different final scores', 'Seen Every Score');
+T('gold', 'crown', 'Bronze Bust', 3, 'Win 3 titles on G.O.A.T.', 'Immortal');
 
 section = 'game';
 A('comeback', 'bolt', 'Comeback Kids', 'Win after trailing by 21 or more', 'Never Out of It', { e: 'phoenix', s: 'flames' });
@@ -229,7 +252,7 @@ export const BY_ID = Object.fromEntries(ACH.map((a) => [a.id, a]));
 
 // Milestones: earned once, not counted again. Every other achievement counts how many times you've done it.
 const ONCE = new Set(['grandslam', 'b2b', 'threepeat', 'titles3', 'titles5', 'titles10', 'titles25', 'titlecities',
-  ...ACH.filter((a) => a.sec === 'career' || a.sec === 'collect').map((a) => a.id)]);
+  ...ACH.filter((a) => ['theme', 'career', 'collect'].includes(a.sec)).map((a) => a.id)]);
 export const isOnce = (id) => ONCE.has(id);
 
 // The achievements of versions before 1.4: seasons already played were credited with these, so only the rest are
@@ -322,6 +345,7 @@ export function gameAch(e, me, opp) {
     on(any((s) => run(s) >= 3), 'hattrick');
     on(any((s) => run(s) >= 4), 'fourtd');
     on(['RB', 'WR', 'TE'].every((g) => at(g).some((s) => run(s) > 0)), 'share');
+    on(['RB', 'WR', 'TE'].every((g) => at(g).some((s) => Math.max(s.rLong || 0, s.recLong || 0) >= 50)), 't_comic');
     on(any((s) => s.dTD > 0 || s.retTD > 0), 'housecall');
     on(any((s) => s.sck >= 3), 'sacks3');
     on(any((s) => s.dInt >= 2), 'int2');
@@ -512,6 +536,78 @@ export function careerAch(history, meta) {
   return out;
 }
 
+// ------------------------------------------------------------------ themes
+const RANKED = new Map(); // player card -> is it in the all-time top 10 at its position
+function topTen(p) {
+  const k = `${p.pid}|${p.from}|${p.g}`;
+  if (!RANKED.has(k)) { const r = rankOf(p); RANKED.set(k, !!r && r.rank <= 10); }
+  return RANKED.get(k);
+}
+const decadeOf = (p) => +String(p.from).slice(-4);
+const teamOf = (p) => String(p.from).slice(0, -4).trim();
+
+/** The most games in a row without a turnover (`nt`) in one season. */
+function cleanRun(games) {
+  let n = 0, best = 0;
+  for (const g of games) { n = g.nt ? n + 1 : 0; best = Math.max(best, n); }
+  return best;
+}
+
+/**
+ * How far along each theme's task is: { theme: times done }. Worked out from the seasons you've finished and the one
+ * under way (`log`), plus two running tallies (`tally`: games watched live, Sundays you won on).
+ */
+export function themeCounts(history, log = [], tally = {}) {
+  const games = [...history.flatMap((s) => s.games || []), ...log.map(gameMarks)];
+  const wins = games.filter((g) => g.res === 'W');
+  const titles = history.filter((s) => s.finish === 'champion');
+  const skid = (s) => longest((s.games || []).filter((g) => g.round === undefined || g.round === null), 'L');
+  return {
+    snow: wins.filter((g) => g.round !== undefined && g.round !== null && g.us <= 17 && g.them <= 17).length,
+    groovy: titles.filter((s) => s.roster.filter((p) => decadeOf(p) === 1970).length >= 3).length,
+    tailgate: (tally.sundays || []).length,
+    waxpack: new Set(history.flatMap((s) => s.roster.filter(topTen).map((p) => p.pid))).size,
+    pocket: tally.live || 0,
+    retropc: Math.max(cleanRun(log.map(gameMarks)), ...history.map((s) => cleanRun(s.games || []))),
+    varsity: titles.filter((s) => s.city && s.roster.some((p) => teamOf(p) === s.city)).length,
+    leather: wins.filter((g) => g.np).length,
+    chalk: titles.filter((s) => s.difficulty === 'legend' && s.unaided).length,
+    synthwave: titles.filter((s) => s.difficulty !== 'rookie' && s.ahead).length,
+    haunted: titles.filter((s) => skid(s) >= 2).length,
+    arcade: games.filter((g) => g.us >= 50).length,
+    jumbotron: new Set(wins.map((g) => `${g.us}-${g.them}`)).size,
+    gold: titles.filter((s) => s.difficulty === 'goat').length,
+  };
+}
+
+/** Your progress on every theme's task: { theme: { have, need } }. */
+export function themeProgress() {
+  const run = store.run;
+  // the season under way counts too, until it's in the history
+  const log = run && run.league && !store.history.some((s) => s.id === run.id) ? run.league.log : [];
+  const c = themeCounts(store.history, log, store.meta.tally);
+  return Object.fromEntries(ACH.filter((a) => a.theme).map((a) => {
+    const have = timesEarned(a.id) ? a.need : Math.min(a.need, c[a.theme] || 0);
+    return [a.theme, { have, need: a.need }];
+  }));
+}
+
+/** The theme achievements reached so far. */
+function themeAch() {
+  const p = themeProgress();
+  return ACH.filter((a) => a.theme && p[a.theme].have >= a.need).map((a) => a.id);
+}
+
+/** Count a game watched live to the end; returns what it earned. */
+export function watchedLive() {
+  const t = (store.meta.tally ||= {});
+  t.live = (t.live || 0) + 1;
+  store.saveMeta();
+  return grant(themeAch());
+}
+
+const dayKey = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
 // ------------------------------------------------------------------ counting
 function counts() {
   return (store.meta.ach ||= {});
@@ -547,13 +643,20 @@ export function grant(ids) {
   store.meta.achNew = [...new Set([...(store.meta.achNew || []), ...got])];
   // titles, emblems and backgrounds unlocked for the first time, marked New in the card editor until seen
   store.meta.cardNew = [...new Set([...(store.meta.cardNew || []), ...fresh])];
+  newThemes(fresh);
   store.saveMeta();
   return got;
 }
 
-/** Milestones reached so far that haven't been credited yet: call after a season is saved. */
+/** Themes just unlocked, marked New in the theme picker until it's opened. */
+function newThemes(ids) {
+  const t = [...ids].map((id) => BY_ID[id].theme).filter(Boolean);
+  if (t.length) store.meta.themeNew = [...new Set([...(store.meta.themeNew || []), ...t])];
+}
+
+/** Milestones and themes reached so far that haven't been credited yet: call after a season is saved. */
 export function grantCareer() {
-  return grant(careerAch(store.history, store.meta));
+  return grant([...careerAch(store.history, store.meta), ...themeAch()]);
 }
 
 export function timesEarned(id) {
@@ -577,10 +680,15 @@ export function scanGames(league) {
   const got = [];
   for (const e of league.log) {
     if (e.ach) continue;
-    e.ach = [...gameAch(e, me, league.teams[e.opp]), ...dayAch(e)];
+    const now = new Date();
+    e.ach = [...gameAch(e, me, league.teams[e.opp]), ...dayAch(e, now)];
     got.push(...e.ach);
+    if (e.res === 'W' && now.getDay() === 0) {
+      const t = (store.meta.tally ||= {});
+      if (!(t.sundays ||= []).includes(dayKey(now))) { t.sundays.push(dayKey(now)); store.saveMeta(); }
+    }
   }
-  return grant(got);
+  return grant([...got, ...themeAch()]);
 }
 
 /** Draft achievements for the current run (once). */
@@ -594,12 +702,23 @@ export function scanDraft(run) {
 
 /**
  * One-time credit for what was played before the achievements existed: everything for a save from before there were
- * any (achV unset), or just the ones added in 1.4 for a save that already counted the first forty (achV 1).
+ * any (achV unset), or just the ones added in 1.4 for a save that already counted the first forty (achV 1). Themes
+ * (1.5, achV 3) are credited from every season in the history.
  */
 export function migrate() {
   const m = store.meta;
   const from = m.achV || 0;
-  if (from >= 2) return;
+  if (from >= 3) return;
+  if (from === 2) {
+    const got = credit(themeAch());
+    if (got.length) {
+      m.achNew = [...new Set([...(m.achNew || []), ...got])];
+      newThemes(got);
+    }
+    m.achV = 3;
+    store.saveMeta();
+    return;
+  }
   const run = store.run;
   const league = run && run.league;
   const before = new Set(ACH.filter((a) => timesEarned(a.id)).map((a) => a.id));
@@ -619,9 +738,10 @@ export function migrate() {
     if (run.achDraft && run.draft) add(draftAch(run.draft.slots, undefined, 3, run.city || m.city));
   }
   if (run) store.saveRun();
-  credit(careerAch(store.history, m));
+  credit([...careerAch(store.history, m), ...themeAch()]);
   const fresh = ACH.filter((a) => timesEarned(a.id) && !before.has(a.id)).map((a) => a.id);
   if (from && fresh.length) m.achNew = [...new Set([...(m.achNew || []), ...fresh])];
-  m.achV = 2;
+  newThemes(fresh);
+  m.achV = 3;
   store.saveMeta();
 }

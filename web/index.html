@@ -12,7 +12,16 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Fourth &amp; Forever</title>
   <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/theme-fonts.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script>
+    // Put the saved look on before anything is drawn (src/ui/core.js applyTheme checks it properly).
+    try {
+      var s = JSON.parse(localStorage.getItem('sd.settings') || '{}'), r = document.documentElement;
+      if (s.theme && s.theme !== 'original') { r.dataset.theme = s.theme; r.dataset.flat = ''; } else if (s.dark) r.classList.add('dark');
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div id="app"></div>

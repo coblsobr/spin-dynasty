@@ -4,6 +4,7 @@ import { sfx } from '../fx.js';
 import { yearsLabel, teamInfo, rankOf, posLabel } from '../db.js';
 import { store } from '../store.js';
 import { icon } from './icons.js';
+import { currentTheme, DEFAULT_THEME } from '../themes.js';
 export { icon };
 
 const screens = {};
@@ -62,9 +63,21 @@ document.addEventListener('click', (ev) => {
   toast(store.settings.sound ? 'Sound on' : 'Sound off');
 }, true);
 
-/** Light or dark look, from settings. */
+/** Put on the theme from settings. Dark mode is the original theme's; the others have their own look. */
 export function applyTheme() {
-  document.documentElement.classList.toggle('dark', !!store.settings.dark);
+  const t = currentTheme();
+  if (store.settings.theme && store.settings.theme !== t.id) { store.settings.theme = t.id; store.saveSettings(); }
+  const root = document.documentElement;
+  const original = t.id === DEFAULT_THEME;
+  root.classList.toggle('dark', original && !!store.settings.dark);
+  if (original) { delete root.dataset.theme; delete root.dataset.flat; } else { root.dataset.theme = t.id; root.dataset.flat = ''; }
+  // the strips behind the phone's status and navigation bars: the app paints them, a browser uses theme-color
+  const page = original && store.settings.dark ? '#1b1813' : t.bg;
+  document.querySelector('meta[name="theme-color"]').content = original ? '#17150f' : page;
+  try {
+    const b = window.AndroidBridge;
+    if (b && b.setBars) b.setBars(page, onColor(page) !== '#17150f');
+  } catch (e) { /* an app from before 1.5 */ }
 }
 
 let beforeGo = null;
@@ -130,6 +143,23 @@ export function actions(el, handlers) {
 // ------------------------------------------------------------------ overlays
 function closeAllOverlays() {
   while (overlays.length) overlays[overlays.length - 1].close(true);
+}
+
+/** Make an element that's already on the page close with the back button, like a sheet. It hides without `open`. */
+export function pushOverlay(el, onClose) {
+  const o = {
+    el,
+    close(instant) {
+      const i = overlays.indexOf(o);
+      if (i < 0) return;
+      overlays.splice(i, 1);
+      el.classList.remove('open');
+      setTimeout(() => el.remove(), instant ? 0 : 280);
+      if (onClose) onClose(!!instant);
+    },
+  };
+  overlays.push(o);
+  return o;
 }
 
 /** Bottom sheet. Returns {el, close}. */
