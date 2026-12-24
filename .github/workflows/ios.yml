@@ -57,13 +57,15 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=build/sim/Build/Products/Debug-iphonesimulator/SpinDynasty.app
           xcrun simctl install "$UDID" "$APP"
+          # the offline copy first: a freshly booted Simulator is slow to start its first web page, which would
+          # trip the app's 12-second limit on reaching the site
+          xcrun simctl launch "$UDID" com.spindynasty.app -offline -selftest
+          sleep 40
+          xcrun simctl io "$UDID" screenshot out/simulator-offline.png
+          xcrun simctl terminate "$UDID" com.spindynasty.app
           xcrun simctl launch "$UDID" com.spindynasty.app -selftest
           sleep 30
           xcrun simctl io "$UDID" screenshot out/simulator-live.png
-          xcrun simctl terminate "$UDID" com.spindynasty.app
-          xcrun simctl launch "$UDID" com.spindynasty.app -offline -selftest
-          sleep 15
-          xcrun simctl io "$UDID" screenshot out/simulator-offline.png
           xcrun simctl spawn "$UDID" log show --last 5m --style compact \
             --predicate 'eventMessage CONTAINS "SpinDynasty:"' > out/simulator-log.txt || true
           cat out/simulator-log.txt
