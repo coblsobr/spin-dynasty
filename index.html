@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#17150f">
+  <meta name="description" content="Spin a franchise and a decade, draft one legend per position, then try to run the table.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="4th &amp; Forever">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Fourth &amp; Forever</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/theme-fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script>
+    // Put the saved look on before anything is drawn (src/ui/core.js applyTheme checks it properly).
+    try {
+      var s = JSON.parse(localStorage.getItem('sd.settings') || '{}'), r = document.documentElement;
+      if (s.theme && s.theme !== 'original') { r.dataset.theme = s.theme; r.dataset.flat = ''; } else if (s.dark) r.classList.add('dark');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
